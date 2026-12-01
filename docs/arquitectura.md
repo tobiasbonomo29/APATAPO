@@ -11,6 +11,10 @@ pnpm workspaces. `packages/shared` se consume como código fuente TypeScript (si
 | `packages/shared` | Tipos generados de Supabase, schemas zod, claves de parámetros, utilidades de fecha y textos es-CL. |
 | `supabase/`       | Migraciones SQL versionadas, Edge Functions y `seed.sql` con datos ficticios.                       |
 
+pnpm usa `node-linker=hoisted` (configuración recomendada por Expo para monorepos con módulos nativos). App y web comparten la misma versión de React.
+
+Identificadores de la app por entorno (`APP_ENV` en `app.config.ts`): development y staging usan `cl.apatapo.app.dev` (plan B de Apple, ver abajo); production usa `cl.apatapo.app`.
+
 Herramientas fijadas: Node 24, pnpm 10, TypeScript 6.0 (typescript-eslint todavía no soporta TypeScript 7), ESLint 10, Prettier 3, Vitest 5.
 
 ## Entornos
