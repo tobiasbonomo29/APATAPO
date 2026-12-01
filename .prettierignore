@@ -6,3 +6,4 @@ dist/
 coverage/
 supabase/migrations/
 CLAUDE.md
+supabase/config.jsonc

@@ -1,0 +1,2 @@
+-- Datos de prueba para desarrollo local. SIEMPRE ficticios: nunca datos personales reales.
+-- Los parámetros de negocio se cargan en las migraciones, no acá.
