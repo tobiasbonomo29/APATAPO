@@ -37,4 +37,9 @@ export const textos = {
     healthConnectNoInstalado:
       'Para contar tus pasos necesitas la app Health Connect de Google. Instálala y vuelve a APATAPO.',
   },
+  web: {
+    enConstruccion: 'Sección en construcción.',
+    panel: { titulo: 'Panel de comercios' },
+    admin: { titulo: 'Backoffice' },
+  },
 } as const;
