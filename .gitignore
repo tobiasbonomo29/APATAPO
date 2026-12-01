@@ -43,3 +43,9 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Expo
+expo-env.d.ts
+
+# Next.js
+next-env.d.ts
