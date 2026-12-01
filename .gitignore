@@ -49,3 +49,6 @@ expo-env.d.ts
 
 # Next.js
 next-env.d.ts
+
+# Contexto local del agente
+/CLAUDE.md
