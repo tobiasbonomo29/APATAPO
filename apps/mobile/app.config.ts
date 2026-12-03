@@ -30,6 +30,16 @@ const TEXTO_PERMISO_SALUD =
  */
 const googleIosUrlScheme = process.env.GOOGLE_IOS_URL_SCHEME;
 
+/**
+ * Claves del SDK móvil de Google Maps (sin costo por uso). En iOS, sin clave se usa Apple
+ * Maps; en Android la clave es obligatoria para ver el mapa.
+ */
+const mapsIos = process.env.GOOGLE_MAPS_IOS_API_KEY;
+const mapsAndroid = process.env.GOOGLE_MAPS_ANDROID_API_KEY;
+
+const TEXTO_PERMISO_UBICACION =
+  'APATAPO usa tu ubicación solo mientras usas la app, para mostrarte los locales cercanos. No guardamos tu ubicación.';
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variante.nombre,
@@ -77,6 +87,26 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'react-native-health-connect',
     [
+      'expo-location',
+      {
+        locationWhenInUsePermission: TEXTO_PERMISO_UBICACION,
+        // Sin ubicación en segundo plano ni sensores de movimiento: se quitan esos textos.
+        locationAlwaysAndWhenInUsePermission: false,
+        locationAlwaysPermission: false,
+        motionUsagePermission: false,
+        isIosBackgroundLocationEnabled: false,
+        isAndroidBackgroundLocationEnabled: false,
+        isAndroidForegroundServiceEnabled: false,
+      },
+    ],
+    [
+      'react-native-maps',
+      {
+        ...(mapsIos ? { iosGoogleMapsApiKey: mapsIos } : {}),
+        ...(mapsAndroid ? { androidGoogleMapsApiKey: mapsAndroid } : {}),
+      },
+    ],
+    [
       'expo-build-properties',
       {
         // Health Connect requiere Android 9 (API 28) o superior para la app de Health Connect.
@@ -89,5 +119,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     entorno,
+    googleMapsIos: Boolean(mapsIos),
   },
 });
