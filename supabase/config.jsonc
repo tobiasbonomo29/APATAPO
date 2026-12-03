@@ -303,19 +303,22 @@
     "sms": {
       // Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      "enabled": false,
+      "enabled": true,
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
-      "template": "Your code is {{ .Code }}",
+      "template": "Tu código de APATAPO es {{ .Code }}. No lo compartas con nadie.",
       // Controls the minimum amount of time that must pass before sending another sms otp.
-      "max_frequency": "5s",
+      "max_frequency": "60s",
 
       // Use pre-defined map of phone number to OTP for testing.
       // Keys are the phone number with country code and without the + prefix.
-      // "test_otp": {
-      //   "14152127777": "123456"
-      // },
+      // APATAPO: números FICTICIOS con OTP fijo (desarrollo y, mientras no haya proveedor, staging).
+      "test_otp": {
+        "56900000001": "123456",
+        "56900000002": "123456",
+        "56900000003": "123456"
+      },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
       "twilio": {
@@ -334,6 +337,16 @@
     //   // Force log out if the user has been inactive longer than the specified duration.
     //   "inactivity_timeout": "8h"
     // },
+
+    // APATAPO: el envío de SMS pasa por la Edge Function enviar-sms (Send SMS hook), para poder
+    // cambiar de proveedor sin tocar la app. Se activa cuando hay credenciales del proveedor.
+    "hook": {
+      "send_sms": {
+        "enabled": false,
+        "uri": "http://host.docker.internal:54321/functions/v1/enviar-sms",
+        "secrets": "env(SEND_SMS_HOOK_SECRETS)"
+      }
+    },
 
     // This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
     // "hook": {
@@ -380,8 +393,9 @@
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
       "apple": {
-        "enabled": false,
-        "client_id": "",
+        "enabled": true,
+        // Login nativo (id token): los bundle IDs de la app, separados por coma.
+        "client_id": "cl.apatapo.app.dev,cl.apatapo.app",
         // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
         "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
         // Overrides the default auth callback URL derived from auth.external_url.
@@ -392,6 +406,17 @@
         // If enabled, the nonce check will be skipped. Required for local sign in with Google auth.
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
+        "email_optional": false
+      },
+      "google": {
+        "enabled": true,
+        // Client IDs de Google (web, iOS y Android), separados por coma.
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "redirect_uri": "",
+        "url": "",
+        // Google Sign-In nativo en iOS no envía nonce.
+        "skip_nonce_check": true,
         "email_optional": false
       }
     },
@@ -494,5 +519,11 @@
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
+  },
+
+  // APATAPO: el Send SMS hook lo llama Supabase Auth con firma de webhook, no con JWT.
+  "functions": {
+    "enviar-sms": { "verify_jwt": false },
+    "eliminar-cuenta": { "verify_jwt": true }
   }
 }
