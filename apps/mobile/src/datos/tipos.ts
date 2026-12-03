@@ -86,3 +86,31 @@ export type CodigoCanje = {
   saldo_antes: number;
   saldo_despues: number;
 };
+
+export type MovimientoPatas = {
+  id: string;
+  tipo: 'ganada' | 'bono_racha' | 'gastada' | 'vencida' | 'ajuste';
+  cantidad: number;
+  creado_en: string;
+  detalle: string | null;
+};
+
+export type HistorialPatas = {
+  saldo: number;
+  ganadas: number;
+  gastadas: number;
+  vencidas: number;
+  por_vencer: { vence_el: string; cantidad: number }[];
+  movimientos: MovimientoPatas[];
+};
+
+export type CanjeHistorial = {
+  id: string;
+  premio: string;
+  comercio: string;
+  comercio_id: string;
+  precio_patas: number;
+  estado: 'validado' | 'pendiente';
+  creado_en: string;
+  validado_en: string | null;
+};

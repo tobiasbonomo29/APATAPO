@@ -1,4 +1,5 @@
 import { textos, tokens } from '@apatapo/shared';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { eliminarCuenta } from '../../src/auth/proveedores';
@@ -55,6 +56,19 @@ export default function Perfil() {
               ? `+${perfil.celular.replace(/^\+/, '')}`
               : textos.perfil.celularNoVerificado
           }
+        />
+      </Tarjeta>
+
+      <Tarjeta>
+        <Boton
+          variante="secundario"
+          titulo={textos.perfil.historialPatas}
+          onPress={() => router.push('/historial-patas')}
+        />
+        <Boton
+          variante="secundario"
+          titulo={textos.perfil.historialCanjes}
+          onPress={() => router.push('/historial-canjes')}
         />
       </Tarjeta>
 

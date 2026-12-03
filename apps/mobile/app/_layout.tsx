@@ -62,6 +62,8 @@ function Navegacion() {
         <Stack.Screen name="comercio/[id]" options={opcionesConVolver} />
         <Stack.Screen name="canje/[id]" options={{ ...opcionesConVolver, gestureEnabled: false }} />
         <Stack.Screen name="verificar-celular" options={opcionesConVolver} />
+        <Stack.Screen name="historial-patas" options={opcionesConVolver} />
+        <Stack.Screen name="historial-canjes" options={opcionesConVolver} />
       </Stack.Protected>
     </Stack>
   );
