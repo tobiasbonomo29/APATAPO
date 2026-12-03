@@ -57,6 +57,9 @@ const STUB_POSTGIS = `
   grant usage on schema extensions to anon, authenticated;
 `;
 
+/** Migraciones que dependen de extensiones que PGlite no tiene (pg_cron). */
+const SOLO_SUPABASE = ['_programar_'];
+
 /** Ajustes de las migraciones que dependen de PostGIS real. */
 function adaptarParaPglite(sql: string): string {
   return sql
@@ -79,7 +82,7 @@ export async function crearDb(): Promise<Db> {
   await pg.exec(STUB_SUPABASE);
   await pg.exec(STUB_POSTGIS);
   for (const archivo of readdirSync(MIGRACIONES)
-    .filter((f) => f.endsWith('.sql'))
+    .filter((f) => f.endsWith('.sql') && !SOLO_SUPABASE.some((s) => f.includes(s)))
     .sort()) {
     await pg.exec(adaptarParaPglite(readFileSync(join(MIGRACIONES, archivo), 'utf8')));
   }
