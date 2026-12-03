@@ -1,12 +1,15 @@
 import { textos, tokens } from '@apatapo/shared';
+import { router } from 'expo-router';
 import { ActivityIndicator, Platform, RefreshControl, StyleSheet, View } from 'react-native';
 import { useSesion } from '../../src/auth/SesionProvider';
 import { useInicio } from '../../src/datos/useInicio';
+import { usePremiosCerca } from '../../src/datos/usePremiosCerca';
 import { AnilloPasos } from '../../src/ui/AnilloPasos';
 import { ChipSaldo } from '../../src/ui/ChipSaldo';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { RachaSemana } from '../../src/ui/RachaSemana';
 import { Tarjeta } from '../../src/ui/Tarjeta';
+import { TarjetaComercio } from '../../src/ui/TarjetaComercio';
 import { Texto } from '../../src/ui/Texto';
 
 const hora = (d: Date) =>
@@ -19,6 +22,7 @@ const hora = (d: Date) =>
 export default function Inicio() {
   const { perfil } = useSesion();
   const { resumen, sincronizando, errorSync, ultimaSync, actualizar } = useInicio();
+  const premiosCerca = usePremiosCerca();
 
   if (!resumen) {
     return (
@@ -75,7 +79,17 @@ export default function Inicio() {
       </Tarjeta>
 
       <Tarjeta titulo={textos.inicio.premiosCerca}>
-        <Texto variante="secundario">{textos.inicio.premiosProximamente}</Texto>
+        {premiosCerca && premiosCerca.length > 0 ? (
+          premiosCerca.map((c) => (
+            <TarjetaComercio
+              key={c.id}
+              comercio={c}
+              onPress={() => router.push({ pathname: '/comercio/[id]', params: { id: c.id } })}
+            />
+          ))
+        ) : (
+          <Texto variante="secundario">{textos.inicio.premiosProximamente}</Texto>
+        )}
       </Tarjeta>
 
       <Tarjeta titulo={textos.inicio.desafio}>

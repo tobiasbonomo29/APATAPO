@@ -19,6 +19,14 @@ export default function RootLayout() {
   );
 }
 
+const opcionesConVolver = {
+  headerShown: true,
+  headerTitle: '',
+  headerShadowVisible: false,
+  headerTintColor: tokens.color.primario,
+  headerBackButtonDisplayMode: 'minimal' as const,
+};
+
 /**
  * Flujo de entrada: bienvenida y login → datos (18+) → permiso de pasos → pestañas.
  * Cada grupo de rutas solo es accesible cuando corresponde.
@@ -51,6 +59,9 @@ function Navegacion() {
       </Stack.Protected>
       <Stack.Protected guard={conSesion && conDatos && salud.listo}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="comercio/[id]" options={opcionesConVolver} />
+        <Stack.Screen name="canje/[id]" options={{ ...opcionesConVolver, gestureEnabled: false }} />
+        <Stack.Screen name="verificar-celular" options={opcionesConVolver} />
       </Stack.Protected>
     </Stack>
   );

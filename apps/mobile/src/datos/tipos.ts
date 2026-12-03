@@ -31,3 +31,58 @@ export type ResultadoSync = {
   dias_procesados: number;
   patas_otorgadas: number;
 };
+
+export type Categoria = 'cafe' | 'comida' | 'bienestar' | 'otro';
+
+export type ComercioResumen = {
+  id: string;
+  nombre: string;
+  direccion: string;
+  comuna: string;
+  categoria: Categoria;
+  lat: number;
+  lng: number;
+  distancia_m: number | null;
+  precio_desde: number | null;
+  abierto: boolean;
+};
+
+export type Tramo = { abre: string; cierra: string };
+export type DiaSemana = 'lun' | 'mar' | 'mie' | 'jue' | 'vie' | 'sab' | 'dom';
+
+export type PremioFicha = {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  precio_patas: number;
+  cupo_restante: number;
+  motivo_no_canjeable: string | null;
+};
+
+export type FichaComercio = {
+  id: string;
+  nombre: string;
+  direccion: string;
+  comuna: string;
+  categoria: Categoria;
+  horario: Partial<Record<DiaSemana, Tramo[]>>;
+  fotos: string[];
+  lat: number;
+  lng: number;
+  abierto: boolean;
+  frecuencia_dias: number;
+  saldo: number;
+  premios: PremioFicha[];
+};
+
+export type CodigoCanje = {
+  canje_id: string;
+  codigo: string;
+  expira_en: string;
+  estado: 'pendiente' | 'validado' | 'vencido' | 'cancelado';
+  premio: string;
+  comercio: string;
+  precio_patas: number;
+  saldo_antes: number;
+  saldo_despues: number;
+};

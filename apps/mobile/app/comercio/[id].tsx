@@ -1,0 +1,204 @@
+import { errorDeNegocio, textos, tokens } from '@apatapo/shared';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, Alert, Image, RefreshControl, StyleSheet, View } from 'react-native';
+import { fichaComercio, generarCodigo } from '../../src/datos/comercios';
+import type { DiaSemana, FichaComercio, PremioFicha } from '../../src/datos/tipos';
+import { textoDeError } from '../../src/lib/errores';
+import { Boton } from '../../src/ui/Boton';
+import { Pantalla } from '../../src/ui/Pantalla';
+import { Tarjeta } from '../../src/ui/Tarjeta';
+import { Texto } from '../../src/ui/Texto';
+
+const DIAS: DiaSemana[] = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom'];
+
+function Premio({
+  premio,
+  canjeando,
+  onCanjear,
+}: {
+  premio: PremioFicha;
+  canjeando: boolean;
+  onCanjear: () => void;
+}) {
+  const motivo = premio.motivo_no_canjeable;
+  const sinCupo = motivo === 'sin_cupo';
+  return (
+    <View style={[estilos.premio, sinCupo && estilos.premioSinCupo]}>
+      <View style={estilos.premioEncabezado}>
+        <Texto variante="subtitulo" style={estilos.premioTitulo}>
+          {premio.titulo}
+        </Texto>
+        <Texto style={estilos.precio}>{textos.general.patas(premio.precio_patas)}</Texto>
+      </View>
+      {premio.descripcion ? <Texto variante="secundario">{premio.descripcion}</Texto> : null}
+      <Texto variante="pequeno">
+        {sinCupo ? textos.ficha.sinCupo : textos.ficha.quedan(premio.cupo_restante)}
+      </Texto>
+      {motivo === 'celular_no_verificado' ? (
+        <Boton
+          variante="secundario"
+          titulo={textos.ficha.verificarCelular}
+          onPress={() => router.push('/verificar-celular')}
+        />
+      ) : (
+        <Boton
+          titulo={motivo ? (textos.motivos[motivo] ?? textos.ficha.canjear) : textos.ficha.canjear}
+          disabled={Boolean(motivo)}
+          cargando={canjeando}
+          accessibilityHint={motivo ? textos.motivos[motivo] : undefined}
+          onPress={onCanjear}
+        />
+      )}
+    </View>
+  );
+}
+
+export default function Ficha() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const [ficha, setFicha] = useState<FichaComercio | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [cargando, setCargando] = useState(false);
+  const [canjeando, setCanjeando] = useState<string | null>(null);
+
+  const cargar = useCallback(async () => {
+    setCargando(true);
+    try {
+      setFicha(await fichaComercio(id));
+      setError(null);
+    } catch (e) {
+      setError(textoDeError(e));
+    } finally {
+      setCargando(false);
+    }
+  }, [id]);
+
+  // Se recarga al volver (por ejemplo, después de un canje o de verificar el celular).
+  useFocusEffect(
+    useCallback(() => {
+      void cargar();
+    }, [cargar]),
+  );
+
+  const canjear = async (premio: PremioFicha) => {
+    setCanjeando(premio.id);
+    try {
+      const c = await generarCodigo(premio.id);
+      router.push({
+        pathname: '/canje/[id]',
+        params: {
+          id: c.canje_id,
+          codigo: c.codigo,
+          expiraEn: c.expira_en,
+          premio: c.premio,
+          premioId: premio.id,
+          comercio: c.comercio,
+          saldoAntes: String(c.saldo_antes),
+          saldoDespues: String(c.saldo_despues),
+        },
+      });
+    } catch (e) {
+      Alert.alert(textos.general.nombreApp, textoDeError(e));
+      if (errorDeNegocio((e as { code?: string }).code) !== 'canje_en_curso') void cargar();
+    } finally {
+      setCanjeando(null);
+    }
+  };
+
+  if (!ficha) {
+    return (
+      <Pantalla centrado>
+        <Stack.Screen options={{ title: '' }} />
+        {error ? (
+          <>
+            <Texto variante="error">{error}</Texto>
+            <Boton titulo={textos.general.reintentar} onPress={cargar} />
+          </>
+        ) : (
+          <ActivityIndicator color={tokens.color.primario} size="large" />
+        )}
+      </Pantalla>
+    );
+  }
+
+  return (
+    <Pantalla refreshControl={<RefreshControl refreshing={cargando} onRefresh={cargar} />}>
+      <Stack.Screen options={{ title: ficha.nombre }} />
+      {ficha.fotos[0] ? (
+        <Image
+          source={{ uri: ficha.fotos[0] }}
+          style={estilos.foto}
+          accessibilityIgnoresInvertColors
+        />
+      ) : (
+        <View style={[estilos.foto, estilos.fotoVacia]} />
+      )}
+
+      <View style={{ gap: tokens.espacio.xs }}>
+        <Texto variante="titulo">{ficha.nombre}</Texto>
+        <Texto variante="secundario">
+          {ficha.direccion}, {ficha.comuna}
+        </Texto>
+        <Texto style={{ color: ficha.abierto ? tokens.color.exito : tokens.color.error }}>
+          {ficha.abierto ? textos.mapa.abierto : textos.mapa.cerrado}
+        </Texto>
+      </View>
+
+      <Tarjeta>
+        <Texto variante="pequeno">{textos.ficha.reglaFrecuencia(ficha.frecuencia_dias)}</Texto>
+        <Texto variante="pequeno">{textos.ficha.tuSaldo(ficha.saldo)}</Texto>
+      </Tarjeta>
+
+      <Texto variante="subtitulo">{textos.ficha.premios}</Texto>
+      {ficha.premios.length === 0 ? (
+        <Texto variante="secundario">{textos.ficha.sinPremios}</Texto>
+      ) : (
+        ficha.premios.map((p) => (
+          <Premio
+            key={p.id}
+            premio={p}
+            canjeando={canjeando === p.id}
+            onCanjear={() => canjear(p)}
+          />
+        ))
+      )}
+
+      <Tarjeta titulo={textos.ficha.horario}>
+        {DIAS.map((d) => {
+          const tramos = ficha.horario[d] ?? [];
+          return (
+            <View key={d} style={estilos.filaHorario}>
+              <Texto variante="secundario">{textos.ficha.dias[d]}</Texto>
+              <Texto>
+                {tramos.length
+                  ? tramos.map((t) => `${t.abre}–${t.cierra}`).join(', ')
+                  : textos.ficha.cerradoTodoElDia}
+              </Texto>
+            </View>
+          );
+        })}
+      </Tarjeta>
+    </Pantalla>
+  );
+}
+
+const estilos = StyleSheet.create({
+  foto: { width: '100%', aspectRatio: 16 / 9, borderRadius: tokens.radio.lg },
+  fotoVacia: { backgroundColor: tokens.color.superficie },
+  premio: {
+    borderWidth: 1,
+    borderColor: tokens.color.borde,
+    borderRadius: tokens.radio.lg,
+    padding: tokens.espacio.md,
+    gap: tokens.espacio.sm,
+  },
+  premioSinCupo: { backgroundColor: tokens.color.superficie },
+  premioEncabezado: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: tokens.espacio.sm,
+  },
+  premioTitulo: { flex: 1 },
+  precio: { color: tokens.color.primario, fontWeight: '700' },
+  filaHorario: { flexDirection: 'row', justifyContent: 'space-between', minHeight: 28 },
+});
