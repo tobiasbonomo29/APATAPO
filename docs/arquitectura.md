@@ -58,3 +58,22 @@ Mientras la cuenta de Apple Developer del cliente (como organización) no esté 
 - El saldo es siempre la suma de `movimientos_patas`; no existe un campo de saldo editable.
 
 Alcance por hito: en el Hito 1 se implementan `perfiles`, `parametros`, `pasos_diarios` y `movimientos_patas` con RLS, y la conversión y el tope con tests. FIFO de vencimientos y racha quedan para el Hito 3.
+
+### Lectura de pasos por plataforma
+
+- **iOS (HealthKit):** estadísticas diarias (`cumulativeSum`) ancladas a la medianoche de Chile, excluyendo muestras con `HKWasUserEntered`. HealthKit ya deduplica iPhone y Apple Watch. HealthKit no informa si la persona negó la lectura: si todos los días vienen en 0, Inicio muestra cómo revisarlo en Salud.
+- **Android (Health Connect):** se leen los registros `Steps` (la agregación de Health Connect no permite filtrar por método de registro), se descartan los de `RECORDING_METHOD_MANUAL_ENTRY` y, por día, se toma la app de origen con más pasos en lugar de sumar apps (evita contar dos veces la misma caminata). Lógica en `packages/shared/src/pasos/agrupar.ts`, con tests.
+- La app sincroniza al abrir Inicio, al volver a primer plano y con pull-to-refresh. Envía totales por día; el servidor guarda el mayor total visto por día y otorga solo la diferencia de Patas (idempotente y serializado por fila).
+- Un día con más pasos que `pasos_dia_sospechoso` queda marcado y no otorga Patas nuevas hasta revisión del admin (Hito 3).
+
+### Errores de negocio
+
+Las funciones de Postgres levantan SQLSTATE propios (`AP001` menor de edad, `AP002` datos inválidos, `AP003` cuenta bloqueada, `AP004` no autenticado, `AP005` onboarding incompleto). La app traduce el código con `mensajeDeError` de `packages/shared`; nunca muestra el mensaje crudo.
+
+### Tests de base de datos
+
+`supabase/tests` aplica todas las migraciones sobre PGlite (Postgres embebido) con un stub mínimo de `auth`, así los tests de reglas de negocio y RLS corren en local y en CI sin Docker. Las validaciones contra Supabase real (Auth, PostgREST) se hacen en staging.
+
+### pnpm
+
+`auto-install-peers=false`: evita que pnpm instale peers opcionales (por ejemplo `react-dom` dentro de la app) con versiones distintas de React.
