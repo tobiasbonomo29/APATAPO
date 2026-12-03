@@ -10,6 +10,15 @@ export const CODIGOS_ERROR = {
   AP003: 'cuenta_bloqueada',
   AP004: 'no_autenticado',
   AP005: 'onboarding_incompleto',
+  AP010: 'canje_en_curso',
+  AP011: 'premio_no_disponible',
+  AP012: 'sin_cupo',
+  AP013: 'saldo_insuficiente',
+  AP014: 'local_cerrado',
+  AP015: 'canje_reciente',
+  AP016: 'celular_no_verificado',
+  AP017: 'dispositivo_compartido',
+  AP018: 'no_autorizado',
 } as const;
 
 export type ErrorNegocio = (typeof CODIGOS_ERROR)[keyof typeof CODIGOS_ERROR];
