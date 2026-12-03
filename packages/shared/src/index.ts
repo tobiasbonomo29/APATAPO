@@ -1,7 +1,9 @@
 export * from './constantes/comunas';
 export * from './constantes/parametros';
 export * from './constantes/zona-horaria';
+export * from './errores';
 export * from './fechas';
+export * from './pasos/agrupar';
 export { relacionDeContraste } from './tema/contraste';
 export { paresDeContraste, tokens } from './tema/tokens';
 export { textos } from './textos/es-CL';
