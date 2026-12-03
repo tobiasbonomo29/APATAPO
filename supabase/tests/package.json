@@ -1,0 +1,15 @@
+{
+  "name": "@apatapo/db-tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tests de las migraciones y funciones de Postgres sobre PGlite (sin Docker).",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "vitest": "5.1.2"
+  }
+}
