@@ -1,0 +1,22 @@
+import { tokens } from '@apatapo/shared';
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { Texto } from './Texto';
+
+export function Tarjeta({ titulo, children }: { titulo?: string; children: ReactNode }) {
+  return (
+    <View style={estilos.tarjeta}>
+      {titulo ? <Texto variante="subtitulo">{titulo}</Texto> : null}
+      {children}
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  tarjeta: {
+    backgroundColor: tokens.color.superficie,
+    borderRadius: tokens.radio.lg,
+    padding: tokens.espacio.md,
+    gap: tokens.espacio.sm,
+  },
+});
