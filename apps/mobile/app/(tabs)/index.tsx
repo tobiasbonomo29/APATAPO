@@ -14,6 +14,7 @@ import { useDesafio } from '../../src/datos/useDesafio';
 import { usePremiosCerca } from '../../src/datos/usePremiosCerca';
 import { AnilloPasos } from '../../src/ui/AnilloPasos';
 import { BarraProgreso } from '../../src/ui/BarraProgreso';
+import { BotonNotificaciones } from '../../src/ui/BotonNotificaciones';
 import { ChipSaldo } from '../../src/ui/ChipSaldo';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { RachaSemana } from '../../src/ui/RachaSemana';
@@ -62,6 +63,7 @@ export default function Inicio() {
           {textos.inicio.saludo(resumen.nombre ?? perfil?.nombre ?? null)}
         </Texto>
         <ChipSaldo saldo={resumen.saldo} />
+        <BotonNotificaciones />
       </View>
 
       <AnilloPasos pasos={resumen.hoy.pasos} meta={resumen.meta_pasos} />

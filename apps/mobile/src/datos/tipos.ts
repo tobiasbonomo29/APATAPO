@@ -139,3 +139,11 @@ export type UltimoDesafio = {
   pasos_aportados: number;
   premio_ganado: boolean;
 };
+
+export type Notificacion = {
+  id: string;
+  tipo: 'canje_validado' | 'premio_desafio';
+  datos: Record<string, string | number | undefined>;
+  leida: boolean;
+  creado_en: string;
+};

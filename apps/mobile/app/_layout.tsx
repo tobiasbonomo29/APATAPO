@@ -64,6 +64,7 @@ function Navegacion() {
         <Stack.Screen name="verificar-celular" options={opcionesConVolver} />
         <Stack.Screen name="historial-patas" options={opcionesConVolver} />
         <Stack.Screen name="historial-canjes" options={opcionesConVolver} />
+        <Stack.Screen name="notificaciones" options={opcionesConVolver} />
       </Stack.Protected>
     </Stack>
   );

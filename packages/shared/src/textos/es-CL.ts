@@ -205,6 +205,19 @@ export const textos = {
     historialPatas: 'Historial de Patas',
     historialCanjes: 'Historial de canjes',
   },
+  notificaciones: {
+    titulo: 'Notificaciones',
+    abrir: (n: number) => (n > 0 ? `Notificaciones, ${n} sin leer` : 'Notificaciones'),
+    vacio: 'Todavía no tienes avisos. Aquí verás tus canjes y premios.',
+    canjeValidado: (d: { premio?: string; comercio?: string; patas?: number }) => ({
+      titulo: 'Canje exitoso',
+      cuerpo: `Canjeaste ${d.premio ?? 'un premio'} en ${d.comercio ?? 'un local'} por ${d.patas ?? 0} Patas.`,
+    }),
+    premioDesafio: (d: { titulo?: string; premio?: string }) => ({
+      titulo: '¡Ganaste un desafío!',
+      cuerpo: `Cumpliste el aporte en "${d.titulo ?? 'el desafío'}". Premio: ${d.premio ?? ''}.`,
+    }),
+  },
   historial: {
     ganadas: 'Ganadas',
     gastadas: 'Gastadas',
