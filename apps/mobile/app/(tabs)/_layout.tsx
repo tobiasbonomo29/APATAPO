@@ -1,0 +1,39 @@
+import { Ionicons } from '@expo/vector-icons';
+import { textos, tokens } from '@apatapo/shared';
+import { Tabs } from 'expo-router';
+import type { ComponentProps } from 'react';
+
+type Icono = ComponentProps<typeof Ionicons>['name'];
+
+const icono =
+  (nombre: Icono) =>
+  ({ color, size }: { color: unknown; size: number }) => (
+    <Ionicons name={nombre} color={typeof color === 'string' ? color : undefined} size={size} />
+  );
+
+export default function TabsLayout() {
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: tokens.color.primario,
+        tabBarInactiveTintColor: tokens.color.textoSecundario,
+        tabBarLabelStyle: { fontSize: tokens.tipografia.pequena },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{ title: textos.inicio.tab, tabBarIcon: icono('footsteps') }}
+      />
+      <Tabs.Screen name="mapa" options={{ title: textos.mapa.tab, tabBarIcon: icono('map') }} />
+      <Tabs.Screen
+        name="desafios"
+        options={{ title: textos.desafios.tab, tabBarIcon: icono('trophy') }}
+      />
+      <Tabs.Screen
+        name="perfil"
+        options={{ title: textos.perfil.tab, tabBarIcon: icono('person') }}
+      />
+    </Tabs>
+  );
+}

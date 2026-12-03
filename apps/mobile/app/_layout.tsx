@@ -1,11 +1,57 @@
+import { tokens } from '@apatapo/shared';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { ActivityIndicator, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SesionProvider, useSesion } from '../src/auth/SesionProvider';
+import { SaludProvider, useSalud } from '../src/salud/SaludProvider';
 
 export default function RootLayout() {
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
+    <SafeAreaProvider>
+      <SesionProvider>
+        <SaludProvider>
+          <StatusBar style="dark" />
+          <Navegacion />
+        </SaludProvider>
+      </SesionProvider>
+    </SafeAreaProvider>
+  );
+}
+
+/**
+ * Flujo de entrada: bienvenida y login → datos (18+) → permiso de pasos → pestañas.
+ * Cada grupo de rutas solo es accesible cuando corresponde.
+ */
+function Navegacion() {
+  const { cargando, sesion, perfil } = useSesion();
+  const salud = useSalud();
+
+  if (cargando || (sesion && salud.cargando)) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', backgroundColor: tokens.color.fondo }}>
+        <ActivityIndicator color={tokens.color.primario} size="large" />
+      </View>
+    );
+  }
+
+  const conSesion = Boolean(sesion);
+  const conDatos = Boolean(perfil?.fecha_nacimiento);
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Protected guard={!conSesion}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={conSesion && !conDatos}>
+        <Stack.Screen name="(onboarding)" />
+      </Stack.Protected>
+      <Stack.Protected guard={conSesion && conDatos && !salud.listo}>
+        <Stack.Screen name="permiso-salud" />
+      </Stack.Protected>
+      <Stack.Protected guard={conSesion && conDatos && salud.listo}>
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+    </Stack>
   );
 }
