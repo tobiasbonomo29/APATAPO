@@ -114,3 +114,28 @@ export type CanjeHistorial = {
   creado_en: string;
   validado_en: string | null;
 };
+
+export type DesafioActivo = {
+  id: string;
+  marca: string;
+  titulo: string;
+  descripcion: string;
+  premio: string;
+  inicio: string;
+  fin: string;
+  meta_pasos: number;
+  aporte_minimo: number;
+  requiere_meta: boolean;
+  progreso_colectivo: number;
+  aporte_propio: number;
+  ranking_comunas: { comuna: string; pasos: number }[];
+};
+
+export type UltimoDesafio = {
+  titulo: string;
+  marca: string;
+  premio: string;
+  fin: string;
+  pasos_aportados: number;
+  premio_ganado: boolean;
+};

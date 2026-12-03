@@ -1,10 +1,19 @@
 import { textos, tokens } from '@apatapo/shared';
 import { router } from 'expo-router';
-import { ActivityIndicator, Platform, RefreshControl, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Platform,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { useSesion } from '../../src/auth/SesionProvider';
 import { useInicio } from '../../src/datos/useInicio';
+import { useDesafio } from '../../src/datos/useDesafio';
 import { usePremiosCerca } from '../../src/datos/usePremiosCerca';
 import { AnilloPasos } from '../../src/ui/AnilloPasos';
+import { BarraProgreso } from '../../src/ui/BarraProgreso';
 import { ChipSaldo } from '../../src/ui/ChipSaldo';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { RachaSemana } from '../../src/ui/RachaSemana';
@@ -23,6 +32,7 @@ export default function Inicio() {
   const { perfil } = useSesion();
   const { resumen, sincronizando, errorSync, ultimaSync, actualizar } = useInicio();
   const premiosCerca = usePremiosCerca();
+  const { desafio } = useDesafio();
 
   if (!resumen) {
     return (
@@ -93,7 +103,25 @@ export default function Inicio() {
       </Tarjeta>
 
       <Tarjeta titulo={textos.inicio.desafio}>
-        <Texto variante="secundario">{textos.inicio.sinDesafio}</Texto>
+        {desafio ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.navigate('/desafios')}
+            style={{ gap: 8 }}
+          >
+            <Texto>{desafio.titulo}</Texto>
+            <BarraProgreso
+              valor={desafio.progreso_colectivo}
+              max={desafio.meta_pasos}
+              etiqueta={textos.desafios.deMeta(desafio.progreso_colectivo, desafio.meta_pasos)}
+            />
+            <Texto variante="pequeno">
+              {textos.desafios.deMeta(desafio.progreso_colectivo, desafio.meta_pasos)}
+            </Texto>
+          </Pressable>
+        ) : (
+          <Texto variante="secundario">{textos.inicio.sinDesafio}</Texto>
+        )}
       </Tarjeta>
     </Pantalla>
   );

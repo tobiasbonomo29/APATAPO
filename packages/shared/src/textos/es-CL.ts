@@ -174,6 +174,19 @@ export const textos = {
   desafios: {
     tab: 'Desafíos',
     vacio: 'No hay desafíos activos por ahora. Te avisaremos cuando empiece uno.',
+    presentadoPor: (marca: string) => `Presentado por ${marca}`,
+    hasta: (fecha: string) => `Hasta el ${fecha}`,
+    progresoColectivo: 'Entre todos',
+    deMeta: (pasos: number, meta: number) =>
+      `${pasos.toLocaleString('es-CL')} de ${meta.toLocaleString('es-CL')} pasos`,
+    tuAporte: 'Tu aporte',
+    premio: 'Premio',
+    condicion: (minimo: number, requiereMeta: boolean) =>
+      `Gana quien aporte al menos ${minimo.toLocaleString('es-CL')} pasos${requiereMeta ? ' si entre todos cumplimos la meta' : ''}.`,
+    cumpleMinimo: '¡Ya cumpliste el aporte mínimo!',
+    faltan: (n: number) => `Te faltan ${n.toLocaleString('es-CL')} pasos para el mínimo.`,
+    ranking: 'Ranking de comunas',
+    ultimoGanado: (titulo: string, premio: string) => `¡Ganaste en "${titulo}"! Premio: ${premio}.`,
   },
   perfil: {
     tab: 'Perfil',
