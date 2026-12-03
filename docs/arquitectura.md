@@ -30,6 +30,16 @@ Herramientas fijadas: Node 24, pnpm 10, TypeScript 6.0 (typescript-eslint todav�
 - Las migraciones a producción no las aplica el CI automáticamente. Se despliegan con un workflow manual asociado a un GitHub Environment `production` con revisión requerida.
 - Las claves (service role, credenciales de SMS, etc.) viven solo en los secretos de Supabase, Vercel, EAS y GitHub. Nunca en el repo.
 
+### Despliegue del backend (GitHub Actions)
+
+- `ci.yml`, job `staging`: en cada push a `main`, después de formato, lint, tipos y tests, corre `supabase db push` y `supabase functions deploy` contra staging. Se saltea mientras la variable `SUPABASE_PROJECT_REF` no esté cargada.
+- `produccion.yml`: solo manual (`workflow_dispatch`), con el tag o commit a desplegar. Corre los tests, lista las migraciones pendientes y las aplica después de la aprobación del environment `production`.
+- Configuración en GitHub (Settings > Environments), una por environment (`staging` y `production`):
+  - Variable `SUPABASE_PROJECT_REF`.
+  - Secretos `SUPABASE_ACCESS_TOKEN` (token personal de una cuenta de la organización del cliente) y `SUPABASE_DB_PASSWORD`.
+  - En `production`: "Required reviewers" activado y restringido a la rama `main` y tags `hito-*`.
+- Los secretos de las Edge Functions (Twilio, Expo push, etc.) se cargan una vez por proyecto con `supabase secrets set`; no pasan por el CI.
+
 ## Autenticación
 
 Supabase Auth con Apple, Google y celular (OTP por SMS).

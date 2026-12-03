@@ -1,0 +1,45 @@
+name: Desplegar backend en producción
+
+# Solo manual. El environment "production" debe tener revisión requerida en GitHub
+# (Settings > Environments > production > Required reviewers): el despliegue espera la
+# aprobación antes de tocar la base de producción.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag o commit a desplegar (por ejemplo, hito-2). Debe estar validado en staging.
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-production
+  cancel-in-progress: false
+
+jobs:
+  produccion:
+    name: Migraciones y Edge Functions en producción
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      # Muestra qué migraciones se van a aplicar antes de aplicarlas (queda en el log).
+      - run: pnpm exec supabase migration list
+      - run: pnpm exec supabase db push
+      - run: pnpm exec supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"
