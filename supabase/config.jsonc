@@ -524,6 +524,8 @@
   // APATAPO: el Send SMS hook lo llama Supabase Auth con firma de webhook, no con JWT.
   "functions": {
     "enviar-sms": { "verify_jwt": false },
-    "eliminar-cuenta": { "verify_jwt": true }
+    "eliminar-cuenta": { "verify_jwt": true },
+    // Llamada por la base (pg_net) con un secreto propio; no lleva JWT de usuario.
+    "enviar-push": { "verify_jwt": false }
   }
 }

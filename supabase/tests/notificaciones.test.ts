@@ -154,3 +154,39 @@ describe('avisar_patas_por_vencer', () => {
     expect(await avisar()).toBe(0);
   });
 });
+
+describe('tokens_push', () => {
+  const TOKEN = 'ExponentPushToken[abc123]';
+  const registrar = (perfil: string, token = TOKEN, plataforma = 'ios') =>
+    db.como(perfil, () =>
+      db.query(`select public.registrar_token_push($1, $2)`, [token, plataforma]),
+    );
+  const duenos = async () =>
+    (await db.query<{ perfil_id: string }>(`select perfil_id from public.tokens_push`)).rows.map(
+      (r) => r.perfil_id,
+    );
+
+  it('registra el token y lo pasa a la última cuenta que inicia sesión en el teléfono', async () => {
+    await registrar(A);
+    await registrar(A);
+    expect(await duenos()).toEqual([A]);
+    await registrar(B);
+    expect(await duenos()).toEqual([B]);
+  });
+
+  it('rechaza tokens o plataformas inválidas', async () => {
+    expect(await codigoDeError(registrar(A, 'cualquier-cosa'))).toBe('AP002');
+    expect(await codigoDeError(registrar(A, TOKEN, 'web'))).toBe('AP002');
+  });
+
+  it('cada cuenta solo borra su propio token y no puede leer la tabla', async () => {
+    await registrar(A);
+    await db.como(B, () => db.query(`select public.eliminar_token_push($1)`, [TOKEN]));
+    expect(await duenos()).toEqual([A]);
+    expect(
+      await codigoDeError(db.como(A, () => db.query(`select * from public.tokens_push`))),
+    ).toBe('42501');
+    await db.como(A, () => db.query(`select public.eliminar_token_push($1)`, [TOKEN]));
+    expect(await duenos()).toEqual([]);
+  });
+});
