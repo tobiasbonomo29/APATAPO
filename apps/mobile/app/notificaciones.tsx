@@ -9,9 +9,14 @@ import { Pantalla } from '../src/ui/Pantalla';
 import { Texto } from '../src/ui/Texto';
 
 function contenido(n: Notificacion) {
-  return n.tipo === 'canje_validado'
-    ? textos.notificaciones.canjeValidado(n.datos as never)
-    : textos.notificaciones.premioDesafio(n.datos as never);
+  switch (n.tipo) {
+    case 'canje_validado':
+      return textos.notificaciones.canjeValidado(n.datos as never);
+    case 'premio_desafio':
+      return textos.notificaciones.premioDesafio(n.datos as never);
+    case 'patas_por_vencer':
+      return textos.notificaciones.patasPorVencer(n.datos as never);
+  }
 }
 
 export default function NotificacionesPantalla() {

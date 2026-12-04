@@ -142,7 +142,7 @@ export type UltimoDesafio = {
 
 export type Notificacion = {
   id: string;
-  tipo: 'canje_validado' | 'premio_desafio';
+  tipo: 'canje_validado' | 'premio_desafio' | 'patas_por_vencer';
   datos: Record<string, string | number | undefined>;
   leida: boolean;
   creado_en: string;

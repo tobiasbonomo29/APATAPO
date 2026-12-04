@@ -112,3 +112,45 @@ describe('notificaciones', () => {
     expect(error).toBe('42501');
   });
 });
+
+describe('avisar_patas_por_vencer', () => {
+  const ganar = async (perfil: string, patas: number, venceEnDias: number) =>
+    db.query(
+      `insert into public.movimientos_patas (perfil_id, tipo, cantidad, origen, vence_el, motivo)
+       values ($1, 'ganada', $2, 'pasos', public.hoy_chile() + $3::int, 'x')`,
+      [perfil, patas, venceEnDias],
+    );
+  const gastar = async (perfil: string, patas: number) =>
+    db.query(
+      `insert into public.movimientos_patas (perfil_id, tipo, cantidad, origen, motivo) values ($1, 'gastada', $2, 'canje', 'x')`,
+      [perfil, -patas],
+    );
+  const avisar = async () =>
+    (await db.query<{ n: number }>(`select public.avisar_patas_por_vencer() n`)).rows[0]!.n;
+
+  it('avisa el total que vence dentro de la ventana, sin contar lo ya gastado', async () => {
+    await ganar(A, 10, 3);
+    await ganar(A, 5, 6);
+    await ganar(A, 8, 30);
+    await gastar(A, 4);
+    expect(await avisar()).toBe(1);
+    const lista = await avisos(A);
+    expect(lista).toHaveLength(1);
+    expect(lista[0]).toMatchObject({ tipo: 'patas_por_vencer', datos: { patas: 11, dias: 7 } });
+  });
+
+  it('avisa una sola vez por semana', async () => {
+    await ganar(A, 10, 3);
+    expect(await avisar()).toBe(1);
+    await ganar(A, 2, 4);
+    expect(await avisar()).toBe(0);
+    expect(await avisos(A)).toHaveLength(1);
+  });
+
+  it('no avisa si lo que vence ya se gastó o vence más adelante', async () => {
+    await ganar(A, 10, 3);
+    await gastar(A, 10);
+    await ganar(B, 10, 20);
+    expect(await avisar()).toBe(0);
+  });
+});

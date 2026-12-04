@@ -217,6 +217,10 @@ export const textos = {
       titulo: '¡Ganaste un desafío!',
       cuerpo: `Cumpliste el aporte en "${d.titulo ?? 'el desafío'}". Premio: ${d.premio ?? ''}.`,
     }),
+    patasPorVencer: (d: { patas?: number; dias?: number }) => ({
+      titulo: 'Tienes Patas por vencer',
+      cuerpo: `${d.patas ?? 0} Patas vencen en los próximos ${d.dias ?? 7} días. ¡Úsalas en un premio!`,
+    }),
   },
   historial: {
     ganadas: 'Ganadas',
