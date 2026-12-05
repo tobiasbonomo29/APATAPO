@@ -265,11 +265,23 @@
       // they signed in with a one-time password, magic link, or recovery link.
       // "require_current_password": true,
       // Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-      "max_frequency": "1s",
+      "max_frequency": "60s",
       // Number of characters used in the email OTP.
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
-      "otp_expiry": 3600,
+      "otp_expiry": 600,
+
+      // APATAPO: el panel de comercios entra con un código de 6 dígitos por correo (no enlace).
+      "template": {
+        "magic_link": {
+          "subject": "Tu código de acceso a APATAPO",
+          "content_path": "./supabase/templates/codigo-acceso.html"
+        },
+        "confirmation": {
+          "subject": "Tu código de acceso a APATAPO",
+          "content_path": "./supabase/templates/codigo-acceso.html"
+        }
+      },
 
       // Use a production-ready SMTP server
       // "smtp": {
@@ -526,6 +538,7 @@
     "enviar-sms": { "verify_jwt": false },
     "eliminar-cuenta": { "verify_jwt": true },
     // Llamada por la base (pg_net) con un secreto propio; no lleva JWT de usuario.
-    "enviar-push": { "verify_jwt": false }
+    "enviar-push": { "verify_jwt": false },
+    "invitar-cajero": { "verify_jwt": true }
   }
 }
