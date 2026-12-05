@@ -1,5 +1,7 @@
 import { tokens } from '@apatapo/shared';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -35,6 +37,10 @@ function Navegacion() {
   const { cargando, sesion, perfil } = useSesion();
   const salud = useSalud();
 
+  useAbrirDesdeAviso(
+    !cargando && Boolean(sesion) && Boolean(perfil?.fecha_nacimiento) && salud.listo,
+  );
+
   if (cargando || (sesion && salud.cargando)) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', backgroundColor: tokens.color.fondo }}>
@@ -45,6 +51,7 @@ function Navegacion() {
 
   const conSesion = Boolean(sesion);
   const conDatos = Boolean(perfil?.fecha_nacimiento);
+  const enApp = conSesion && conDatos && salud.listo;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
@@ -57,7 +64,7 @@ function Navegacion() {
       <Stack.Protected guard={conSesion && conDatos && !salud.listo}>
         <Stack.Screen name="permiso-salud" />
       </Stack.Protected>
-      <Stack.Protected guard={conSesion && conDatos && salud.listo}>
+      <Stack.Protected guard={enApp}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="comercio/[id]" options={opcionesConVolver} />
         <Stack.Screen name="canje/[id]" options={{ ...opcionesConVolver, gestureEnabled: false }} />
@@ -68,4 +75,16 @@ function Navegacion() {
       </Stack.Protected>
     </Stack>
   );
+}
+
+/** Al tocar un aviso push, abre la lista de notificaciones (también con la app cerrada). */
+function useAbrirDesdeAviso(listo: boolean) {
+  const respuesta = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    if (!listo || !respuesta) return;
+    if (respuesta.notification.request.content.data?.url === '/notificaciones') {
+      router.push('/notificaciones');
+      void Notifications.clearLastNotificationResponseAsync();
+    }
+  }, [listo, respuesta]);
 }

@@ -5,6 +5,7 @@ import { Alert, StyleSheet, View } from 'react-native';
 import { eliminarCuenta } from '../../src/auth/proveedores';
 import { useSesion } from '../../src/auth/SesionProvider';
 import { textoDeError } from '../../src/lib/errores';
+import { abrirAjustes } from '../../src/notificaciones/push';
 import { proveedorSalud } from '../../src/salud';
 import { Boton } from '../../src/ui/Boton';
 import { Pantalla } from '../../src/ui/Pantalla';
@@ -78,6 +79,7 @@ export default function Perfil() {
           titulo={textos.perfil.accesoPasos}
           onPress={() => proveedorSalud.abrirConfiguracion()}
         />
+        <Boton variante="secundario" titulo={textos.perfil.avisos} onPress={abrirAjustes} />
       </Tarjeta>
 
       <View style={estilos.acciones}>

@@ -86,6 +86,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'react-native-health-connect',
+    ['expo-notifications', { color: '#1B6B4A' }],
     [
       'expo-location',
       {
@@ -119,6 +120,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     entorno,
+    // Necesario para los tokens de Expo Notifications (proyecto de EAS del cliente).
+    ...(process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {}),
     googleMapsIos: Boolean(mapsIos),
   },
 });

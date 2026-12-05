@@ -3,6 +3,7 @@ import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native';
 import type { Notificacion } from '../src/datos/tipos';
+import { TarjetaPermisoPush } from '../src/notificaciones/TarjetaPermisoPush';
 import { fechaHora } from '../src/lib/formato';
 import { supabase } from '../src/lib/supabase';
 import { Pantalla } from '../src/ui/Pantalla';
@@ -41,6 +42,7 @@ export default function NotificacionesPantalla() {
   return (
     <Pantalla refreshControl={<RefreshControl refreshing={cargando} onRefresh={cargar} />}>
       <Stack.Screen options={{ title: textos.notificaciones.titulo }} />
+      <TarjetaPermisoPush />
       {!lista ? (
         <ActivityIndicator color={tokens.color.primario} />
       ) : lista.length === 0 ? (

@@ -76,6 +76,14 @@ Alcance por hito: en el Hito 1 se implementan `perfiles`, `parametros`, `pasos_d
 - La app sincroniza al abrir Inicio, al volver a primer plano y con pull-to-refresh. Envía totales por día; el servidor guarda el mayor total visto por día y otorga solo la diferencia de Patas (idempotente y serializado por fila).
 - Un día con más pasos que `pasos_dia_sospechoso` queda marcado y no otorga Patas nuevas hasta revisión del admin (Hito 3).
 
+### Notificaciones
+
+- Los avisos se crean en la base (`public.notificaciones`) por triggers o tareas programadas: canje validado, premio de desafío y Patas por vencer (semanal, 13:00 UTC). Se guarda el tipo y los datos; el texto vive en `packages/shared` y lo usan la app y la Edge Function.
+- Push: un trigger con pg_net llama a la Edge Function `enviar-push`, que envía por el servicio de Expo a los tokens de la persona y borra los dados de baja. La URL y el secreto se cargan por entorno en Supabase Vault (`url_enviar_push`, `secreto_enviar_push`) y en el secreto `PUSH_WEBHOOK_SECRET` de la función. Sin eso, los avisos quedan solo dentro de la app.
+- La app pide el permiso desde la pantalla de Notificaciones, con una explicación previa; nunca al abrir por primera vez. El token se registra con `registrar_token_push` y se borra al cerrar sesión.
+- Requiere `EAS_PROJECT_ID` (proyecto de EAS del cliente) y, en iOS, la clave APNs cargada en EAS; en Android, las credenciales FCM en EAS.
+- `enviar-push` importa los textos desde `packages/shared` con ruta relativa. Si el despliegue de Supabase no incluye archivos fuera de `supabase/functions`, el plan B es copiar el archivo en el paso de CI antes de desplegar.
+
 ### Errores de negocio
 
 Las funciones de Postgres levantan SQLSTATE propios (`AP001` menor de edad, `AP002` datos inválidos, `AP003` cuenta bloqueada, `AP004` no autenticado, `AP005` onboarding incompleto). La app traduce el código con `mensajeDeError` de `packages/shared`; nunca muestra el mensaje crudo.

@@ -195,6 +195,7 @@ export const textos = {
     celular: 'Celular',
     celularNoVerificado: 'Sin verificar',
     permisos: 'Permisos',
+    avisos: 'Avisos',
     accesoPasos: 'Acceso a tus pasos',
     eliminarCuenta: 'Eliminar cuenta',
     eliminarConfirmacionTitulo: '¿Eliminar tu cuenta?',
@@ -209,6 +210,14 @@ export const textos = {
     titulo: 'Notificaciones',
     abrir: (n: number) => (n > 0 ? `Notificaciones, ${n} sin leer` : 'Notificaciones'),
     vacio: 'Todavía no tienes avisos. Aquí verás tus canjes y premios.',
+    permisoTitulo: 'Activa los avisos',
+    permisoExplicacion:
+      'Te avisamos cuando se confirma un canje, cuando ganas un desafío y antes de que venzan tus Patas. Nada más.',
+    activar: 'Activar avisos',
+    permisoDenegado:
+      'Los avisos están desactivados para APATAPO. Puedes activarlos en los ajustes del teléfono.',
+    abrirAjustes: 'Abrir ajustes',
+    canal: 'Avisos de APATAPO',
     canjeValidado: (d: { premio?: string; comercio?: string; patas?: number }) => ({
       titulo: 'Canje exitoso',
       cuerpo: `Canjeaste ${d.premio ?? 'un premio'} en ${d.comercio ?? 'un local'} por ${d.patas ?? 0} Patas.`,

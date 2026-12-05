@@ -10,6 +10,7 @@ import {
 } from 'react';
 import type { Perfil } from '../datos/tipos';
 import { supabase } from '../lib/supabase';
+import { activarPush, desactivarPush } from '../notificaciones/push';
 import { registrarDispositivo } from './dispositivo';
 
 type Sesion = {
@@ -55,7 +56,11 @@ export function SesionProvider({ children }: { children: ReactNode }) {
       if (evento === 'SIGNED_IN' || evento === 'USER_UPDATED' || evento === 'SIGNED_OUT') {
         void cargarPerfil(nueva);
       }
-      if (evento === 'SIGNED_IN') void registrarDispositivo();
+      if (evento === 'SIGNED_IN') {
+        void registrarDispositivo();
+        // Solo registra el token si el permiso ya está dado; no muestra el diálogo.
+        void activarPush(false);
+      }
     });
 
     return () => {
@@ -71,6 +76,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
       perfil,
       recargarPerfil: () => cargarPerfil(sesion),
       cerrarSesion: async () => {
+        await desactivarPush().catch(() => undefined);
         await supabase.auth.signOut();
       },
     }),
