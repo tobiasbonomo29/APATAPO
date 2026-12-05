@@ -1,3 +1,4 @@
+import { registrarEvento } from '../lib/observabilidad';
 import {
   createContext,
   useCallback,
@@ -55,7 +56,9 @@ export function SaludProvider({ children }: { children: ReactNode }) {
       listo:
         disponibilidad === 'disponible' && (permiso === 'concedido' || permiso === 'desconocido'),
       solicitar: async () => {
-        setPermiso(await proveedorSalud.solicitarPermiso());
+        const r = await proveedorSalud.solicitarPermiso();
+        registrarEvento('permiso_salud', { resultado: r });
+        setPermiso(r);
       },
       refrescar,
     }),

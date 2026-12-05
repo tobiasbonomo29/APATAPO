@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { Perfil } from '../datos/tipos';
+import { identificar } from '../lib/observabilidad';
 import { supabase } from '../lib/supabase';
 import { activarPush, desactivarPush } from '../notificaciones/push';
 import { registrarDispositivo } from './dispositivo';
@@ -53,6 +54,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
 
     const { data: sub } = supabase.auth.onAuthStateChange((evento, nueva) => {
       setSesion(nueva);
+      identificar(nueva?.user.id ?? null);
       if (evento === 'SIGNED_IN' || evento === 'USER_UPDATED' || evento === 'SIGNED_OUT') {
         void cargarPerfil(nueva);
       }

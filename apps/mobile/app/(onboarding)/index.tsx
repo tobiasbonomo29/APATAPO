@@ -1,3 +1,4 @@
+import { registrarEvento } from '../../src/lib/observabilidad';
 import { esquemaOnboarding, errorDeNegocio, textos, tokens, type Comuna } from '@apatapo/shared';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -52,6 +53,7 @@ export default function DatosPersonales() {
       router.replace('/(onboarding)/menor');
       return;
     }
+    if (!error) registrarEvento('registro');
     if (error) {
       setErrores({ general: textoDeError(error) });
       return;

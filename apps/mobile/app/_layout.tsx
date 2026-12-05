@@ -6,9 +6,12 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SesionProvider, useSesion } from '../src/auth/SesionProvider';
+import { conObservabilidad } from '../src/lib/observabilidad';
 import { SaludProvider, useSalud } from '../src/salud/SaludProvider';
 
-export default function RootLayout() {
+export default conObservabilidad(RootLayout);
+
+function RootLayout() {
   return (
     <SafeAreaProvider>
       <SesionProvider>

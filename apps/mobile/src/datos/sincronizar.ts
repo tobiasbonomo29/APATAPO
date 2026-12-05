@@ -4,6 +4,7 @@ import {
   MAX_DIAS_ATRAS_PLATAFORMA,
   sumarDias,
 } from '@apatapo/shared';
+import { registrarEvento } from '../lib/observabilidad';
 import { supabase } from '../lib/supabase';
 import { proveedorSalud } from '../salud';
 import type { ResultadoSync } from './tipos';
@@ -32,5 +33,7 @@ export async function sincronizarPasos(): Promise<ResultadoSync> {
     p_dias: dias.filter((d) => d.pasos > 0),
   });
   if (error) throw error;
-  return data as ResultadoSync;
+  const r = data as ResultadoSync;
+  registrarEvento('sync', { dias: dias.length });
+  return r;
 }

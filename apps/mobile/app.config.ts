@@ -87,6 +87,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'react-native-health-connect',
     ['expo-notifications', { color: '#1B6B4A' }],
+    // Sube los source maps a Sentry en los builds de EAS (requiere SENTRY_AUTH_TOKEN en EAS).
+    ...(process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
+      ? [
+          [
+            '@sentry/react-native/expo',
+            { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT },
+          ] as [string, unknown],
+        ]
+      : []),
     [
       'expo-location',
       {

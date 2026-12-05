@@ -1,3 +1,4 @@
+import { registrarEvento } from '../../src/lib/observabilidad';
 import { textos, tokens } from '@apatapo/shared';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -57,6 +58,10 @@ export default function CodigoCanje() {
   const [ocupado, setOcupado] = useState(false);
 
   useEstadoCanje(p.id, estado === 'pendiente', setEstado);
+
+  useEffect(() => {
+    if (estado === 'validado') registrarEvento('canje_validado', { premio_id: p.premioId });
+  }, [estado, p.premioId]);
 
   useEffect(() => {
     if (estado !== 'pendiente') return;

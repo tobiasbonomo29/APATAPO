@@ -1,3 +1,4 @@
+import { registrarEvento } from '../lib/observabilidad';
 import { supabase } from '../lib/supabase';
 import type { Categoria, CodigoCanje, ComercioResumen, FichaComercio } from './tipos';
 
@@ -38,6 +39,7 @@ export async function fichaComercio(id: string): Promise<FichaComercio> {
 export async function generarCodigo(premioId: string): Promise<CodigoCanje> {
   const { data, error } = await supabase.rpc('generar_codigo_canje', { p_premio_id: premioId });
   if (error) throw error;
+  registrarEvento('canje_iniciado', { premio_id: premioId });
   return data as CodigoCanje;
 }
 
