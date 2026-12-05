@@ -85,6 +85,11 @@ describe('comercios', () => {
     );
     expect(lista[0]).toMatchObject({ estado: 'aprobado', categoria: 'cafe' });
     expect(await auditoria()).toEqual(['comercio_actualizado']);
+    await comoAdmin(`select public.admin_actualizar_comercio($1, 'pausado', null)`, [id]);
+    const [pausado] = await comoAdmin<{ estado: string; categoria: string }[]>(
+      `select public.admin_comercios() r`,
+    );
+    expect(pausado).toMatchObject({ estado: 'pausado', categoria: 'cafe' });
   });
 });
 
