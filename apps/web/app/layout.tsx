@@ -15,6 +15,7 @@ const variablesTema = {
   '--color-texto-secundario': tokens.color.textoSecundario,
   '--color-primario': tokens.color.primario,
   '--color-error': tokens.color.error,
+  '--color-borde': tokens.color.borde,
   '--espacio-sm': `${tokens.espacio.sm}px`,
   '--espacio-md': `${tokens.espacio.md}px`,
   '--espacio-lg': `${tokens.espacio.lg}px`,

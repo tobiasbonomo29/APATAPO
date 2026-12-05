@@ -64,12 +64,14 @@ Solo se usan en desarrollo y CI; no se incluyen en la app ni en la web.
 
 ## Web (apps/web)
 
-| Librería                       | Versión         | Licencia | Costo | Uso                                | Estado    | Notas                       |
-| ------------------------------ | --------------- | -------- | ----- | ---------------------------------- | --------- | --------------------------- |
-| next                           | 16.4.6          | MIT      | No    | Framework web (panel y backoffice) | instalada |                             |
-| react                          | 19.3.0          | MIT      | No    | UI                                 | instalada | Fijada igual que en la app. |
-| react-dom                      | 19.3.0          | MIT      | No    | UI                                 | instalada |                             |
-| @types/react, @types/react-dom | 19.3.3 / 19.3.0 | MIT      | No    | Tipos (desarrollo)                 | instalada |                             |
+| Librería                       | Versión         | Licencia | Costo | Uso                                                                             | Estado    | Notas                        |
+| ------------------------------ | --------------- | -------- | ----- | ------------------------------------------------------------------------------- | --------- | ---------------------------- |
+| next                           | 16.4.6          | MIT      | No    | Framework web (panel y backoffice)                                              | instalada |                              |
+| react                          | 19.3.0          | MIT      | No    | UI                                                                              | instalada | Fijada igual que en la app.  |
+| react-dom                      | 19.3.0          | MIT      | No    | UI                                                                              | instalada |                              |
+| @supabase/ssr                  | 0.12.7          | MIT      | No    | Sesión de Supabase con cookies en Next.js (proxy, Server Components y acciones) | instalada |                              |
+| @supabase/supabase-js          | 2.120.0         | MIT      | No    | Cliente de Supabase (RPC de backoffice y panel)                                 | instalada | Misma versión que en la app. |
+| @types/react, @types/react-dom | 19.3.3 / 19.3.0 | MIT      | No    | Tipos (desarrollo)                                                              | instalada |                              |
 
 ## Compartidas (packages/shared)
 

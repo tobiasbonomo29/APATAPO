@@ -84,6 +84,16 @@ Alcance por hito: en el Hito 1 se implementan `perfiles`, `parametros`, `pasos_d
 - Requiere `EAS_PROJECT_ID` (proyecto de EAS del cliente) y, en iOS, la clave APNs cargada en EAS; en Android, las credenciales FCM en EAS.
 - `enviar-push` importa los textos desde `packages/shared` con ruta relativa. Si el despliegue de Supabase no incluye archivos fuera de `supabase/functions`, el plan B es copiar el archivo en el paso de CI antes de desplegar.
 
+### Backoffice (apps/web, /admin)
+
+- Acceso: login con correo y contraseña de Supabase Auth. El proxy de Next (`proxy.ts`) refresca la sesión y manda a `/ingresar` a quien no la tiene; el layout de `/admin` muestra "sin acceso" si la cuenta no es admin.
+- La autorización real está en la base: cada función `admin_*` llama a `exigir_admin()` (error AP018 si no corresponde) y registra la acción en `auditoria_admin`. La web no usa la service role.
+- Alta de una persona administradora (una vez por entorno, desde el SQL editor de Supabase):
+  1. Crear el usuario en Authentication > Users (correo y contraseña).
+  2. `insert into public.administradores (user_id, correo) select id, email from auth.users where email = '<correo>';`
+- Funciones: resumen, comercios (aprobar, pausar, rechazar, clasificar), desafíos (crear en borrador, activar uno a la vez, cerrar con cálculo de ganadores), alertas de fraude (revisar, bloquear cuenta, pausar comercio), personas (bloquear, poner en revisión, ajustar Patas con motivo), canjes y parámetros (validados por tipo; `dias_atras_pasos` ≤ 30).
+- Nota: el trigger de `auth.users` crea un perfil para todo usuario de Auth, también para admins y comercios. Esos perfiles quedan sin onboarding y no aparecen en las búsquedas de personas.
+
 ### Errores de negocio
 
 Las funciones de Postgres levantan SQLSTATE propios (`AP001` menor de edad, `AP002` datos inválidos, `AP003` cuenta bloqueada, `AP004` no autenticado, `AP005` onboarding incompleto). La app traduce el código con `mensajeDeError` de `packages/shared`; nunca muestra el mensaje crudo.
