@@ -1,5 +1,5 @@
 import { textos } from '@apatapo/shared';
-import { leer, numero, type Params } from '../../../lib/admin';
+import { leer, numero, type Params } from '../../../lib/datos';
 import { activarDesafio, cerrarDesafio, crearDesafio } from '../acciones';
 import { Aviso } from '../Aviso';
 import { BotonConfirmar } from '../BotonConfirmar';

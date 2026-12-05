@@ -1,6 +1,6 @@
 import { textos } from '@apatapo/shared';
 import Link from 'next/link';
-import { leer, numero } from '../../lib/admin';
+import { leer, numero } from '../../lib/datos';
 
 const t = textos.web.admin;
 

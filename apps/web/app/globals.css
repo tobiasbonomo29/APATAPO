@@ -208,3 +208,145 @@ small {
   border-color: var(--color-error);
   color: var(--color-error);
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.boton {
+  background: var(--color-primario);
+  color: #fff;
+  padding: 0 var(--espacio-md);
+  border-radius: 8px;
+  text-decoration: none;
+  margin-bottom: var(--espacio-md);
+}
+
+.lista {
+  padding-left: var(--espacio-md);
+}
+
+.aviso-info {
+  border-color: var(--color-texto-secundario);
+  color: var(--color-texto);
+}
+
+.validar {
+  display: flex;
+  gap: var(--espacio-sm);
+}
+
+.validar .codigo {
+  flex: 1;
+  font-size: 2.5rem;
+  letter-spacing: 0.5em;
+  text-align: center;
+  min-height: 72px;
+  font-variant-numeric: tabular-nums;
+}
+
+.validar button {
+  font-size: 1.25rem;
+  min-height: 72px;
+}
+
+.resultado-zona {
+  min-height: 120px;
+  margin-top: var(--espacio-md);
+}
+
+.resultado {
+  display: grid;
+  gap: 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: var(--espacio-md);
+  border-radius: 12px;
+  color: #fff;
+}
+
+.resultado small {
+  color: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.resultado-ok {
+  background: var(--color-primario);
+}
+
+.resultado-error {
+  background: var(--color-error);
+}
+
+.horario {
+  display: grid;
+  gap: var(--espacio-sm);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+.horario .dia {
+  width: 90px;
+}
+
+.tarjeta-form {
+  padding: var(--espacio-md);
+  margin-bottom: var(--espacio-md);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+}
+
+.tarjeta-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.tarjeta-form .casilla {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+}
+
+.barras td {
+  position: relative;
+  width: 100%;
+}
+
+.barras th {
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.barra-dato {
+  display: inline-block;
+  height: 20px;
+  min-width: 2px;
+  background: var(--color-primario);
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.barra-valor {
+  margin-left: var(--espacio-sm);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--espacio-sm) var(--espacio-md);
+}
+
+.datos dt {
+  color: var(--color-texto-secundario);
+}
+
+.datos dd {
+  margin: 0;
+}

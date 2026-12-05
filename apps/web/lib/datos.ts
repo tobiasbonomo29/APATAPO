@@ -10,7 +10,7 @@ export function valor(sp: Record<string, string | string[] | undefined>, clave: 
   return s ? s : null;
 }
 
-/** Llama una función admin_* desde un Server Component. El rol se verifica en la base. */
+/** Llama una función de la base desde un Server Component. El rol se verifica en la base. */
 export async function leer<T>(funcion: string, args?: Record<string, unknown>): Promise<T> {
   const supabase = await supabaseServidor();
   const { data, error } = await supabase.rpc(funcion, args);

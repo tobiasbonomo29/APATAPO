@@ -25,7 +25,8 @@ export async function actualizarSesion(request: NextRequest) {
   if (!user && protegida) {
     const url = request.nextUrl.clone();
     url.pathname = '/ingresar';
-    url.search = `?siguiente=${encodeURIComponent(request.nextUrl.pathname)}`;
+    const admin = request.nextUrl.pathname.startsWith('/admin');
+    url.search = `?siguiente=${encodeURIComponent(request.nextUrl.pathname)}${admin ? '&modo=clave' : ''}`;
     return NextResponse.redirect(url);
   }
   return respuesta;

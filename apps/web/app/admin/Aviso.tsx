@@ -1,4 +1,4 @@
-import { resultado } from '../../lib/admin';
+import { resultado } from '../../lib/datos';
 
 export function Aviso({ sp }: { sp: Record<string, string | string[] | undefined> }) {
   const r = resultado(sp);

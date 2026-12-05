@@ -1,5 +1,5 @@
 import { textos } from '@apatapo/shared';
-import { leer, numero, valor, type Params } from '../../../lib/admin';
+import { leer, numero, valor, type Params } from '../../../lib/datos';
 import { actualizarComercio } from '../acciones';
 import { Aviso } from '../Aviso';
 

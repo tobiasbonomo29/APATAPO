@@ -1,6 +1,6 @@
 import { textos } from '@apatapo/shared';
 import Link from 'next/link';
-import { fecha, leer, valor, type Params } from '../../../lib/admin';
+import { fecha, leer, valor, type Params } from '../../../lib/datos';
 import { actualizarComercio, cambiarEstadoPerfil, revisarAlerta } from '../acciones';
 import { Aviso } from '../Aviso';
 

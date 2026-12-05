@@ -23,7 +23,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect('/ingresar?siguiente=/admin');
+  if (!user) redirect('/ingresar?siguiente=/admin&modo=clave');
 
   const { data: esAdmin } = await supabase.rpc('es_admin');
 

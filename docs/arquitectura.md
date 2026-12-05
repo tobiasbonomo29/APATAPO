@@ -84,9 +84,18 @@ Alcance por hito: en el Hito 1 se implementan `perfiles`, `parametros`, `pasos_d
 - Requiere `EAS_PROJECT_ID` (proyecto de EAS del cliente) y, en iOS, la clave APNs cargada en EAS; en Android, las credenciales FCM en EAS.
 - `enviar-push` importa los textos desde `packages/shared` con ruta relativa. Si el despliegue de Supabase no incluye archivos fuera de `supabase/functions`, el plan B es copiar el archivo en el paso de CI antes de desplegar.
 
+### Panel de comercios (apps/web, /panel)
+
+- Acceso con un código de 6 dígitos por correo (Supabase Auth, plantilla `supabase/templates/codigo-acceso.html`). Solo el flujo de registro de comercio crea cuentas nuevas; los cajeros los agrega el dueño.
+- Registro: la web normaliza el RUT, geocodifica la dirección en el servidor (`GOOGLE_GEOCODING_API_KEY`, solo servidor) y llama a `registrar_comercio`. El comercio queda `pendiente` hasta que un admin lo aprueba.
+- Dueño: premios (`guardar_premio`), horario (`actualizar_horario_comercio`), equipo y métricas. Cajero: solo validar códigos (`validar_canje`), con la respuesta en la misma pantalla.
+- Invitar cajero: Edge Function `invitar-cajero` (service role) verifica con la sesión de quien llama que es dueño, crea el usuario de Auth si no existe y lo agrega como cajero (máximo 10 por comercio).
+- Los premios ya no se escriben directo en la tabla: todo pasa por funciones que verifican el rol.
+- Producción: configurar SMTP propio en Supabase (el SMTP incluido tiene límites muy bajos y es solo para pruebas).
+
 ### Backoffice (apps/web, /admin)
 
-- Acceso: login con correo y contraseña de Supabase Auth. El proxy de Next (`proxy.ts`) refresca la sesión y manda a `/ingresar` a quien no la tiene; el layout de `/admin` muestra "sin acceso" si la cuenta no es admin.
+- Acceso: login con correo y contraseña de Supabase Auth (`/ingresar?modo=clave`). El proxy de Next (`proxy.ts`) refresca la sesión y manda a `/ingresar` a quien no la tiene; el layout de `/admin` muestra "sin acceso" si la cuenta no es admin.
 - La autorización real está en la base: cada función `admin_*` llama a `exigir_admin()` (error AP018 si no corresponde) y registra la acción en `auditoria_admin`. La web no usa la service role.
 - Alta de una persona administradora (una vez por entorno, desde el SQL editor de Supabase):
   1. Crear el usuario en Authentication > Users (correo y contraseña).

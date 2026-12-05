@@ -1,5 +1,5 @@
 import { textos } from '@apatapo/shared';
-import { fecha, leer, numero, valor, type Params } from '../../../lib/admin';
+import { fecha, leer, numero, valor, type Params } from '../../../lib/datos';
 import { ajustarPatas, cambiarEstadoPerfil } from '../acciones';
 import { Aviso } from '../Aviso';
 

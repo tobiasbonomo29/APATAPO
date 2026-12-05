@@ -1,11 +1,48 @@
 import { textos } from '@apatapo/shared';
+import type { Route } from 'next';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { leer } from '../../lib/datos';
+import { salir } from '../ingresar/acciones';
 
-/** Panel de comercios (dueño y cajero). El acceso por rol se agrega con la autenticación. */
-export default function Panel() {
+const t = textos.web.panel;
+
+type MiComercio = { id: string; nombre: string; estado: string; rol: string };
+
+/** Entrada al panel: sin comercio → registro; con uno → directo a él; con varios → elegir. */
+export default async function Panel() {
+  const comercios = await leer<MiComercio[]>('mis_comercios');
+  if (comercios.length === 1) redirect(`/panel/${comercios[0]!.id}` as Route);
+
   return (
-    <main>
-      <h1>{textos.web.panel.titulo}</h1>
-      <p>{textos.web.enConstruccion}</p>
+    <main className="angosto">
+      <h1>{t.titulo}</h1>
+      {comercios.length === 0 ? (
+        <>
+          <p>{t.sinComercios}</p>
+          <Link href="/panel/registro" className="boton">
+            {t.registrarComercio}
+          </Link>
+        </>
+      ) : (
+        <>
+          <h2>{t.elegir}</h2>
+          <ul className="lista">
+            {comercios.map((c) => (
+              <li key={c.id}>
+                <Link href={`/panel/${c.id}` as Route}>
+                  {c.nombre} · {t.roles[c.rol]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <form action={salir}>
+        <button type="submit" className="secundario">
+          {textos.web.ingresar.salir}
+        </button>
+      </form>
     </main>
   );
 }

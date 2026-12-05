@@ -1,5 +1,5 @@
 import { textos } from '@apatapo/shared';
-import { fecha, leer, valor, type Params } from '../../../lib/admin';
+import { fecha, leer, valor, type Params } from '../../../lib/datos';
 
 const t = textos.web.admin;
 const k = t.canjes;
