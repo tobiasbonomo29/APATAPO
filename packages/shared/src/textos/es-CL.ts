@@ -265,6 +265,7 @@ export const textos = {
     celular_no_verificado: 'Verifica tu celular antes de canjear.',
     dispositivo_compartido: 'Este teléfono tiene otra cuenta asociada, por eso no puedes canjear.',
     no_autorizado: 'No tienes permiso para hacer esto.',
+    desafio_activo_existente: 'Ya hay un desafío activo. Ciérralo antes de activar otro.',
   },
   web: {
     enConstruccion: 'Sección en construcción.',

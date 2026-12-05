@@ -19,6 +19,7 @@ export const CODIGOS_ERROR = {
   AP016: 'celular_no_verificado',
   AP017: 'dispositivo_compartido',
   AP018: 'no_autorizado',
+  AP019: 'desafio_activo_existente',
 } as const;
 
 export type ErrorNegocio = (typeof CODIGOS_ERROR)[keyof typeof CODIGOS_ERROR];
