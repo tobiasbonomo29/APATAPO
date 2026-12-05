@@ -429,18 +429,24 @@ describe('RLS de comercios y canjes', () => {
     expect(ajeno.rows).toHaveLength(0);
   });
 
-  it('el dueño crea premios solo en su comercio; el cajero no', async () => {
-    const insertar = (quien: string, c: string) =>
+  it('el dueño crea premios solo en su comercio y por función; el cajero no', async () => {
+    const crear = (quien: string, c: string) =>
       db.como(quien, () =>
         codigoDeError(
-          db.query(
-            `insert into public.premios (comercio_id, titulo, precio_patas, cupo_diario) values ($1, 'Nuevo', 5, 5)`,
-            [c],
-          ),
+          db.query(`select public.guardar_premio($1, null, 'Nuevo', '', 5, 5, true)`, [c]),
         ),
       );
-    expect(await insertar(DUENO, comercio)).toBeNull();
-    expect(await insertar(DUENO, otroComercio)).toBe('42501');
-    expect(await insertar(CAJERO, comercio)).toBe('42501');
+    expect(await crear(DUENO, comercio)).toBeNull();
+    expect(await crear(DUENO, otroComercio)).toBe('AP018');
+    expect(await crear(CAJERO, comercio)).toBe('AP018');
+    const directo = await db.como(DUENO, () =>
+      codigoDeError(
+        db.query(
+          `insert into public.premios (comercio_id, titulo, precio_patas, cupo_diario) values ($1, 'Nuevo', 5, 5)`,
+          [comercio],
+        ),
+      ),
+    );
+    expect(directo).toBe('42501');
   });
 });

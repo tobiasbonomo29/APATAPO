@@ -15,6 +15,7 @@ const STUB_SUPABASE = `
   create schema auth;
   create table auth.users (
     id uuid primary key,
+    email text,
     phone text,
     phone_confirmed_at timestamptz,
     created_at timestamptz not null default now()
@@ -23,7 +24,7 @@ const STUB_SUPABASE = `
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
-  grant usage on schema public to anon, authenticated;
+  grant usage on schema public to anon, authenticated, service_role;
   create publication supabase_realtime;
 `;
 
@@ -72,7 +73,10 @@ export type Db = PGlite & {
   /** Ejecuta como la persona usuaria `id` (rol authenticated, con RLS). */
   como<T>(id: string, fn: () => Promise<T>): Promise<T>;
   /** Crea un usuario en auth (y su perfil por trigger). */
-  crearUsuario(id: string, opciones?: { celular?: string; confirmado?: boolean }): Promise<void>;
+  crearUsuario(
+    id: string,
+    opciones?: { celular?: string; confirmado?: boolean; correo?: string },
+  ): Promise<void>;
   /** Crea un usuario con el onboarding completo. */
   crearPersona(id: string): Promise<void>;
 };
@@ -100,12 +104,11 @@ export async function crearDb(): Promise<Db> {
     }
   };
 
-  db.crearUsuario = async (id, { celular, confirmado } = {}) => {
-    await pg.query('insert into auth.users (id, phone, phone_confirmed_at) values ($1, $2, $3)', [
-      id,
-      celular ?? null,
-      confirmado ? new Date() : null,
-    ]);
+  db.crearUsuario = async (id, { celular, confirmado, correo } = {}) => {
+    await pg.query(
+      'insert into auth.users (id, email, phone, phone_confirmed_at) values ($1, $2, $3, $4)',
+      [id, correo ?? null, celular ?? null, confirmado ? new Date() : null],
+    );
   };
 
   db.crearPersona = async (id) => {
