@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="es-CL"
+      data-scroll-behavior="smooth"
       style={variablesTema}
       className={`${fuenteTitulo.variable} ${fuenteCuerpo.variable}`}
     >
