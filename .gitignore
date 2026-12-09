@@ -52,3 +52,6 @@ next-env.d.ts
 
 # Contexto local del agente
 /CLAUDE.md
+
+# Vinculación local con Vercel (vercel link)
+.vercel
