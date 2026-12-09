@@ -1,14 +1,14 @@
 import { textos } from '@apatapo/shared';
-import type { Route } from 'next';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { supabaseServidor } from '../../lib/supabase/servidor';
 import { salir } from '../ingresar/acciones';
+import { Isotipo } from '../_ui/Logo';
+import { Navegacion } from '../_ui/Navegacion';
 
 const t = textos.web.admin;
 
-const MENU: { href: Route; texto: string }[] = [
+const MENU: { href: string; texto: string }[] = [
   { href: '/admin', texto: t.menu.resumen },
   { href: '/admin/comercios', texto: t.menu.comercios },
   { href: '/admin/desafios', texto: t.menu.desafios },
@@ -30,9 +30,13 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   return (
     <>
       <header className="barra">
-        <strong>
-          {textos.general.nombreApp} · {t.titulo}
-        </strong>
+        <div className="barra-titulo">
+          <Isotipo tamano={36} />
+          <div className="barra-contexto">
+            <strong>{textos.general.nombreApp}</strong>
+            <small>{t.titulo}</small>
+          </div>
+        </div>
         <form action={salir}>
           <button type="submit" className="secundario">
             {textos.web.ingresar.salir}
@@ -41,13 +45,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       </header>
       {esAdmin ? (
         <>
-          <nav className="menu" aria-label={t.titulo}>
-            {MENU.map((m) => (
-              <Link key={m.href} href={m.href}>
-                {m.texto}
-              </Link>
-            ))}
-          </nav>
+          <Navegacion etiqueta={t.titulo} items={MENU} raiz="/admin" />
           <main>{children}</main>
         </>
       ) : (

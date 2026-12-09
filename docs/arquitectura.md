@@ -84,6 +84,18 @@ Alcance por hito: en el Hito 1 se implementan `perfiles`, `parametros`, `pasos_d
 - Requiere `EAS_PROJECT_ID` (proyecto de EAS del cliente) y, en iOS, la clave APNs cargada en EAS; en Android, las credenciales FCM en EAS.
 - `enviar-push` importa los textos desde `packages/shared` con ruta relativa. Si el despliegue de Supabase no incluye archivos fuera de `supabase/functions`, el plan B es copiar el archivo en el paso de CI antes de desplegar.
 
+### Sitio público (apps/web, / y /comercios)
+
+- Landing para personas (`/`) y página para comercios (`/comercios`), en el grupo de rutas `app/(sitio)` con su propia cabecera y pie. La copia vive en `textos.web.sitio`.
+- Las cifras de las reglas (pasos por Pata, tope diario, racha, vigencia, frecuencia de canje, duración del código) se leen sin sesión con la función `parametros_publicos()`, que devuelve solo los parámetros con `publico = true`. La tabla `parametros` sigue cerrada para `anon`. Las páginas se regeneran cada hora (`revalidate = 3600`); si la base no responde, se muestran sin cifras.
+- Las insignias de App Store y Google Play se muestran como "muy pronto", sin enlace, hasta que la app esté publicada.
+
+### Sistema de diseño
+
+- Tokens en `packages/shared/src/tema/tokens.ts`: lima `#C6F432`, azul noche `#0F1B2D` y fondo crema `#FAF7F0`, tomados de la demo de marca. Tipografías: Plus Jakarta Sans (títulos) e Inter (cuerpo). En la web, `next/font` las sirve desde el propio sitio.
+- El lima es solo relleno, con texto noche encima. Texto, links e íconos de acción sobre fondo claro usan `acento` (`#2E6B00`). Los pares de contraste se testean a 4.5:1.
+- La web expone todos los tokens como variables CSS (`--color-*`, `--espacio-*`, `--radio-*`) desde `app/layout.tsx`.
+
 ### Panel de comercios (apps/web, /panel)
 
 - Acceso con un código de 6 dígitos por correo (Supabase Auth, plantilla `supabase/templates/codigo-acceso.html`). Solo el flujo de registro de comercio crea cuentas nuevas; los cajeros los agrega el dueño.

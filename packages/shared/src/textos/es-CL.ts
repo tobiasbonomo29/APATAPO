@@ -269,6 +269,297 @@ export const textos = {
   },
   web: {
     enConstruccion: 'Sección en construcción.',
+    /** Sitio público: landing (/) y página para comercios (/comercios). */
+    sitio: {
+      descripcion:
+        'APATAPO convierte tus pasos en Patas que canjeas en cafés, restaurantes y locales de bienestar de tu barrio, en Santiago.',
+      lema: 'Camina tu barrio. Suma Patas. Canjéalas a la vuelta de la esquina.',
+      saltarAlContenido: 'Saltar al contenido',
+      nav: {
+        principal: 'Navegación principal',
+        comoFunciona: 'Cómo funciona',
+        desafios: 'Desafíos',
+        comercios: 'Para comercios',
+        preguntas: 'Preguntas',
+        ingresar: 'Ingresar',
+        descargar: 'Descargar la app',
+        abrirMenu: 'Abrir menú',
+      },
+      tiendas: {
+        proximamente: 'Muy pronto en',
+        appStore: 'App Store',
+        googlePlay: 'Google Play',
+      },
+      hero: {
+        etiqueta: 'Santiago de Chile · Gratis',
+        titulo: 'Tus pasos valen',
+        tituloDestacado: 'café, almuerzo y más',
+        texto:
+          'Camina como siempre. APATAPO cuenta tus pasos desde el teléfono, los convierte en Patas y tú las canjeas en locales de tu comuna.',
+        ctaPrincipal: 'Quiero la app',
+        ctaSecundario: 'Tengo un comercio',
+        garantias: ['Sin relojes ni aparatos', 'Sin tarjeta', 'Solo leemos tus pasos'],
+      },
+      mockup: {
+        etiqueta: 'Vista previa de la app APATAPO',
+        saludo: '¡Hola, Cami!',
+        saldo: '42 Patas',
+        pasos: '8.214',
+        pasosHoy: 'pasos hoy',
+        meta: 'Meta: 10.000',
+        patasHoy: '8 Patas ganadas hoy',
+        premio: 'Café filtrado',
+        local: 'Tostaduría del barrio',
+        precio: '20 Patas',
+        canjear: 'Canjear',
+      },
+      comoFunciona: {
+        etiqueta: 'Cómo funciona',
+        titulo: 'Así de simple',
+        pasos: [
+          {
+            titulo: 'Camina como siempre',
+            texto:
+              'APATAPO lee el conteo de pasos desde Apple Salud o Health Connect. No necesitas reloj ni pulsera.',
+          },
+          {
+            titulo: 'Suma Patas',
+            texto:
+              'Tus pasos se convierten en Patas todos los días. Desde los primeros pasos ya vas sumando.',
+          },
+          {
+            titulo: 'Elige un premio cerca',
+            texto: 'En el mapa ves los locales adheridos de tu comuna y lo que cuesta cada premio.',
+          },
+          {
+            titulo: 'Canjea en caja',
+            texto:
+              'La app te muestra un código de 4 dígitos. Lo dices en caja, lo validan y listo: te descontamos las Patas.',
+          },
+        ],
+      },
+      reglas: {
+        etiqueta: 'Reglas claras',
+        titulo: 'Premios reales, sin letra chica',
+        texto: 'Estas son las reglas vigentes del programa. Si cambian, se actualizan acá.',
+        conversion: (pasos: number) => ({
+          cifra: `${pasos.toLocaleString('es-CL')}`,
+          titulo: 'pasos = 1 Pata',
+          texto: 'La conversión es la misma para todas las personas.',
+        }),
+        tope: (patas: number) => ({
+          cifra: `${patas}`,
+          titulo: 'Patas máximo al día',
+          texto: 'Un tope diario para que el programa sea justo para todos.',
+        }),
+        racha: (dias: number, pasos: number, bono: number) => ({
+          cifra: `+${bono}`,
+          titulo: 'Patas por racha',
+          texto: `Camina ${pasos.toLocaleString('es-CL')} pasos ${dias} días seguidos y gana un bono.`,
+        }),
+        vencimiento: (dias: number) => ({
+          cifra: `${dias}`,
+          titulo: 'días de vigencia',
+          texto: 'Tus Patas más antiguas se usan primero y te avisamos antes de que venzan.',
+        }),
+        frecuencia: (dias: number) => ({
+          cifra: `${dias}`,
+          titulo: 'días entre canjes por local',
+          texto: 'Así más personas alcanzan a disfrutar los premios de cada comercio.',
+        }),
+        codigo: (minutos: number) => ({
+          cifra: `${minutos} min`,
+          titulo: 'dura cada código',
+          texto: 'El código se usa una sola vez. Si vence, no se descuenta nada.',
+        }),
+        sinDatos:
+          'Las reglas del programa (Patas por pasos, tope diario, racha y vigencia) se muestran en la app.',
+      },
+      desafios: {
+        etiqueta: 'Desafíos',
+        titulo: 'Caminar en grupo es otra cosa',
+        texto:
+          'Cada cierto tiempo lanzamos un desafío para todo Santiago: una meta colectiva de pasos y premios extra para quienes aportan.',
+        puntos: [
+          'Meta colectiva: avanzamos entre todos.',
+          'Aporte mínimo: si lo superas, desbloqueas el premio.',
+          'Ranking de comunas: ¿cuál camina más?',
+        ],
+        ejemplo: {
+          etiqueta: 'Ejemplo de desafío',
+          titulo: 'Santiago a pata',
+          meta: 'Meta: 50 millones de pasos',
+          progreso: '68 % de la meta',
+          ranking: ['Ñuñoa', 'Providencia', 'Santiago'],
+        },
+      },
+      privacidad: {
+        etiqueta: 'Tu privacidad',
+        titulo: 'Solo tus pasos. Nada más.',
+        puntos: [
+          {
+            titulo: 'Solo el conteo de pasos',
+            texto: 'No leemos otros datos de salud, ni ritmo cardiaco, ni sueño.',
+          },
+          {
+            titulo: 'Sin ubicación mientras caminas',
+            texto: 'Usamos tu ubicación solo con la app abierta, para mostrarte locales cerca.',
+          },
+          {
+            titulo: 'Tú decides',
+            texto: 'Puedes quitar el permiso o eliminar tu cuenta cuando quieras desde Perfil.',
+          },
+        ],
+      },
+      comerciosTeaser: {
+        etiqueta: 'Para comercios',
+        titulo: 'Convierte los pasos de tu barrio en clientes',
+        texto:
+          'Las personas caminan hasta tu local para canjear. Tú defines el premio, el precio en Patas y cuántos entregas al día.',
+        cta: 'Conoce cómo funciona',
+      },
+      preguntas: {
+        etiqueta: 'Preguntas frecuentes',
+        titulo: 'Lo que más nos preguntan',
+        lista: [
+          {
+            p: '¿Cuánto cuesta?',
+            r: 'Nada. APATAPO es gratis para las personas que caminan.',
+          },
+          {
+            p: '¿Necesito un reloj o una pulsera?',
+            r: 'No. Basta con tu teléfono: leemos los pasos desde Apple Salud (iPhone) o Health Connect (Android).',
+          },
+          {
+            p: '¿Cuentan los pasos que ingreso a mano?',
+            r: 'No. Descartamos los pasos ingresados manualmente y los de fuentes no confiables, para que el programa sea justo.',
+          },
+          {
+            p: '¿Quién puede usar APATAPO?',
+            r: 'Personas mayores de 18 años. Partimos en comunas de Santiago y vamos sumando más.',
+          },
+          {
+            p: '¿Cómo canjeo un premio?',
+            r: 'Eliges el premio en la app, generas un código de 4 dígitos y lo muestras en caja. Las Patas se descuentan cuando el local lo valida.',
+          },
+          {
+            p: '¿Mis Patas vencen?',
+            r: 'Sí, tienen vigencia. Siempre se usan primero las más antiguas y te avisamos antes de que venzan.',
+          },
+        ],
+      },
+      ctaFinal: {
+        titulo: 'Sal a caminar. Tu barrio hace el resto.',
+        texto: 'Descarga APATAPO y empieza a sumar Patas hoy.',
+      },
+      pie: {
+        producto: 'Producto',
+        empresa: 'Comercios',
+        acceso: 'Acceso',
+        panelComercios: 'Panel de comercios',
+        registrar: 'Registrar mi comercio',
+        backoffice: 'Backoffice',
+        derechos: (anio: number) => `© ${anio} APATAPO. Hecho en Santiago de Chile.`,
+      },
+      comercios: {
+        etiqueta: 'APATAPO para comercios',
+        titulo: 'Gente del barrio caminando',
+        tituloDestacado: 'hasta tu local',
+        texto:
+          'APATAPO premia a las personas por caminar. Tú pones el premio, ellas llegan a canjearlo y de paso conocen todo lo que ofreces.',
+        cta: 'Registrar mi comercio',
+        ctaSecundario: 'Ya tengo cuenta',
+        beneficios: {
+          etiqueta: 'Por qué sumarte',
+          titulo: 'Visitas reales, no clics',
+          lista: [
+            {
+              titulo: 'Clientes nuevos de tu comuna',
+              texto:
+                'Apareces en el mapa de la app para quienes caminan cerca, con tus premios y tu horario.',
+            },
+            {
+              titulo: 'Tú controlas el costo',
+              texto:
+                'Defines cada premio, su precio en Patas y el cupo diario. Puedes pausarlo cuando quieras.',
+            },
+            {
+              titulo: 'Validación en segundos',
+              texto:
+                'La persona te dice un código de 4 dígitos y lo validas desde el celular o el computador de la caja.',
+            },
+            {
+              titulo: 'Métricas claras',
+              texto: 'Ves canjes por día, por premio y cuántas personas distintas te visitan.',
+            },
+          ],
+        },
+        pasos: {
+          etiqueta: 'Cómo empezar',
+          titulo: 'Listo en una tarde',
+          lista: [
+            {
+              titulo: 'Registra tu local',
+              texto: 'Nombre, RUT, dirección y categoría. Lo revisamos y te avisamos.',
+            },
+            {
+              titulo: 'Crea tus premios',
+              texto: 'Un café, una porción, un descuento. Con precio en Patas y cupo diario.',
+            },
+            {
+              titulo: 'Suma a tu equipo',
+              texto: 'Invita a tus cajeros con su correo. Ellos solo pueden validar códigos.',
+            },
+            {
+              titulo: 'Valida y mide',
+              texto: 'Cada canje validado queda registrado en tus métricas.',
+            },
+          ],
+        },
+        mockup: {
+          etiqueta: 'Vista previa del panel de comercios',
+          titulo: 'Validar código',
+          codigo: '4 8 1 2',
+          resultado: 'Válido: entregar Café filtrado',
+          canjesHoy: 'Canjes hoy',
+          canjesHoyValor: '12',
+          personas: 'Personas (30 días)',
+          personasValor: '214',
+        },
+        control: {
+          etiqueta: 'Sin sorpresas',
+          titulo: 'Reglas que te protegen',
+          lista: [
+            'Cupo diario por premio: nunca entregas más de lo que definiste.',
+            'Cada persona puede canjear en tu local cada cierto tiempo, no todos los días.',
+            'Códigos de un solo uso que vencen en minutos.',
+            'Detección de canjes anormales y cuentas duplicadas.',
+          ],
+        },
+        preguntas: [
+          {
+            p: '¿Qué necesito para empezar?',
+            r: 'Un correo, el RUT de tu empresa y la dirección del local. No necesitas instalar nada: el panel funciona en el navegador.',
+          },
+          {
+            p: '¿Quién valida los códigos?',
+            r: 'Tú o los cajeros que invites. Cada cajero entra con su correo y solo ve la pantalla de validación.',
+          },
+          {
+            p: '¿Cuándo aparezco en la app?',
+            r: 'Cuando el equipo de APATAPO aprueba tu registro. Mientras tanto ya puedes cargar tus premios.',
+          },
+          {
+            p: '¿Puedo cambiar o pausar un premio?',
+            r: 'Sí, cuando quieras desde el panel. También puedes ajustar tu horario de atención.',
+          },
+        ],
+        ctaFinal: {
+          titulo: '¿Listo para recibir visitas?',
+          texto: 'Registra tu comercio en minutos. Te avisamos por correo cuando esté aprobado.',
+        },
+      },
+    },
     panel: {
       titulo: 'Panel de comercios',
       registrarComercio: 'Registrar mi comercio',

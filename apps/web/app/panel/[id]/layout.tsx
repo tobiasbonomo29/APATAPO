@@ -1,8 +1,9 @@
 import { textos } from '@apatapo/shared';
-import type { Route } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { salir } from '../../ingresar/acciones';
+import { Isotipo } from '../../_ui/Logo';
+import { Navegacion } from '../../_ui/Navegacion';
 import { panelComercio } from './datos';
 
 const t = textos.web.panel;
@@ -33,24 +34,22 @@ export default async function PanelComercioLayout({
   return (
     <>
       <header className="barra">
-        <strong>
-          {c.nombre} · {t.roles[c.rol]}
-        </strong>
+        <div className="barra-titulo">
+          <Link href="/panel" aria-label={t.titulo}>
+            <Isotipo tamano={36} />
+          </Link>
+          <div className="barra-contexto">
+            <strong>{c.nombre}</strong>
+            <small>{t.roles[c.rol]}</small>
+          </div>
+        </div>
         <form action={salir}>
           <button type="submit" className="secundario">
             {textos.web.ingresar.salir}
           </button>
         </form>
       </header>
-      {menu.length > 1 ? (
-        <nav className="menu" aria-label={t.titulo}>
-          {menu.map((m) => (
-            <Link key={m.href} href={m.href as Route}>
-              {m.texto}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+      {menu.length > 1 ? <Navegacion etiqueta={t.titulo} items={menu} raiz={base} /> : null}
       <main>
         {aviso ? (
           <p className="aviso aviso-info" role="status">
