@@ -20,6 +20,7 @@ Solo se usan en desarrollo y CI; no se incluyen en la app ni en la web.
 | prettier               | 3.10.1  | MIT        | No    | Formato de código                                           | instalada |                                                                     |
 | @types/node            | 24.19.4 | MIT        | No    | Tipos de Node                                               | instalada |                                                                     |
 | vitest                 | 5.1.2   | MIT        | No    | Tests (packages/shared y supabase/tests)                    | instalada |                                                                     |
+| vite                   | 8.4.2   | MIT        | No    | Peer de vitest (packages/shared y supabase/tests)           | instalada | Explícita porque `auto-install-peers=false` no la instala sola.     |
 | supabase               | 3.5.0   | MIT        | No    | Supabase CLI: base local, migraciones y generación de tipos | instalada | Descarga el binario del CLI. Requiere Docker para `supabase start`. |
 
 ## App móvil (apps/mobile)
