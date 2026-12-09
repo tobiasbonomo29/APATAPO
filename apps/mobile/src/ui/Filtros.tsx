@@ -49,9 +49,9 @@ const estilos = StyleSheet.create({
     borderRadius: tokens.radio.pill,
     borderWidth: 1.5,
     borderColor: tokens.color.borde,
-    backgroundColor: tokens.color.fondo,
+    backgroundColor: tokens.color.tarjeta,
     justifyContent: 'center',
   },
-  activo: { backgroundColor: tokens.color.primario, borderColor: tokens.color.primario },
-  textoActivo: { color: tokens.color.textoSobrePrimario, fontWeight: '600' },
+  activo: { backgroundColor: tokens.color.noche, borderColor: tokens.color.noche },
+  textoActivo: { color: tokens.color.textoSobreNoche, fontWeight: '700' },
 });

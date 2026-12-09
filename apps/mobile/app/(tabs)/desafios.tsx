@@ -14,7 +14,7 @@ export default function Desafios() {
   if (desafio === undefined) {
     return (
       <Pantalla centrado>
-        <ActivityIndicator color={tokens.color.primario} size="large" />
+        <ActivityIndicator color={tokens.color.acento} size="large" />
       </Pantalla>
     );
   }
@@ -98,5 +98,5 @@ export default function Desafios() {
 
 const estilos = StyleSheet.create({
   comuna: { flexDirection: 'row', alignItems: 'center', gap: tokens.espacio.sm, minHeight: 44 },
-  posicion: { width: 24, fontWeight: '700', color: tokens.color.primario },
+  posicion: { width: 24, fontWeight: '800', color: tokens.color.acento },
 });

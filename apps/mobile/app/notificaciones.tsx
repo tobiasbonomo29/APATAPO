@@ -44,7 +44,7 @@ export default function NotificacionesPantalla() {
       <Stack.Screen options={{ title: textos.notificaciones.titulo }} />
       <TarjetaPermisoPush />
       {!lista ? (
-        <ActivityIndicator color={tokens.color.primario} />
+        <ActivityIndicator color={tokens.color.acento} />
       ) : lista.length === 0 ? (
         <Texto variante="secundario">{textos.notificaciones.vacio}</Texto>
       ) : (
@@ -71,6 +71,6 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: tokens.color.borde,
   },
-  nueva: { borderColor: tokens.color.primario, borderWidth: 2 },
+  nueva: { borderColor: tokens.color.acento, borderWidth: 2 },
   titulo: { fontWeight: '700' },
 });

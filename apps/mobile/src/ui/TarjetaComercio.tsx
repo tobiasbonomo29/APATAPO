@@ -43,7 +43,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: tokens.color.fondo,
+    backgroundColor: tokens.color.tarjeta,
     borderRadius: tokens.radio.lg,
     borderWidth: 1,
     borderColor: tokens.color.borde,
@@ -52,5 +52,5 @@ const estilos = StyleSheet.create({
     minHeight: 72,
   },
   texto: { flex: 1, gap: 2 },
-  ver: { fontSize: 28, color: tokens.color.primario },
+  ver: { fontSize: 28, color: tokens.color.acento },
 });

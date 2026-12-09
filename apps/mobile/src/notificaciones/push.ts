@@ -42,7 +42,7 @@ export async function activarPush(preguntar: boolean): Promise<EstadoPush> {
     await Notifications.setNotificationChannelAsync(CANAL, {
       name: textos.notificaciones.canal,
       importance: Notifications.AndroidImportance.DEFAULT,
-      lightColor: tokens.color.primario,
+      lightColor: tokens.color.acento,
     });
   }
 

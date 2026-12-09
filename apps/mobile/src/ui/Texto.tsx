@@ -19,8 +19,8 @@ export function Texto({
 
 const estilos = StyleSheet.create({
   base: { color: tokens.color.texto, fontSize: tokens.tipografia.cuerpo },
-  titulo: { fontSize: tokens.tipografia.titulo, fontWeight: '700' },
-  subtitulo: { fontSize: tokens.tipografia.subtitulo, fontWeight: '600' },
+  titulo: { fontSize: tokens.tipografia.titulo, fontWeight: '800', letterSpacing: -0.5 },
+  subtitulo: { fontSize: tokens.tipografia.subtitulo, fontWeight: '700', letterSpacing: -0.2 },
   cuerpo: {},
   secundario: { color: tokens.color.textoSecundario },
   pequeno: { color: tokens.color.textoSecundario, fontSize: tokens.tipografia.pequena },

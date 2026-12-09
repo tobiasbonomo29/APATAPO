@@ -14,9 +14,11 @@ export function Tarjeta({ titulo, children }: { titulo?: string; children: React
 
 const estilos = StyleSheet.create({
   tarjeta: {
-    backgroundColor: tokens.color.superficie,
+    backgroundColor: tokens.color.tarjeta,
     borderRadius: tokens.radio.lg,
-    padding: tokens.espacio.md,
+    borderWidth: 1,
+    borderColor: tokens.color.borde,
+    padding: tokens.espacio.md + 4,
     gap: tokens.espacio.sm,
   },
 });

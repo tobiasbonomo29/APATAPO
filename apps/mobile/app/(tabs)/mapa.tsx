@@ -78,7 +78,7 @@ export default function Mapa() {
   if (comercios === null) {
     return (
       <SafeAreaView style={estilos.centro}>
-        <ActivityIndicator color={tokens.color.primario} size="large" />
+        <ActivityIndicator color={tokens.color.acento} size="large" />
       </SafeAreaView>
     );
   }

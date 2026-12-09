@@ -16,9 +16,10 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: tokens.color.primario,
+        tabBarActiveTintColor: tokens.color.acento,
+        tabBarStyle: { backgroundColor: tokens.color.tarjeta, borderTopColor: tokens.color.borde },
         tabBarInactiveTintColor: tokens.color.textoSecundario,
-        tabBarLabelStyle: { fontSize: tokens.tipografia.pequena },
+        tabBarLabelStyle: { fontSize: tokens.tipografia.pequena, fontWeight: '600' },
       }}
     >
       <Tabs.Screen

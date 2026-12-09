@@ -76,5 +76,5 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  numero: { color: '#FFFFFF', fontSize: 11, lineHeight: 14, fontWeight: '700' },
+  numero: { color: tokens.color.tarjeta, fontSize: 11, lineHeight: 14, fontWeight: '700' },
 });

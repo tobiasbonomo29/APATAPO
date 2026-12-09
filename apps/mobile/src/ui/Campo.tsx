@@ -41,7 +41,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: tokens.espacio.md,
     fontSize: tokens.tipografia.subtitulo,
     color: tokens.color.texto,
-    backgroundColor: tokens.color.fondo,
+    backgroundColor: tokens.color.tarjeta,
   },
-  inputError: { borderColor: tokens.color.error },
+  inputError: { borderColor: tokens.color.error, backgroundColor: tokens.color.errorSuave },
 });

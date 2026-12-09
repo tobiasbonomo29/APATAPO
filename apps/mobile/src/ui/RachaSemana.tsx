@@ -37,6 +37,7 @@ const estilos = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 2,
     borderColor: tokens.color.borde,
+    backgroundColor: tokens.color.tarjeta,
   },
-  cumplido: { backgroundColor: tokens.color.primario, borderColor: tokens.color.primario },
+  cumplido: { backgroundColor: tokens.color.primario, borderColor: tokens.color.noche },
 });

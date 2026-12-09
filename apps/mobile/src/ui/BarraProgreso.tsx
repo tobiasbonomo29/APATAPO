@@ -25,6 +25,17 @@ export function BarraProgreso({
 }
 
 const estilos = StyleSheet.create({
-  fondo: { height: 14, borderRadius: 7, backgroundColor: tokens.color.borde, overflow: 'hidden' },
-  relleno: { height: '100%', backgroundColor: tokens.color.primario, borderRadius: 7 },
+  fondo: {
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: tokens.color.superficie,
+    overflow: 'hidden',
+  },
+  relleno: {
+    height: '100%',
+    backgroundColor: tokens.color.primario,
+    borderRadius: 7,
+    borderWidth: 1,
+    borderColor: tokens.color.noche,
+  },
 });

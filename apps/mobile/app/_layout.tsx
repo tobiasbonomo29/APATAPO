@@ -28,7 +28,7 @@ const opcionesConVolver = {
   headerShown: true,
   headerTitle: '',
   headerShadowVisible: false,
-  headerTintColor: tokens.color.primario,
+  headerTintColor: tokens.color.texto,
   headerBackButtonDisplayMode: 'minimal' as const,
 };
 
@@ -47,7 +47,7 @@ function Navegacion() {
   if (cargando || (sesion && salud.cargando)) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', backgroundColor: tokens.color.fondo }}>
-        <ActivityIndicator color={tokens.color.primario} size="large" />
+        <ActivityIndicator color={tokens.color.acento} size="large" />
       </View>
     );
   }

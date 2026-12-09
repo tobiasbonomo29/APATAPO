@@ -65,7 +65,7 @@ export default function HistorialPatasPantalla() {
     <Pantalla refreshControl={<RefreshControl refreshing={cargando} onRefresh={cargar} />}>
       <Stack.Screen options={{ title: textos.perfil.historialPatas }} />
       {!h ? (
-        <ActivityIndicator color={tokens.color.primario} />
+        <ActivityIndicator color={tokens.color.acento} />
       ) : (
         <>
           <ChipSaldo saldo={h.saldo} />

@@ -27,7 +27,7 @@ export default function HistorialCanjesPantalla() {
     <Pantalla refreshControl={<RefreshControl refreshing={cargando} onRefresh={cargar} />}>
       <Stack.Screen options={{ title: textos.perfil.historialCanjes }} />
       {!canjes ? (
-        <ActivityIndicator color={tokens.color.primario} />
+        <ActivityIndicator color={tokens.color.acento} />
       ) : canjes.length === 0 ? (
         <Texto variante="secundario">{textos.historial.sinCanjes}</Texto>
       ) : (

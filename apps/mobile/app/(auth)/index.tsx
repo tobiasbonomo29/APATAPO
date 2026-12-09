@@ -116,11 +116,11 @@ export default function Bienvenida() {
 }
 
 const estilos = StyleSheet.create({
-  marca: { color: tokens.color.primario, textAlign: 'center', marginTop: tokens.espacio.lg },
+  marca: { color: tokens.color.acento, textAlign: 'center', marginTop: tokens.espacio.lg },
   slide: { justifyContent: 'center', gap: tokens.espacio.md, paddingVertical: tokens.espacio.xl },
   textoSlide: { fontSize: tokens.tipografia.subtitulo, lineHeight: 28 },
   puntos: { flexDirection: 'row', justifyContent: 'center', gap: tokens.espacio.sm },
   punto: { width: 8, height: 8, borderRadius: 4, backgroundColor: tokens.color.borde },
-  puntoActivo: { backgroundColor: tokens.color.primario, width: 24 },
+  puntoActivo: { backgroundColor: tokens.color.noche, width: 24 },
   terminos: { textAlign: 'center' },
 });

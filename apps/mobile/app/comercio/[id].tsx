@@ -115,7 +115,7 @@ export default function Ficha() {
             <Boton titulo={textos.general.reintentar} onPress={cargar} />
           </>
         ) : (
-          <ActivityIndicator color={tokens.color.primario} size="large" />
+          <ActivityIndicator color={tokens.color.acento} size="large" />
         )}
       </Pantalla>
     );
@@ -199,6 +199,6 @@ const estilos = StyleSheet.create({
     gap: tokens.espacio.sm,
   },
   premioTitulo: { flex: 1 },
-  precio: { color: tokens.color.primario, fontWeight: '700' },
+  precio: { color: tokens.color.acento, fontWeight: '800' },
   filaHorario: { flexDirection: 'row', justifyContent: 'space-between', minHeight: 28 },
 });

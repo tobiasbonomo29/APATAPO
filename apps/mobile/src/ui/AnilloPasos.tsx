@@ -5,8 +5,20 @@ import { Texto } from './Texto';
 
 const TAMANO = 220;
 const GROSOR = 18;
+/** Pista del anillo sobre fondo noche (crema al 14 %). */
+const PISTA_OSCURA = 'rgba(250, 247, 240, 0.14)';
 
-export function AnilloPasos({ pasos, meta }: { pasos: number; meta: number }) {
+/** Anillo de pasos del día. `oscuro` lo adapta al bloque azul noche de Inicio. */
+export function AnilloPasos({
+  pasos,
+  meta,
+  oscuro = false,
+}: {
+  pasos: number;
+  meta: number;
+  oscuro?: boolean;
+}) {
+  const colorTexto = oscuro ? tokens.color.textoSobreNoche : tokens.color.texto;
   const radio = (TAMANO - GROSOR) / 2;
   const circunferencia = 2 * Math.PI * radio;
   const progreso = meta > 0 ? Math.min(pasos / meta, 1) : 0;
@@ -24,7 +36,7 @@ export function AnilloPasos({ pasos, meta }: { pasos: number; meta: number }) {
           cx={TAMANO / 2}
           cy={TAMANO / 2}
           r={radio}
-          stroke={tokens.color.superficie}
+          stroke={oscuro ? PISTA_OSCURA : tokens.color.superficie}
           strokeWidth={GROSOR}
           fill="none"
         />
@@ -42,9 +54,13 @@ export function AnilloPasos({ pasos, meta }: { pasos: number; meta: number }) {
         />
       </Svg>
       <View style={estilos.centro} importantForAccessibility="no-hide-descendants">
-        <Texto variante="titulo">{pasos.toLocaleString('es-CL')}</Texto>
-        <Texto variante="secundario">{textos.inicio.pasosHoy}</Texto>
-        <Texto variante="pequeno">{textos.inicio.meta(meta)}</Texto>
+        <Texto variante="titulo" style={[estilos.cifra, { color: colorTexto }]}>
+          {pasos.toLocaleString('es-CL')}
+        </Texto>
+        <Texto style={{ color: colorTexto }}>{textos.inicio.pasosHoy}</Texto>
+        <Texto variante="pequeno" style={oscuro ? estilos.metaOscura : undefined}>
+          {textos.inicio.meta(meta)}
+        </Texto>
       </View>
     </View>
   );
@@ -53,4 +69,6 @@ export function AnilloPasos({ pasos, meta }: { pasos: number; meta: number }) {
 const estilos = StyleSheet.create({
   contenedor: { alignSelf: 'center', width: TAMANO, height: TAMANO },
   centro: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  cifra: { fontSize: tokens.tipografia.cifra, lineHeight: 50 },
+  metaOscura: { color: tokens.color.primario },
 });

@@ -38,7 +38,7 @@ export default function Inicio() {
   if (!resumen) {
     return (
       <Pantalla centrado>
-        <ActivityIndicator color={tokens.color.primario} size="large" />
+        <ActivityIndicator color={tokens.color.acento} size="large" />
         <Texto variante="secundario" style={estilos.centro}>
           {textos.inicio.sincronizando}
         </Texto>
@@ -54,7 +54,7 @@ export default function Inicio() {
         <RefreshControl
           refreshing={sincronizando}
           onRefresh={actualizar}
-          tintColor={tokens.color.primario}
+          tintColor={tokens.color.acento}
         />
       }
     >
@@ -66,17 +66,21 @@ export default function Inicio() {
         <BotonNotificaciones />
       </View>
 
-      <AnilloPasos pasos={resumen.hoy.pasos} meta={resumen.meta_pasos} />
-      <Texto style={estilos.centro} accessibilityLiveRegion="polite">
-        {textos.inicio.patasHoy(resumen.hoy.patas, resumen.tope_patas)}
-      </Texto>
-      <Texto variante="pequeno" style={estilos.centro}>
-        {errorSync
-          ? textos.inicio.errorSync
-          : ultimaSync
-            ? textos.inicio.ultimaSync(hora(ultimaSync))
-            : textos.inicio.sincronizando}
-      </Texto>
+      <View style={estilos.hero}>
+        <AnilloPasos pasos={resumen.hoy.pasos} meta={resumen.meta_pasos} oscuro />
+        <View style={estilos.patasHoy}>
+          <Texto style={estilos.patasHoyTexto} accessibilityLiveRegion="polite">
+            {textos.inicio.patasHoy(resumen.hoy.patas, resumen.tope_patas)}
+          </Texto>
+        </View>
+        <Texto variante="pequeno" style={[estilos.centro, estilos.sync]}>
+          {errorSync
+            ? textos.inicio.errorSync
+            : ultimaSync
+              ? textos.inicio.ultimaSync(hora(ultimaSync))
+              : textos.inicio.sincronizando}
+        </Texto>
+      </View>
       {Platform.OS === 'ios' && sinPasosEnLaSemana && !sincronizando ? (
         <Texto variante="pequeno" style={estilos.centro}>
           {textos.permisosSalud.sinPasosIOS}
@@ -138,4 +142,20 @@ const estilos = StyleSheet.create({
   },
   saludo: { flexShrink: 1 },
   centro: { textAlign: 'center' },
+  hero: {
+    backgroundColor: tokens.color.noche,
+    borderRadius: tokens.radio.xl,
+    paddingVertical: tokens.espacio.lg,
+    paddingHorizontal: tokens.espacio.md,
+    gap: tokens.espacio.md,
+    alignItems: 'center',
+  },
+  patasHoy: {
+    backgroundColor: tokens.color.primario,
+    borderRadius: tokens.radio.pill,
+    paddingHorizontal: tokens.espacio.md,
+    paddingVertical: tokens.espacio.sm,
+  },
+  patasHoyTexto: { color: tokens.color.textoSobrePrimario, fontWeight: '800' },
+  sync: { color: tokens.color.textoSobreNoche, opacity: 0.75 },
 });

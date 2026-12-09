@@ -82,5 +82,5 @@ const estilos = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: tokens.color.borde,
   },
-  seleccionada: { color: tokens.color.primario, fontWeight: '700' },
+  seleccionada: { color: tokens.color.acento, fontWeight: '700' },
 });

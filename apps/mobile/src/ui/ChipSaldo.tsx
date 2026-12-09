@@ -22,5 +22,5 @@ const estilos = StyleSheet.create({
     minHeight: 36,
     justifyContent: 'center',
   },
-  texto: { color: tokens.color.textoSobrePrimario, fontWeight: '700' },
+  texto: { color: tokens.color.textoSobrePrimario, fontWeight: '800' },
 });

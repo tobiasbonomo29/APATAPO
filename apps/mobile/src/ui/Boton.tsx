@@ -44,7 +44,7 @@ export function Boton({
     >
       {cargando ? (
         <ActivityIndicator
-          color={variante === 'primario' ? tokens.color.textoSobrePrimario : tokens.color.primario}
+          color={variante === 'primario' ? tokens.color.textoSobrePrimario : tokens.color.acento}
         />
       ) : (
         <Text style={[estilosTexto.base, estilosTexto[variante]]}>{titulo}</Text>
@@ -55,32 +55,37 @@ export function Boton({
 
 const estilos = StyleSheet.create({
   base: {
-    minHeight: 52,
-    borderRadius: tokens.radio.md,
+    minHeight: 56,
+    borderRadius: tokens.radio.lg,
     paddingHorizontal: tokens.espacio.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primario: { backgroundColor: tokens.color.primario },
+  // Botón lima con "borde inferior" más oscuro, como en la demo de marca.
+  primario: {
+    backgroundColor: tokens.color.primario,
+    borderBottomWidth: 4,
+    borderBottomColor: 'rgba(15, 27, 45, 0.15)',
+  },
   secundario: {
-    backgroundColor: tokens.color.fondo,
+    backgroundColor: tokens.color.tarjeta,
     borderWidth: 1.5,
-    borderColor: tokens.color.primario,
+    borderColor: tokens.color.borde,
   },
   peligro: {
-    backgroundColor: tokens.color.fondo,
+    backgroundColor: tokens.color.tarjeta,
     borderWidth: 1.5,
     borderColor: tokens.color.error,
   },
   texto: {},
   inactivo: { opacity: 0.5 },
-  presionado: { opacity: 0.8 },
+  presionado: { opacity: 0.85, transform: [{ scale: 0.98 }] },
 });
 
 const estilosTexto = StyleSheet.create({
-  base: { fontSize: tokens.tipografia.cuerpo, fontWeight: '600' },
+  base: { fontSize: tokens.tipografia.cuerpo, fontWeight: '700' },
   primario: { color: tokens.color.textoSobrePrimario },
-  secundario: { color: tokens.color.primario },
+  secundario: { color: tokens.color.texto },
   peligro: { color: tokens.color.error },
-  texto: { color: tokens.color.primario },
+  texto: { color: tokens.color.acento },
 });
