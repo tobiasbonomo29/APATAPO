@@ -1185,7 +1185,8 @@ a.tarjeta:hover {
 }
 
 .grilla-reglas {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* Seis reglas: tres por fila en escritorio, sin huecos. */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
 .paso,
