@@ -40,6 +40,17 @@ Herramientas fijadas: Node 24, pnpm 10, TypeScript 6.0 (typescript-eslint todav�
   - En `production`: "Required reviewers" activado y restringido a la rama `main` y tags `hito-*`.
 - Los secretos de las Edge Functions (Twilio, Expo push, etc.) se cargan una vez por proyecto con `supabase secrets set`; no pasan por el CI.
 
+### Staging: estado actual
+
+- Supabase: proyecto `APATAPO` (`wrifjkgwhrvjtqczpdfq`, us-west-2, plan gratuito). Migraciones y las 4 Edge Functions desplegadas.
+- Web: proyecto de Vercel `apatapo-sitio` (https://apatapo-sitio.vercel.app), Root Directory `apps/web`, Node 24.
+- Auth (aplicado por la Management API, no por `config push`, porque `config.jsonc` tiene URLs locales):
+  - `site_url` del sitio de Vercel; redirecciones permitidas: el sitio, `http://localhost:3000/**` y `apatapo://**`.
+  - Código por correo de 6 dígitos, 10 minutos, sin confirmación de correo (igual que en local).
+  - Celular habilitado solo con los números de prueba con OTP fijo, vigentes hasta el 30-06-2027.
+- Push: secreto `PUSH_WEBHOOK_SECRET` en la función y `url_enviar_push` / `secreto_enviar_push` en Vault.
+- Pendiente: SMTP propio (en el plan gratuito, Supabase no permite cambiar la plantilla `codigo-acceso.html` con su correo incluido, y la plantilla por defecto manda un enlace en vez del código), Google Geocoding, proveedor de SMS, Apple y Google Sign-In, y Expo/EAS.
+
 ## Autenticación
 
 Supabase Auth con Apple, Google y celular (OTP por SMS).
