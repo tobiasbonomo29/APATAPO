@@ -54,7 +54,7 @@ export async function activarPush(preguntar: boolean): Promise<EstadoPush> {
 
   if (!projectId) {
     // Sin proyecto de EAS configurado no hay token de Expo (por ejemplo, en desarrollo local).
-    console.warn('push: falta EAS_PROJECT_ID');
+    console.warn('push: falta extra.eas.projectId en app.config.ts');
     return estado;
   }
 

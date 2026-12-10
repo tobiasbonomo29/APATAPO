@@ -19,6 +19,9 @@ const variantes: Record<Entorno, { nombre: string; id: string }> = {
 
 const variante = variantes[entorno];
 
+/** Proyecto de EAS (organización apatapos-team). No es secreto: identifica el proyecto. */
+const EAS_PROJECT_ID = 'bf286dc6-8d2d-4a7d-808e-b23b96ba1ae5';
+
 /** Texto que muestra iOS al pedir acceso a Salud. Debe ser claro para la revisión de Apple. */
 const TEXTO_PERMISO_SALUD =
   'APATAPO lee la cantidad de pasos que das para convertirlos en Patas que puedes canjear en comercios. No leemos otros datos de salud.';
@@ -44,10 +47,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: variante.nombre,
   slug: 'apatapo',
+  // Organización de Expo dueña del proyecto EAS (builds, updates y credenciales).
+  owner: 'apatapos-team',
   scheme: 'apatapo',
   version: '0.1.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
+  // EAS Update: los cambios de JS llegan sin pasar por la tienda. Con la política
+  // fingerprint, cada update solo se aplica a builds con el mismo código nativo.
+  runtimeVersion: { policy: 'fingerprint' },
+  updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}` },
   ios: {
     bundleIdentifier: variante.id,
     supportsTablet: false,
@@ -86,7 +95,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'react-native-health-connect',
-    ['expo-notifications', { color: '#1B6B4A' }],
+    // Color de acento de la marca (tokens.color.acento en packages/shared).
+    ['expo-notifications', { color: '#2E6B00' }],
     // Sube los source maps a Sentry en los builds de EAS (requiere SENTRY_AUTH_TOKEN en EAS).
     ...(process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
       ? [
@@ -129,8 +139,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     entorno,
-    // Necesario para los tokens de Expo Notifications (proyecto de EAS del cliente).
-    ...(process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {}),
+    // Necesario para EAS Build, EAS Update y los tokens de Expo Notifications.
+    eas: { projectId: EAS_PROJECT_ID },
     googleMapsIos: Boolean(mapsIos),
   },
 });
