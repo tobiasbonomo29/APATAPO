@@ -4,23 +4,36 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "base": {
+      "node": "24.14.0",
+      "pnpm": "10.30.2"
+    },
     "development": {
+      "extends": "base",
       "developmentClient": true,
       "distribution": "internal",
       "environment": "development",
-      "env": { "APP_ENV": "development" }
+      "env": {
+        "APP_ENV": "development"
+      }
     },
     "staging": {
+      "extends": "base",
       "distribution": "internal",
       "environment": "preview",
       "channel": "staging",
-      "env": { "APP_ENV": "staging" }
+      "env": {
+        "APP_ENV": "staging"
+      }
     },
     "production": {
+      "extends": "base",
       "environment": "production",
       "channel": "production",
       "autoIncrement": true,
-      "env": { "APP_ENV": "production" }
+      "env": {
+        "APP_ENV": "production"
+      }
     }
   },
   "submit": {
