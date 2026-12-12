@@ -37,3 +37,5 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
 4. Ver la app en un teléfono con Expo Go, que usa pasos simulados y solo login por celular: `cd apps/mobile && npx expo start --go --lan`. El teléfono tiene que estar en la misma red Wi-Fi. Número de prueba: 9 0000 0001, código 123456.
 
 Cronograma y estado de cada entrega: [docs/cronograma.md](docs/cronograma.md) y [docs/entregas/](docs/entregas/).
+
+Cuentas y credenciales que faltan para producción: [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
