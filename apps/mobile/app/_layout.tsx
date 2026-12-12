@@ -24,9 +24,9 @@ function RootLayout() {
   );
 }
 
+// El título lo pone cada pantalla con <Stack.Screen options={{ title }} />.
 const opcionesConVolver = {
   headerShown: true,
-  headerTitle: '',
   headerShadowVisible: false,
   headerTintColor: tokens.color.texto,
   headerBackButtonDisplayMode: 'minimal' as const,
@@ -69,9 +69,15 @@ function Navegacion() {
       </Stack.Protected>
       <Stack.Protected guard={enApp}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="comercio/[id]" options={opcionesConVolver} />
-        <Stack.Screen name="canje/[id]" options={{ ...opcionesConVolver, gestureEnabled: false }} />
-        <Stack.Screen name="verificar-celular" options={opcionesConVolver} />
+        <Stack.Screen name="comercio/[id]" options={{ ...opcionesConVolver, headerTitle: '' }} />
+        <Stack.Screen
+          name="canje/[id]"
+          options={{ ...opcionesConVolver, headerTitle: '', gestureEnabled: false }}
+        />
+        <Stack.Screen
+          name="verificar-celular"
+          options={{ ...opcionesConVolver, headerTitle: '' }}
+        />
         <Stack.Screen name="historial-patas" options={opcionesConVolver} />
         <Stack.Screen name="historial-canjes" options={opcionesConVolver} />
         <Stack.Screen name="notificaciones" options={opcionesConVolver} />
