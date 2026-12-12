@@ -281,6 +281,23 @@ describe('validar_canje', () => {
     expect(await saldo(PERSONA)).toBe(50);
   });
 
+  it('el historial no muestra códigos pendientes vencidos', async () => {
+    const c = await generar(PERSONA, cafe);
+    const historial = () =>
+      db.como(PERSONA, async () => {
+        const r = await db.query<{ h: { id: string; estado: string }[] }>(
+          `select public.historial_canjes() h`,
+        );
+        return r.rows[0]!.h;
+      });
+    expect((await historial()).map((x) => x.estado)).toEqual(['pendiente']);
+    await db.query(
+      `update public.canjes set expira_en = now() - interval '1 second' where id = $1`,
+      [c.canje_id],
+    );
+    expect(await historial()).toEqual([]);
+  });
+
   it('un código cancelado no se puede validar', async () => {
     const c = await generar(PERSONA, cafe);
     await db.como(PERSONA, () => db.query(`select public.cancelar_canje($1)`, [c.canje_id]));
