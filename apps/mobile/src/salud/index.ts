@@ -1,14 +1,15 @@
-// Plataformas sin lectura de pasos (web). Metro usa index.ios.ts / index.android.ts en
-// los teléfonos; este archivo además le da los tipos a TypeScript.
+// SOLO EN LA COPIA DE CAPTURAS: pasos simulados en web.
+import { proveedorSimulado } from './simulado';
 import type { ProveedorSalud } from './tipos';
 
+let concedido = true;
 export const proveedorSalud: ProveedorSalud = {
-  fuente: 'ninguna',
-  disponibilidad: async () => 'no_disponible',
-  estadoPermiso: async () => 'denegado',
-  solicitarPermiso: async () => 'denegado',
-  leerPasos: async () => [],
-  abrirConfiguracion: async () => {},
+  ...proveedorSimulado,
+  estadoPermiso: async () => (concedido ? 'concedido' : 'sin_preguntar'),
+  solicitarPermiso: async () => {
+    concedido = true;
+    return 'concedido';
+  },
 };
 
 export const URL_HEALTH_CONNECT =
