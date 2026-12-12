@@ -27,3 +27,13 @@ docs/            Arquitectura, dependencias y notas de entrega por hito
 ```
 
 Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
+
+## Continuar en otra PC
+
+1. Instalar Node 24 y activar pnpm 10 (`corepack enable`). Clonar **fuera de OneDrive** y correr `pnpm install`.
+2. Crear los archivos de entorno a partir de los `.env.example` (no están en git):
+   - `apps/mobile/.env` y `apps/web/.env.local`, con la URL de staging (`https://wrifjkgwhrvjtqczpdfq.supabase.co`) y la publishable key. Las dos están en Supabase > Project Settings > API Keys y son públicas.
+3. Iniciar sesión en las herramientas: `npx supabase login`, `eas login` (organización `apatapos-team`) y `vercel login`. Después, `vercel link` dentro de `apps/web` (proyecto `apatapo-sitio`).
+4. Ver la app en un teléfono con Expo Go, que usa pasos simulados y solo login por celular: `cd apps/mobile && npx expo start --go --lan`. El teléfono tiene que estar en la misma red Wi-Fi. Número de prueba: 9 0000 0001, código 123456.
+
+Cronograma y estado de cada entrega: [docs/cronograma.md](docs/cronograma.md) y [docs/entregas/](docs/entregas/).

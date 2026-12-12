@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>APATAPO · Informe de avance · Hito 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  @page :first { margin: 0; }
+  :root { --lima:#C6F432; --noche:#0F1B2D; --crema:#FAF7F0; --acento:#2E6B00; --gris:#5B6472; --borde:#E4E0D6; --ambar:#8A5A00; --ambarSuave:#FFF4D6; --verdeSuave:#EEF8D6; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--noche); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", Inter, sans-serif; line-height: 1.2; margin: 0; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-top: 2mm; }
+  h2 .num { color: var(--acento); margin-right: 2mm; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; }
+  p { margin: 0 0 3mm; }
+  .seccion { break-before: page; }
+  .lead { font-size: 11.5pt; color: #2B3545; }
+  .nota { font-size: 9pt; color: var(--gris); }
+
+  /* Portada */
+  .portada { height: 297mm; background: var(--noche); color: #fff; padding: 26mm 22mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .portada .marca { display: flex; align-items: center; gap: 4mm; font-family: "Plus Jakarta Sans"; font-weight: 800; font-size: 20pt; }
+  .portada .logo { width: 13mm; height: 13mm; border-radius: 3.5mm; background: var(--lima); display: grid; place-items: center; }
+  .portada .circulo { position: absolute; right: -60mm; bottom: -40mm; width: 190mm; height: 190mm; border-radius: 50%; background: var(--lima); opacity: .95; }
+  .portada .telefono { position: absolute; right: 22mm; bottom: 34mm; width: 72mm; border-radius: 9mm; border: 2.6mm solid #0B1422; overflow: hidden; box-shadow: 0 10mm 25mm rgba(0,0,0,.35); background: #fff; }
+  .portada .telefono img { display: block; width: 100%; }
+  .portada .titulo { margin-top: 34mm; max-width: 110mm; }
+  .portada .chip { display: inline-block; background: var(--lima); color: var(--noche); font-weight: 700; font-size: 10pt; padding: 1.5mm 4mm; border-radius: 10mm; margin-bottom: 6mm; }
+  .portada h1 { font-size: 34pt; font-weight: 800; letter-spacing: -.5pt; }
+  .portada .sub { margin-top: 6mm; font-size: 13pt; color: #C9D1DD; }
+  .portada .datos { margin-top: 12mm; font-size: 10pt; color: #C9D1DD; position: relative; z-index: 2; max-width: 95mm; }
+  .portada .datos b { color: #fff; }
+
+  /* Tarjetas y tablas */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+  .kpi { background: var(--crema); border: 1px solid var(--borde); border-radius: 3mm; padding: 3mm 4mm; }
+  .kpi .v { font-family: "Plus Jakarta Sans"; font-weight: 800; font-size: 20pt; line-height: 1; }
+  .kpi .l { font-size: 8.5pt; color: var(--gris); margin-top: 1.5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.1pt; line-height: 1.4; }
+  th { text-align: left; background: var(--noche); color: #fff; font-weight: 600; padding: 2.4mm 3mm; }
+  th:first-child { border-top-left-radius: 2mm; } th:last-child { border-top-right-radius: 2mm; }
+  td { padding: 2mm 3mm; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  tr { break-inside: avoid; }
+  .estado { display: inline-block; font-weight: 700; font-size: 8.4pt; padding: .8mm 2.6mm; border-radius: 10mm; white-space: nowrap; }
+  .ok { background: var(--verdeSuave); color: var(--acento); }
+  .espera { background: var(--ambarSuave); color: var(--ambar); }
+  .caja { border: 1px solid var(--borde); border-left: 1.6mm solid var(--lima); background: var(--crema); border-radius: 2.5mm; padding: 3mm 5mm; margin: 3mm 0; break-inside: avoid; }
+  .caja.ambar { border-left-color: #E8B530; background: #FFFBEF; }
+  .caja h3 { margin-top: 0; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1.2mm; }
+
+  /* Galería */
+  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 5mm; margin-top: 4mm; }
+  .cap { break-inside: avoid; }
+  .marco { border-radius: 6mm; border: 2mm solid var(--noche); overflow: hidden; background: #fff; box-shadow: 0 2mm 5mm rgba(15,27,45,.12); }
+  .marco img { display: block; width: 100%; height: auto; }
+  .cap .t { font-weight: 700; font-size: 9.8pt; margin-top: 2.5mm; }
+  .cap .d { font-size: 8.6pt; color: var(--gris); line-height: 1.4; }
+  .web img { width: 100%; display: block; border-radius: 2.5mm; border: 1px solid var(--borde); box-shadow: 0 2mm 5mm rgba(15,27,45,.08); }
+  .web .t { font-weight: 700; margin-top: 2.5mm; font-size: 9.8pt; }
+  .web .d { font-size: 8.6pt; color: var(--gris); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .decisiones td:first-child { width: 32%; font-weight: 600; }
+  .tag { font-size: 8pt; color: var(--gris); }
+  .pie { margin-top: 8mm; font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--borde); padding-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="marca"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0F1B2D"><ellipse cx="12" cy="15.5" rx="4.6" ry="4"/><circle cx="6" cy="9.5" r="2"/><circle cx="9.6" cy="5.8" r="2"/><circle cx="14.4" cy="5.8" r="2"/><circle cx="18" cy="9.5" r="2"/></svg></span>APATAPO</div>
+  <div class="titulo">
+    <span class="chip">Hito 1 · Base</span>
+    <h1>Informe de avance del desarrollo</h1>
+    <p class="sub">Entornos, ingreso a la app y sincronización de pasos.<br>Además, adelantos de los hitos 2 y 3.</p>
+  <div class="datos">
+    <b>Período:</b> 1 al 14 de diciembre de 2026<br>
+    <b>Fecha del informe:</b> 12 de diciembre de 2026<br>
+    <b>Entorno de revisión:</b> staging (datos ficticios)
+  </div>
+  </div>
+  <div class="circulo"></div>
+  <div class="telefono"><img src="capturas/m09-inicio.png" alt=""></div>
+</section>
+
+<!-- 1. RESUMEN -->
+<section class="seccion">
+  <h2><span class="num">1</span>Resumen</h2>
+  <p class="lead">La base de APATAPO está construida y funcionando en el entorno de pruebas (staging). Una persona puede descargar la app, registrarse con su celular, completar sus datos, autorizar la lectura de pasos y ver sus Patas calculadas por el servidor. El sitio web público está en línea.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">181</div><div class="l">pruebas automáticas que pasan en cada cambio</div></div>
+    <div class="kpi"><div class="v">16</div><div class="l">pantallas de la app construidas</div></div>
+    <div class="kpi"><div class="v">63</div><div class="l">entregas de código registradas desde el 1 de diciembre</div></div>
+    <div class="kpi"><div class="v">3</div><div class="l">productos: app, sitio y panel/backoffice</div></div>
+  </div>
+
+  <h3>Estado del alcance del Hito 1</h3>
+  <table>
+    <tr><th style="width:24%">Entregable</th><th style="width:20%">Estado</th><th>Detalle y evidencia</th></tr>
+    <tr><td><b>Entornos</b></td><td><span class="estado ok">Completo</span></td><td>Desarrollo local, staging en Supabase, sitio en Vercel (apatapo-sitio.vercel.app), compilación de la app en la nube (EAS) y verificación automática en GitHub. Producción se crea antes del lanzamiento, en el plan pago de Supabase.</td></tr>
+    <tr><td><b>Ingreso con celular</b></td><td><span class="estado ok">Completo</span></td><td>Código por SMS, verificado en staging el 12-12. Mientras no haya proveedor de SMS contratado, staging usa números de prueba. El envío real se activa cargando las credenciales, sin cambiar la app.</td></tr>
+    <tr><td><b>Ingreso con Apple</b></td><td><span class="estado espera">Falta la cuenta</span></td><td>Programado. Para activarlo hace falta la cuenta de Apple Developer de APATAPO.</td></tr>
+    <tr><td><b>Ingreso con Google</b></td><td><span class="estado espera">Falta la cuenta</span></td><td>Programado. Para activarlo hacen falta las credenciales del proyecto de Google Cloud de APATAPO.</td></tr>
+    <tr><td><b>Sincronización de pasos</b></td><td><span class="estado ok">Completo en servidor</span></td><td>La app lee los pasos de Salud (iPhone) y Health Connect (Android) y el servidor calcula las Patas con tope diario. Verificado en staging de punta a punta con pasos simulados. Falta la prueba con un teléfono físico y pasos reales; en iPhone, eso también depende de la cuenta de Apple.</td></tr>
+  </table>
+
+  <div class="caja">
+    <h3>Prueba realizada en staging el 12-12-2026</h3>
+    <ul>
+      <li>Registro con un número de prueba, código de 6 dígitos, datos personales con validación de mayoría de edad y elección de comuna.</li>
+      <li>Autorización de pasos y sincronización: 11.074 pasos se convirtieron en <b>11 Patas</b> (1 Pata cada 1.000 pasos, con tope de 15 por día). El movimiento quedó en el historial.</li>
+      <li>Adelanto del Hito 2: los comercios cercanos aparecen por distancia; un canje generó un código de 4 dígitos con vencimiento de 3 minutos y se pudo cancelar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. RECORRIDO APP -->
+<section class="seccion">
+  <h2><span class="num">2</span>La app: registro y pasos</h2>
+  <p>Estas capturas son de la app real, conectada a staging. Se tomaron en tamaño iPhone desde el navegador, con datos ficticios.</p>
+  <div class="galeria">
+    <div class="cap"><div class="marco"><img src="capturas/m01-bienvenida.png"></div><div class="t">Bienvenida</div><div class="d">Tres pantallas que explican la propuesta: caminar, canjear y desafíos.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m03-login.png"></div><div class="t">Ingreso</div><div class="d">Con celular. Los botones de Apple y Google aparecen cuando se configuran las cuentas.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m04-celular.png"></div><div class="t">Celular chileno</div><div class="d">Valida el formato +56 9 y envía un código de 6 dígitos por SMS.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m07-comuna.png"></div><div class="t">Datos y comuna</div><div class="d">Nombre, fecha de nacimiento (solo mayores de 18) y comuna de la Región Metropolitana.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m08-permiso.png"></div><div class="t">Permiso de pasos</div><div class="d">Se explica antes de pedirlo: solo se leen pasos, ningún otro dato de salud.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m09-inicio.png"></div><div class="t">Inicio</div><div class="d">Pasos del día, meta y Patas ganadas. Sincroniza al abrir, al volver a la app y al deslizar hacia abajo.</div></div>
+  </div>
+  </section>
+
+<section class="seccion">
+  <h2><span class="num">3</span>Adelantos de los hitos 2 y 3</h2>
+  <p>Estas pantallas ya están programadas y conectadas a la base de datos. Se validan formalmente en su hito, pero ya se pueden revisar en staging.</p>
+  <div class="galeria">
+    <div class="cap"><div class="marco"><img src="capturas/m10-inicio-2.png"></div><div class="t">Inicio: racha y premios</div><div class="d">Racha semanal, premios cercanos y desafío activo.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m11-mapa.png"></div><div class="t">Mapa</div><div class="d">Búsqueda y filtros por categoría. <i>En el navegador el mapa se ve ilustrado; en el teléfono es el mapa real.</i></div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m12-ficha.png"></div><div class="t">Ficha del comercio</div><div class="d">Premios con su precio en Patas, cupo del día, frecuencia de canje y horario.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m13-codigo-canje.png"></div><div class="t">Código de canje</div><div class="d">4 dígitos que valida el cajero, con vencimiento. El saldo se descuenta al validar.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m14-desafios.png"></div><div class="t">Desafíos</div><div class="d">Meta colectiva, aporte propio, premio y ranking de comunas.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m16-historial.png"></div><div class="t">Historial de Patas</div><div class="d">Ganadas, gastadas, vencidas y por vencer, con cada movimiento.</div></div>
+    <div class="cap"><div class="marco"><img src="capturas/m15-perfil.png"></div><div class="t">Perfil</div><div class="d">Datos, permisos y <b>eliminación de la cuenta desde la app</b>, que Apple y Google exigen para publicar.</div></div>
+    <div class="cap"><h3 style="margin-top:0;font-size:10.5pt">También programado</h3>
+      <ul style="font-size:8.6pt;padding-left:4mm">
+        <li><b>Panel de comercios:</b> registro, premios, horario, cajeros, validación de códigos y métricas.</li>
+        <li><b>Backoffice:</b> comercios, desafíos, alertas de fraude, personas, canjes y parámetros, con auditoría.</li>
+        <li><b>Cierre diario:</b> vencimiento de Patas y bono de racha.</li>
+        <li><b>Notificaciones</b> en la app y push.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 4. WEB -->
+<section class="seccion">
+  <h2><span class="num">4</span>Sitio web, panel y backoffice</h2>
+  <p>En línea en <b>apatapo-sitio.vercel.app</b>. Las cifras de las reglas (pasos por Pata, tope diario, racha, vencimiento) se leen de la base de datos: si cambia una regla, el sitio se actualiza solo.</p>
+  <div class="web"><img src="capturas/w01-landing.png"><div class="t">Página principal para personas</div><div class="d">Propuesta, cómo funciona, reglas, desafíos, privacidad y preguntas frecuentes. Las insignias de las tiendas dicen "muy pronto" hasta la publicación.</div></div>
+  <div class="dos" style="margin-top:6mm">
+    <div class="web"><img src="capturas/w03-comercios.png"><div class="t">Página para comercios</div><div class="d">Beneficios, cómo sumarse y acceso al registro.</div></div>
+    <div class="web"><img src="capturas/w04-ingresar.png"><div class="t">Acceso al panel y al backoffice</div><div class="d">Comercios con código por correo; administración con correo y contraseña.</div></div>
+  </div>
+</section>
+
+<!-- 5. DECISIONES -->
+<section class="seccion">
+  <h2><span class="num">5</span>Decisiones técnicas</h2>
+  <p>Las principales decisiones y su motivo. La documentación completa está en el repositorio (docs/arquitectura.md).</p>
+  <table class="decisiones">
+    <tr><th>Decisión</th><th>Por qué</th></tr>
+    <tr><td>Una sola app para iPhone y Android (Expo / React Native)</td><td>Un solo código para las dos tiendas: menor costo y la misma experiencia. La app se compila en la nube (no hace falta una Mac) y las correcciones pequeñas se publican al instante, sin esperar la revisión de las tiendas.</td></tr>
+    <tr><td>Supabase como backend (base de datos Postgres, cuentas y funciones)</td><td>Cuentas, base de datos, tiempo real y funciones en un solo servicio, con un plan gratuito para pruebas. Cada tabla tiene reglas de seguridad: cada persona solo puede ver sus propios datos.</td></tr>
+    <tr><td>Las Patas las calcula el servidor, nunca la app</td><td>Medida antifraude: la app solo informa los totales de pasos por día. El servidor valida, aplica el tope y registra cada movimiento. El saldo es la suma de los movimientos (como un libro contable) y no un número que se pueda editar.</td></tr>
+    <tr><td>Pasos desde Salud (iPhone) y Health Connect (Android)</td><td>No requieren reloj ni aparatos. Se descartan los pasos ingresados a mano. En Android, si dos apps registran la misma caminata, se toma la de más pasos en lugar de sumarlas. Los días se cuentan en horario de Chile.</td></tr>
+    <tr><td>Reglas de negocio configurables</td><td>Pasos por Pata, tope diario, racha, vencimiento, frecuencia de canje y cupos se cambian desde el backoffice, sin publicar una versión nueva de la app.</td></tr>
+    <tr><td>SMS independiente del proveedor</td><td>El envío del código pasa por una función propia. Se puede usar Twilio o WhatsApp (Telvoice, Infovip) sin tocar la app.</td></tr>
+    <tr><td>Tres entornos: desarrollo, staging y producción</td><td>Cada hito se revisa en staging antes de llegar a usuarios reales. Los cambios a producción requieren aprobación manual. Producción pasa al plan pago de Supabase antes del lanzamiento, porque los proyectos gratuitos se pausan por inactividad.</td></tr>
+    <tr><td>Plan B para Apple</td><td>Mientras no esté la cuenta de Apple de APATAPO, las pruebas en iPhone se firman con una cuenta provisoria y un identificador de app provisorio, solo con usuarios ficticios. TestFlight y la App Store salen únicamente desde la cuenta de APATAPO.</td></tr>
+    <tr><td>Sitio, panel y backoffice en un solo proyecto web (Next.js en Vercel)</td><td>Un solo despliegue y un solo dominio. Los permisos se verifican en la base de datos, no solo en la pantalla.</td></tr>
+    <tr><td>Sistema de diseño compartido</td><td>Los colores, tipografías y espaciados de la marca son los mismos en la app y en la web. Hay pruebas que verifican que el contraste del texto cumpla el estándar de accesibilidad (4,5:1).</td></tr>
+    <tr><td>Privacidad desde el diseño</td><td>Solo se lee la cantidad de pasos. La ubicación se usa solo con la app abierta, para el mapa. Los permisos se explican antes de pedirlos y la cuenta se puede eliminar desde la app.</td></tr>
+    <tr><td>Calidad automatizada</td><td>181 pruebas automáticas de reglas de negocio y de seguridad de la base de datos. Corren con cada cambio junto con revisiones de formato y de tipos.</td></tr>
+  </table>
+</section>
+
+<!-- 6. PENDIENTES CLIENTE -->
+<section class="seccion">
+  <h2><span class="num">6</span>Lo que necesitamos de APATAPO</h2>
+  <p>Estas cuentas deben quedar a nombre de APATAPO para que la empresa sea dueña de la app y de los datos. Están ordenadas según cuándo se necesitan.</p>
+  <table>
+    <tr><th style="width:30%">Qué</th><th style="width:20%">Para qué hito</th><th>Para qué sirve</th></tr>
+    <tr><td><b>Cuenta de Apple Developer</b> como organización (USD 99 al año)</td><td>Cierre del Hito 1</td><td>Ingreso con Apple, la app en iPhone físico y, más adelante, TestFlight y App Store. La inscripción como empresa pide el número D-U-N-S y puede tardar varios días: conviene iniciarla ya.</td></tr>
+    <tr><td><b>Proyecto de Google Cloud</b> (gratuito para empezar)</td><td>Cierre del Hito 1 y Hito 2</td><td>Ingreso con Google, mapa en Android y ubicación de las direcciones de los comercios.</td></tr>
+    <tr><td><b>Un teléfono Android y un iPhone de prueba</b></td><td>Cierre del Hito 1</td><td>Probar la lectura de pasos reales en cada sistema.</td></tr>
+    <tr><td><b>Servicio de correo</b> (por ejemplo Brevo) y dominio</td><td>Hito 2</td><td>Enviar los códigos de acceso del panel de comercios con la marca de APATAPO.</td></tr>
+    <tr><td><b>Correo de la persona administradora</b></td><td>Hito 2</td><td>Crear el acceso al backoffice.</td></tr>
+    <tr><td><b>Proveedor de SMS</b> (Twilio, o WhatsApp con Telvoice o Infovip)</td><td>Hito 4</td><td>Enviar códigos a celulares reales. Hasta entonces se usan números de prueba.</td></tr>
+    <tr><td><b>Cuenta de Google Play Console</b> (USD 25, pago único)</td><td>Hito 4</td><td>Prueba cerrada en Google Play y publicación.</td></tr>
+  </table>
+
+  <div class="caja ambar">
+    <h3>Cómo se cierra el Hito 1</h3>
+    <p style="margin:0">Todo lo que depende del desarrollo está terminado. Ingreso con Apple, ingreso con Google y pasos reales en teléfono físico quedan listos de activar: con la cuenta de Apple, el proyecto de Google y un teléfono de prueba, se activan y se prueban sin cambios de alcance. Mientras tanto, el Hito 2 empieza el 15 de diciembre según el cronograma.</p>
+  </div>
+
+  <h3>Próximos pasos: Hito 2 (15 de diciembre al 11 de enero)</h3>
+  <ul>
+    <li>Validar en staging Inicio, Mapa, Ficha, Canjes y el panel de comercios, que ya están programados.</li>
+    <li>Cargar comercios piloto reales y sus premios.</li>
+    <li>Activar el ingreso con Apple y Google en cuanto estén las cuentas.</li>
+    <li>Configurar el correo con la marca para el panel de comercios.</li>
+  </ul>
+
+  <div class="pie" style="margin-top:4mm">APATAPO · Informe de avance del Hito 1 · 12 de diciembre de 2026. Los nombres de comercios y personas de las capturas son ficticios.</div>
+</section>
+
+</body>
+</html>

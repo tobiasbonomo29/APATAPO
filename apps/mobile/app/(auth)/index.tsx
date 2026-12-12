@@ -10,6 +10,7 @@ import {
   loginConGoogle,
 } from '../../src/auth/proveedores';
 import { textoDeError } from '../../src/lib/errores';
+import { abrirDocumento } from '../../src/lib/legal';
 import { Boton } from '../../src/ui/Boton';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { Texto } from '../../src/ui/Texto';
@@ -71,7 +72,25 @@ export default function Bienvenida() {
               onPress={() => router.push('/(auth)/celular')}
             />
             <Texto variante="pequeno" style={estilos.terminos}>
-              {textos.bienvenida.terminos}
+              {textos.bienvenida.terminosAntes}
+              <Texto
+                variante="pequeno"
+                style={estilos.enlace}
+                accessibilityRole="link"
+                onPress={() => abrirDocumento('terminos')}
+              >
+                {textos.bienvenida.terminosEnlace}
+              </Texto>
+              {textos.bienvenida.terminosMedio}
+              <Texto
+                variante="pequeno"
+                style={estilos.enlace}
+                accessibilityRole="link"
+                onPress={() => abrirDocumento('privacidad')}
+              >
+                {textos.bienvenida.privacidadEnlace}
+              </Texto>
+              {textos.bienvenida.terminosDespues}
             </Texto>
           </>
         ) : (
@@ -123,4 +142,5 @@ const estilos = StyleSheet.create({
   punto: { width: 8, height: 8, borderRadius: 4, backgroundColor: tokens.color.borde },
   puntoActivo: { backgroundColor: tokens.color.noche, width: 24 },
   terminos: { textAlign: 'center' },
+  enlace: { color: tokens.color.acento, textDecorationLine: 'underline' },
 });

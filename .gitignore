@@ -55,3 +55,6 @@ next-env.d.ts
 
 # Vinculación local con Vercel (vercel link)
 .vercel
+
+# Reglas para agentes que genera next dev
+apps/web/AGENTS.md

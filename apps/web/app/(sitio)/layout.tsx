@@ -1,4 +1,4 @@
-import { textos } from '@apatapo/shared';
+import { rutasLegales, textos } from '@apatapo/shared';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Logo } from '../_ui/Logo';
@@ -84,6 +84,13 @@ export default function SitioLayout({ children }: { children: ReactNode }) {
             <h2>{t.pie.acceso}</h2>
             <Link href="/panel">{t.pie.panelComercios}</Link>
             <Link href="/admin">{t.pie.backoffice}</Link>
+          </nav>
+          <nav aria-label={t.pie.legal}>
+            <h2>{t.pie.legal}</h2>
+            <Link href={rutasLegales.soporte}>{t.pie.ayuda}</Link>
+            <Link href={rutasLegales.privacidad}>{t.pie.privacidad}</Link>
+            <Link href={rutasLegales.terminos}>{t.pie.terminos}</Link>
+            <Link href={rutasLegales.eliminarCuenta}>{t.pie.eliminarCuenta}</Link>
           </nav>
         </div>
         <p className="contenedor sitio-pie-legal">{t.pie.derechos(new Date().getFullYear())}</p>

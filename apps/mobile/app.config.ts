@@ -53,6 +53,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   version: '0.1.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
+  icon: './assets/icon.png',
   // EAS Update: los cambios de JS llegan sin pasar por la tienda. Con la política
   // fingerprint, cada update solo se aplica a builds con el mismo código nativo.
   runtimeVersion: { policy: 'fingerprint' },
@@ -67,6 +68,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: variante.id,
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      monochromeImage: './assets/monochrome-icon.png',
+      backgroundColor: '#C6F432',
+    },
     permissions: ['android.permission.health.READ_STEPS'],
     blockedPermissions: [
       'android.permission.ACCESS_BACKGROUND_LOCATION',
@@ -76,6 +82,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     'expo-router',
     'expo-status-bar',
+    [
+      'expo-splash-screen',
+      { image: './assets/splash-icon.png', imageWidth: 120, backgroundColor: '#FAF7F0' },
+    ],
     'expo-apple-authentication',
     ...(googleIosUrlScheme
       ? [
@@ -96,7 +106,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'react-native-health-connect',
     // Color de acento de la marca (tokens.color.acento en packages/shared).
-    ['expo-notifications', { color: '#2E6B00' }],
+    ['expo-notifications', { color: '#2E6B00', icon: './assets/notification-icon.png' }],
     // Sube los source maps a Sentry en los builds de EAS (requiere SENTRY_AUTH_TOKEN en EAS).
     ...(process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
       ? [
