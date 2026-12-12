@@ -7,3 +7,5 @@ coverage/
 supabase/migrations/
 CLAUDE.md
 supabase/config.jsonc
+AGENTS.md
+docs/entregas/**/*.html
