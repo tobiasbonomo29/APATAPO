@@ -1,3 +1,4 @@
+import { empresa } from '../legal';
 /**
  * Textos de la interfaz en español de Chile. Toda copia visible para la persona vive acá,
  * no en los componentes.
@@ -655,7 +656,7 @@ export const textos = {
           sab: 'Sábado',
           dom: 'Domingo',
         },
-        cambiarDatos: 'Para cambiar nombre, RUT o dirección, escríbenos.',
+        cambiarDatos: `Para cambiar nombre, RUT o dirección, escríbenos a ${empresa.correoSoporte}.`,
       },
       registro: {
         titulo: 'Registrar mi comercio',
