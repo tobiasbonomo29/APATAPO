@@ -2,6 +2,7 @@ import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
 import { Platform } from 'react-native';
 import { entorno } from '../lib/entorno';
+import { enExpoGo } from '../lib/expoGo';
 import { supabase } from '../lib/supabase';
 
 export class LoginCancelado extends Error {}
@@ -31,6 +32,8 @@ export async function loginConApple(): Promise<void> {
 }
 
 export async function appleDisponible(): Promise<boolean> {
+  // En Expo Go el token sale con el bundle id de Expo Go y Supabase lo rechazaría.
+  if (enExpoGo) return false;
   return Platform.OS === 'ios' && (await AppleAuthentication.isAvailableAsync());
 }
 
@@ -63,7 +66,7 @@ export async function loginConGoogle(): Promise<void> {
 }
 
 export function googleDisponible(): boolean {
-  return Boolean(entorno.googleWebClientId);
+  return !enExpoGo && Boolean(entorno.googleWebClientId);
 }
 
 /** Envía el OTP por SMS. `celular` en E.164 (+569XXXXXXXX). */
