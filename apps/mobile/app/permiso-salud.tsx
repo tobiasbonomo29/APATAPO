@@ -1,6 +1,7 @@
 import { textos } from '@apatapo/shared';
 import { useState } from 'react';
 import { Linking } from 'react-native';
+import { abrirDocumento } from '../src/lib/legal';
 import { proveedorSalud, URL_HEALTH_CONNECT } from '../src/salud';
 import { useSalud } from '../src/salud/SaludProvider';
 import { Boton } from '../src/ui/Boton';
@@ -70,6 +71,11 @@ export default function PermisoSalud() {
     >
       <Texto variante="titulo">{textos.permisosSalud.titulo}</Texto>
       <Texto variante="secundario">{textos.permisosSalud.explicacion}</Texto>
+      <Boton
+        variante="texto"
+        titulo={textos.permisosSalud.verPrivacidad}
+        onPress={() => abrirDocumento('privacidad')}
+      />
       {denegado ? (
         <Texto variante="error" accessibilityLiveRegion="polite">
           {textos.permisosSalud.denegado}

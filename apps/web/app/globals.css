@@ -1567,7 +1567,7 @@ a.tarjeta:hover {
 
 .sitio-pie-grilla {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template-columns: 2fr repeat(4, 1fr);
   gap: var(--espacio-xl);
 }
 
@@ -1626,4 +1626,46 @@ a.tarjeta:hover {
   .telefono {
     transform: none;
   }
+}
+
+/* Páginas legales y de ayuda */
+.legal {
+  max-width: 760px;
+  padding-top: var(--espacio-xxl);
+  padding-bottom: var(--espacio-xxl);
+}
+.legal-cabecera {
+  margin-bottom: var(--espacio-xl);
+  padding-bottom: var(--espacio-lg);
+  border-bottom: 1px solid var(--color-borde);
+}
+.legal h1 {
+  margin: 0 0 var(--espacio-sm);
+}
+.legal-bajada {
+  margin: 0 0 var(--espacio-sm);
+  color: var(--color-texto-secundario);
+  font-size: 1.125rem;
+}
+.legal-fecha {
+  margin: 0;
+  color: var(--color-texto-secundario);
+  font-size: 0.875rem;
+}
+.legal-bloque {
+  margin-bottom: var(--espacio-xl);
+}
+.legal-bloque h2 {
+  margin: 0 0 var(--espacio-sm);
+  font-size: 1.25rem;
+}
+.legal-bloque p,
+.legal-bloque li {
+  line-height: 1.65;
+}
+.legal-bloque ul {
+  padding-left: 1.25rem;
+}
+.legal-bloque li {
+  margin-bottom: var(--espacio-xs);
 }

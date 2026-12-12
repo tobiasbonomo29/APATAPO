@@ -11,3 +11,4 @@ export * from './validacion/celular';
 export * from './validacion/edad';
 export * from './validacion/onboarding';
 export * from './validacion/rut';
+export * from './legal';

@@ -1,10 +1,12 @@
 import { textos, tokens } from '@apatapo/shared';
+import * as Application from 'expo-application';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { eliminarCuenta } from '../../src/auth/proveedores';
 import { useSesion } from '../../src/auth/SesionProvider';
 import { textoDeError } from '../../src/lib/errores';
+import { abrirDocumento } from '../../src/lib/legal';
 import { abrirAjustes } from '../../src/notificaciones/push';
 import { proveedorSalud } from '../../src/salud';
 import { Boton } from '../../src/ui/Boton';
@@ -82,6 +84,24 @@ export default function Perfil() {
         <Boton variante="secundario" titulo={textos.perfil.avisos} onPress={abrirAjustes} />
       </Tarjeta>
 
+      <Tarjeta titulo={textos.perfil.ayudaYLegal}>
+        <Boton
+          variante="secundario"
+          titulo={textos.perfil.ayuda}
+          onPress={() => abrirDocumento('soporte')}
+        />
+        <Boton
+          variante="secundario"
+          titulo={textos.perfil.privacidad}
+          onPress={() => abrirDocumento('privacidad')}
+        />
+        <Boton
+          variante="secundario"
+          titulo={textos.perfil.terminos}
+          onPress={() => abrirDocumento('terminos')}
+        />
+      </Tarjeta>
+
       <View style={estilos.acciones}>
         <Boton variante="secundario" titulo={textos.auth.cerrarSesion} onPress={cerrarSesion} />
         <Boton
@@ -91,6 +111,10 @@ export default function Perfil() {
           onPress={confirmarEliminacion}
         />
       </View>
+
+      <Texto variante="pequeno" style={estilos.version}>
+        {textos.perfil.version(Application.nativeApplicationVersion ?? '—')}
+      </Texto>
     </Pantalla>
   );
 }
@@ -103,4 +127,5 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
   },
   acciones: { gap: tokens.espacio.sm, marginTop: tokens.espacio.md },
+  version: { textAlign: 'center', marginTop: tokens.espacio.md },
 });

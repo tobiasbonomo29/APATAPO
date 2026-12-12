@@ -18,4 +18,9 @@ export const entorno = {
   ),
   googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
   googleIosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? '',
+  /** Sitio público con las páginas legales y de ayuda. */
+  sitioUrl: (process.env.EXPO_PUBLIC_SITIO_URL ?? 'https://apatapo-sitio.vercel.app').replace(
+    /\/$/,
+    '',
+  ),
 };

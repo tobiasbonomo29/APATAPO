@@ -32,7 +32,11 @@ export const textos = {
     ],
     siguiente: 'Siguiente',
     comenzar: 'Comenzar',
-    terminos: 'Al continuar aceptas los términos y la política de privacidad de APATAPO.',
+    terminosAntes: 'Al continuar aceptas los ',
+    terminosEnlace: 'términos',
+    terminosMedio: ' y la ',
+    privacidadEnlace: 'política de privacidad',
+    terminosDespues: ' de APATAPO.',
   },
   auth: {
     continuarConApple: 'Continuar con Apple',
@@ -70,6 +74,7 @@ export const textos = {
       'Lo sentimos, por ahora no puedes usar la app. No guardamos tu fecha de nacimiento.',
   },
   permisosSalud: {
+    verPrivacidad: 'Ver la política de privacidad',
     titulo: 'Necesitamos leer tus pasos',
     explicacion:
       'APATAPO solo lee la cantidad de pasos que das para convertirlos en Patas. No leemos ningún otro dato de salud ni tu ubicación.',
@@ -205,6 +210,11 @@ export const textos = {
     eliminada: 'Tu cuenta fue eliminada.',
     historialPatas: 'Historial de Patas',
     historialCanjes: 'Historial de canjes',
+    ayudaYLegal: 'Ayuda y legal',
+    ayuda: 'Ayuda',
+    privacidad: 'Política de privacidad',
+    terminos: 'Términos y condiciones',
+    version: (v: string) => `Versión ${v}`,
   },
   notificaciones: {
     titulo: 'Notificaciones',
@@ -459,6 +469,11 @@ export const textos = {
         panelComercios: 'Panel de comercios',
         registrar: 'Registrar mi comercio',
         backoffice: 'Backoffice',
+        legal: 'Legal y ayuda',
+        privacidad: 'Privacidad',
+        terminos: 'Términos y condiciones',
+        eliminarCuenta: 'Eliminar mi cuenta',
+        ayuda: 'Ayuda',
         derechos: (anio: number) => `© ${anio} APATAPO. Hecho en Santiago de Chile.`,
       },
       comercios: {
