@@ -1,4 +1,4 @@
-import { errorDeNegocio, textos, tokens } from '@apatapo/shared';
+import { errorDeNegocio, fechaChile, textos, tokens } from '@apatapo/shared';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Image, RefreshControl, StyleSheet, View } from 'react-native';
@@ -14,6 +14,12 @@ import { Texto } from '../../src/ui/Texto';
 import { fuente } from '../../src/ui/fuentes';
 
 const DIAS: DiaSemana[] = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom'];
+
+/** Día de la semana de hoy en Chile, para destacarlo en el horario. */
+function diaDeHoy(): DiaSemana {
+  const [a, m, d] = fechaChile(new Date()).split('-').map(Number) as [number, number, number];
+  return DIAS[(new Date(Date.UTC(a, m - 1, d)).getUTCDay() + 6) % 7]!;
+}
 
 function Premio({
   premio,
@@ -178,10 +184,13 @@ export default function Ficha() {
       <Tarjeta titulo={textos.ficha.horario}>
         {DIAS.map((d) => {
           const tramos = ficha.horario[d] ?? [];
+          const hoy = d === diaDeHoy();
           return (
-            <View key={d} style={estilos.filaHorario}>
-              <Texto variante="secundario">{textos.ficha.dias[d]}</Texto>
-              <Texto>
+            <View key={d} style={[estilos.filaHorario, hoy && estilos.filaHoy]}>
+              <Texto variante="secundario" style={hoy && estilos.textoHoy}>
+                {textos.ficha.dias[d]}
+              </Texto>
+              <Texto style={hoy && estilos.textoHoy}>
                 {tramos.length
                   ? tramos.map((t) => `${t.abre}–${t.cierra}`).join(', ')
                   : textos.ficha.cerradoTodoElDia}
@@ -212,5 +221,15 @@ const estilos = StyleSheet.create({
   },
   premioTitulo: { flex: 1 },
   precio: { color: tokens.color.acento, fontFamily: fuente.display },
-  filaHorario: { flexDirection: 'row', justifyContent: 'space-between', minHeight: 28 },
+  filaHorario: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    minHeight: 32,
+    paddingHorizontal: tokens.espacio.sm,
+    marginHorizontal: -tokens.espacio.sm,
+    borderRadius: tokens.radio.sm,
+  },
+  filaHoy: { backgroundColor: tokens.color.primarioSuave },
+  textoHoy: { fontFamily: fuente.negrita, color: tokens.color.texto },
 });
