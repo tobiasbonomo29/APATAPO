@@ -7,6 +7,7 @@ import { fechaHora } from '../src/lib/formato';
 import { supabase } from '../src/lib/supabase';
 import { Pantalla } from '../src/ui/Pantalla';
 import { Texto } from '../src/ui/Texto';
+import { fuente } from '../src/ui/fuentes';
 
 export default function HistorialCanjesPantalla() {
   const [canjes, setCanjes] = useState<CanjeHistorial[] | null>(null);
@@ -66,5 +67,5 @@ const estilos = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: tokens.color.borde,
   },
-  precio: { fontWeight: '700' },
+  precio: { fontFamily: fuente.negrita },
 });

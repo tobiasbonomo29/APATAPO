@@ -14,6 +14,7 @@ import { Campo } from '../../src/ui/Campo';
 import { Filtros } from '../../src/ui/Filtros';
 import { TarjetaComercio } from '../../src/ui/TarjetaComercio';
 import { Texto } from '../../src/ui/Texto';
+import { fuente } from '../../src/ui/fuentes';
 
 // Android siempre usa Google Maps; iOS solo si el build tiene clave (si no, Apple Maps).
 const proveedor =
@@ -191,7 +192,7 @@ const estilos = StyleSheet.create({
   pinCerrado: { backgroundColor: tokens.color.textoSecundario },
   pinTexto: {
     color: tokens.color.textoSobrePrimario,
-    fontWeight: '700',
+    fontFamily: fuente.negrita,
     fontSize: tokens.tipografia.pequena,
   },
 });

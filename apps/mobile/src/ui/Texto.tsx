@@ -1,5 +1,6 @@
 import { tokens } from '@apatapo/shared';
 import { StyleSheet, Text, type TextProps } from 'react-native';
+import { fuente } from './fuentes';
 
 type Variante = 'titulo' | 'subtitulo' | 'cuerpo' | 'secundario' | 'pequeno' | 'error';
 
@@ -18,9 +19,17 @@ export function Texto({
 }
 
 const estilos = StyleSheet.create({
-  base: { color: tokens.color.texto, fontSize: tokens.tipografia.cuerpo },
-  titulo: { fontSize: tokens.tipografia.titulo, fontWeight: '800', letterSpacing: -0.5 },
-  subtitulo: { fontSize: tokens.tipografia.subtitulo, fontWeight: '700', letterSpacing: -0.2 },
+  base: {
+    color: tokens.color.texto,
+    fontSize: tokens.tipografia.cuerpo,
+    fontFamily: fuente.regular,
+  },
+  titulo: { fontSize: tokens.tipografia.titulo, fontFamily: fuente.display, letterSpacing: -0.5 },
+  subtitulo: {
+    fontSize: tokens.tipografia.subtitulo,
+    fontFamily: fuente.tituloMedio,
+    letterSpacing: -0.2,
+  },
   cuerpo: {},
   secundario: { color: tokens.color.textoSecundario },
   pequeno: { color: tokens.color.textoSecundario, fontSize: tokens.tipografia.pequena },

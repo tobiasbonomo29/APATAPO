@@ -1,7 +1,7 @@
 import { textos, tokens } from '@apatapo/shared';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alert, FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import {
   appleDisponible,
   googleDisponible,
@@ -12,6 +12,8 @@ import {
 import { textoDeError } from '../../src/lib/errores';
 import { abrirDocumento } from '../../src/lib/legal';
 import { Boton } from '../../src/ui/Boton';
+import { fuente } from '../../src/ui/fuentes';
+import { IlustracionBienvenida } from '../../src/ui/IlustracionBienvenida';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { Texto } from '../../src/ui/Texto';
 
@@ -29,11 +31,11 @@ export default function Bienvenida() {
     void appleDisponible().then(setConApple);
   }, []);
 
-  const siguiente = () => {
-    const nuevo = Math.min(indice + 1, slides.length - 1);
+  const irA = (nuevo: number) => {
     lista.current?.scrollToIndex({ index: nuevo });
     setIndice(nuevo);
   };
+  const siguiente = () => irA(Math.min(indice + 1, slides.length - 1));
 
   const login = async (tipo: 'apple' | 'google') => {
     setCargando(tipo);
@@ -98,9 +100,14 @@ export default function Bienvenida() {
         )
       }
     >
-      <Texto variante="titulo" style={estilos.marca}>
-        {textos.general.nombreApp}
-      </Texto>
+      <View style={estilos.cabecera}>
+        <Texto style={estilos.marca}>{textos.general.nombreApp}</Texto>
+        {enLogin ? null : (
+          <Pressable accessibilityRole="button" hitSlop={12} onPress={() => irA(slides.length - 1)}>
+            <Texto style={estilos.omitir}>{textos.bienvenida.omitir}</Texto>
+          </Pressable>
+        )}
+      </View>
       <FlatList
         ref={lista}
         data={slides}
@@ -116,16 +123,22 @@ export default function Bienvenida() {
           offset: (width - tokens.espacio.lg * 2) * i,
           index: i,
         })}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <View style={[estilos.slide, { width: width - tokens.espacio.lg * 2 }]}>
-            <Texto variante="titulo">{item.titulo}</Texto>
+            <IlustracionBienvenida indice={index} />
+            <Texto variante="titulo" style={estilos.tituloSlide}>
+              {item.titulo}
+            </Texto>
             <Texto variante="secundario" style={estilos.textoSlide}>
               {item.texto}
             </Texto>
           </View>
         )}
       />
-      <View style={estilos.puntos} accessibilityLabel={`Paso ${indice + 1} de ${slides.length}`}>
+      <View
+        style={estilos.puntos}
+        accessibilityLabel={textos.bienvenida.paso(indice + 1, slides.length)}
+      >
         {slides.map((s, i) => (
           <View key={s.titulo} style={[estilos.punto, i === indice && estilos.puntoActivo]} />
         ))}
@@ -135,9 +148,17 @@ export default function Bienvenida() {
 }
 
 const estilos = StyleSheet.create({
-  marca: { color: tokens.color.acento, textAlign: 'center', marginTop: tokens.espacio.lg },
-  slide: { justifyContent: 'center', gap: tokens.espacio.md, paddingVertical: tokens.espacio.xl },
-  textoSlide: { fontSize: tokens.tipografia.subtitulo, lineHeight: 28 },
+  cabecera: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    minHeight: tokens.tactilMinimo,
+  },
+  marca: { fontFamily: fuente.display, fontSize: 22, letterSpacing: 1, color: tokens.color.noche },
+  omitir: { fontFamily: fuente.semi, color: tokens.color.textoSecundario },
+  slide: { gap: tokens.espacio.md, paddingTop: tokens.espacio.sm },
+  tituloSlide: { marginTop: tokens.espacio.sm },
+  textoSlide: { fontSize: 18, lineHeight: 26 },
   puntos: { flexDirection: 'row', justifyContent: 'center', gap: tokens.espacio.sm },
   punto: { width: 8, height: 8, borderRadius: 4, backgroundColor: tokens.color.borde },
   puntoActivo: { backgroundColor: tokens.color.noche, width: 24 },

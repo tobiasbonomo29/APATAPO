@@ -8,6 +8,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { fuente } from './fuentes';
 
 type Variante = 'primario' | 'secundario' | 'peligro' | 'texto';
 
@@ -83,7 +84,7 @@ const estilos = StyleSheet.create({
 });
 
 const estilosTexto = StyleSheet.create({
-  base: { fontSize: tokens.tipografia.cuerpo, fontWeight: '700' },
+  base: { fontSize: tokens.tipografia.cuerpo, fontFamily: fuente.negrita },
   primario: { color: tokens.color.textoSobrePrimario },
   secundario: { color: tokens.color.texto },
   peligro: { color: tokens.color.error },

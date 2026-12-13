@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Boton } from './Boton';
 import { Campo } from './Campo';
 import { Texto } from './Texto';
+import { fuente } from './fuentes';
 
 const sinTildes = (s: string) =>
   s
@@ -82,5 +83,5 @@ const estilos = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: tokens.color.borde,
   },
-  seleccionada: { color: tokens.color.acento, fontWeight: '700' },
+  seleccionada: { color: tokens.color.acento, fontFamily: fuente.negrita },
 });

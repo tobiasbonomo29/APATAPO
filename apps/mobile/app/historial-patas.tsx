@@ -9,6 +9,7 @@ import { ChipSaldo } from '../src/ui/ChipSaldo';
 import { Pantalla } from '../src/ui/Pantalla';
 import { Tarjeta } from '../src/ui/Tarjeta';
 import { Texto } from '../src/ui/Texto';
+import { fuente } from '../src/ui/fuentes';
 
 function Cifra({ etiqueta, valor }: { etiqueta: string; valor: number }) {
   return (
@@ -114,5 +115,5 @@ const estilos = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: tokens.color.borde,
   },
-  cantidad: { fontWeight: '700', fontSize: tokens.tipografia.subtitulo },
+  cantidad: { fontFamily: fuente.display, fontSize: tokens.tipografia.subtitulo },
 });

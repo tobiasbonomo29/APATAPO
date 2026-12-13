@@ -1,6 +1,7 @@
 import { textos, tokens } from '@apatapo/shared';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ComercioResumen } from '../datos/tipos';
+import { IconoCategoria } from './IconoCategoria';
 import { Texto } from './Texto';
 
 export function TarjetaComercio({
@@ -25,6 +26,7 @@ export function TarjetaComercio({
       onPress={onPress}
       style={({ pressed }) => [estilos.tarjeta, pressed && { opacity: 0.85 }]}
     >
+      <IconoCategoria categoria={comercio.categoria} />
       <View style={estilos.texto}>
         <Texto variante="subtitulo" numberOfLines={1}>
           {comercio.nombre}
@@ -48,7 +50,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: tokens.color.borde,
     padding: tokens.espacio.md,
-    gap: tokens.espacio.sm,
+    gap: tokens.espacio.md,
     minHeight: 72,
   },
   texto: { flex: 1, gap: 2 },
