@@ -11,7 +11,7 @@ type NombreIcono = ComponentProps<typeof Ionicons>['name'];
 type Escena = { icono: NombreIcono; iconosEtiquetas: [NombreIcono, NombreIcono] };
 
 const ESCENAS: Escena[] = [
-  { icono: 'walk', iconosEtiquetas: ['footsteps', 'add-circle'] },
+  { icono: 'walk', iconosEtiquetas: ['footsteps', 'paw'] },
   { icono: 'storefront', iconosEtiquetas: ['location', 'gift'] },
   { icono: 'trophy', iconosEtiquetas: ['podium', 'sparkles'] },
 ];

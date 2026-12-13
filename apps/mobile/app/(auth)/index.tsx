@@ -70,7 +70,7 @@ export default function Bienvenida() {
             ) : null}
             <Boton
               titulo={textos.auth.continuarConCelular}
-              variante="secundario"
+              variante={conApple || googleDisponible() ? 'secundario' : 'primario'}
               onPress={() => router.push('/(auth)/celular')}
             />
             <Texto variante="pequeno" style={estilos.terminos}>

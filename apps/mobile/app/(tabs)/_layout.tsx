@@ -6,10 +6,15 @@ import { fuente } from '../../src/ui/fuentes';
 
 type Icono = ComponentProps<typeof Ionicons>['name'];
 
+/** Ícono relleno en la pestaña activa y de contorno en las demás. */
 const icono =
   (nombre: Icono) =>
-  ({ color, size }: { color: unknown; size: number }) => (
-    <Ionicons name={nombre} color={typeof color === 'string' ? color : undefined} size={size} />
+  ({ color, size, focused }: { color: unknown; size: number; focused: boolean }) => (
+    <Ionicons
+      name={focused ? nombre : (`${nombre}-outline` as Icono)}
+      color={typeof color === 'string' ? color : undefined}
+      size={size}
+    />
   );
 
 export default function TabsLayout() {
