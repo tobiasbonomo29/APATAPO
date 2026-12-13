@@ -110,6 +110,7 @@ export const textos = {
     racha: 'Tu racha',
     rachaDetalle: (minimo: number, bono: number) =>
       `Camina ${minimo.toLocaleString('es-CL')} pasos 7 días seguidos y gana ${bono} Patas extra.`,
+    verMapa: 'Ver todos en el mapa',
     premiosCerca: 'Premios cerca',
     premiosProximamente: 'Aún no hay locales con premios cerca de ti. Revisa el mapa.',
     desafio: 'Desafío activo',
@@ -124,6 +125,8 @@ export const textos = {
     buscar: 'Buscar local',
     filtros: { todo: 'Todo', cafe: 'Café', comida: 'Comida', bienestar: 'Bienestar' },
     desde: (patas: number) => `Desde ${patas} Patas`,
+    teAlcanza: 'Te alcanza',
+    teFaltan: (patas: number) => (patas === 1 ? 'Te falta 1 Pata' : `Te faltan ${patas} Patas`),
     sinPremios: 'Sin premios disponibles',
     abierto: 'Abierto',
     cerrado: 'Cerrado',
