@@ -5,6 +5,7 @@ import { useSesion } from '../src/auth/SesionProvider';
 import { supabase } from '../src/lib/supabase';
 import { textoDeError } from '../src/lib/errores';
 import { Boton } from '../src/ui/Boton';
+import { IconoDestacado } from '../src/ui/IconoDestacado';
 import { Campo } from '../src/ui/Campo';
 import { Pantalla } from '../src/ui/Pantalla';
 import { Texto } from '../src/ui/Texto';
@@ -92,6 +93,7 @@ export default function VerificarCelular() {
     <Pantalla
       pie={<Boton titulo={textos.auth.enviarCodigo} cargando={cargando} onPress={enviar} />}
     >
+      <IconoDestacado icono="phone-portrait-outline" />
       <Texto variante="titulo">{textos.verificarCelular.titulo}</Texto>
       <Texto variante="secundario">{textos.verificarCelular.explicacion}</Texto>
       <Campo

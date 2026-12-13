@@ -67,6 +67,7 @@ export const textos = {
   },
   onboarding: {
     titulo: 'Cuéntanos de ti',
+    ayuda: 'Confirmamos que tienes 18 años o más y sumamos tus pasos a tu comuna en los desafíos.',
     nombre: '¿Cómo te llamas?',
     placeholderNombre: 'Tu nombre',
     fechaNacimiento: '¿Cuál es tu fecha de nacimiento?',
@@ -84,7 +85,10 @@ export const textos = {
     verPrivacidad: 'Ver la política de privacidad',
     titulo: 'Necesitamos leer tus pasos',
     explicacion:
-      'APATAPO solo lee la cantidad de pasos que das para convertirlos en Patas. No leemos ningún otro dato de salud ni tu ubicación.',
+      'Para sumarte Patas necesitamos saber cuántos pasos das cada día. Tú decides y puedes quitar el acceso cuando quieras.',
+    leemos: 'Solo la cantidad de pasos de cada día.',
+    noLeemos: 'Ningún otro dato de salud: ni peso, ni ritmo cardíaco, ni sueño.',
+    uso: 'Tus pasos solo se usan para calcular tus Patas.',
     permitir: 'Permitir acceso a mis pasos',
     denegado:
       'Sin acceso a tus pasos no podemos sumarte Patas. Puedes activarlo cuando quieras desde la configuración.',
