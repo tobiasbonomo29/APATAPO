@@ -19,6 +19,7 @@ import { ChipSaldo } from '../../src/ui/ChipSaldo';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { RachaSemana } from '../../src/ui/RachaSemana';
 import { Tarjeta } from '../../src/ui/Tarjeta';
+import { Boton } from '../../src/ui/Boton';
 import { TarjetaComercio } from '../../src/ui/TarjetaComercio';
 import { Texto } from '../../src/ui/Texto';
 import { fuente } from '../../src/ui/fuentes';
@@ -101,12 +102,20 @@ export default function Inicio() {
             <TarjetaComercio
               key={c.id}
               comercio={c}
+              saldo={resumen.saldo}
               onPress={() => router.push({ pathname: '/comercio/[id]', params: { id: c.id } })}
             />
           ))
         ) : (
           <Texto variante="secundario">{textos.inicio.premiosProximamente}</Texto>
         )}
+        {premiosCerca && premiosCerca.length > 0 ? (
+          <Boton
+            variante="texto"
+            titulo={textos.inicio.verMapa}
+            onPress={() => router.navigate('/mapa')}
+          />
+        ) : null}
       </Tarjeta>
 
       <Tarjeta titulo={textos.inicio.desafio}>
