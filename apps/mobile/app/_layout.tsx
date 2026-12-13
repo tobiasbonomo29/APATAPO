@@ -10,7 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SesionProvider, useSesion } from '../src/auth/SesionProvider';
 import { conObservabilidad } from '../src/lib/observabilidad';
 import { SaludProvider, useSalud } from '../src/salud/SaludProvider';
-import { archivosDeFuentes } from '../src/ui/fuentes';
+import { archivosDeFuentes, fuente } from '../src/ui/fuentes';
 
 // La pantalla de carga queda visible hasta que estén las tipografías de marca.
 void SplashScreen.preventAutoHideAsync();
@@ -45,6 +45,8 @@ const opcionesConVolver = {
   headerShown: true,
   headerShadowVisible: false,
   headerTintColor: tokens.color.texto,
+  headerStyle: { backgroundColor: tokens.color.fondo },
+  headerTitleStyle: { fontFamily: fuente.tituloMedio, fontSize: 17 },
   headerBackButtonDisplayMode: 'minimal' as const,
 };
 

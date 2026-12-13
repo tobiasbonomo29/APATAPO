@@ -1,37 +1,45 @@
 import { textos, tokens } from '@apatapo/shared';
 import * as Application from 'expo-application';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { eliminarCuenta } from '../../src/auth/proveedores';
 import { useSesion } from '../../src/auth/SesionProvider';
 import { textoDeError } from '../../src/lib/errores';
+import { celularLegible } from '../../src/lib/formato';
 import { abrirDocumento } from '../../src/lib/legal';
+import { supabase } from '../../src/lib/supabase';
 import { abrirAjustes } from '../../src/notificaciones/push';
 import { proveedorSalud } from '../../src/salud';
-import { Boton } from '../../src/ui/Boton';
+import { fuente } from '../../src/ui/fuentes';
+import { ListaOpciones } from '../../src/ui/ListaOpciones';
 import { Pantalla } from '../../src/ui/Pantalla';
-import { Tarjeta } from '../../src/ui/Tarjeta';
 import { Texto } from '../../src/ui/Texto';
 
-function Fila({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-  return (
-    <View style={estilos.fila} accessible accessibilityLabel={`${etiqueta}: ${valor}`}>
-      <Texto variante="secundario">{etiqueta}</Texto>
-      <Texto>{valor}</Texto>
-    </View>
+/** Saldo para la cabecera. Se pide al servidor cada vez que se abre la pestaña. */
+function useSaldo() {
+  const [saldo, setSaldo] = useState<number | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      void supabase.rpc('resumen_inicio').then(({ data }) => {
+        if (data) setSaldo((data as { saldo: number }).saldo);
+      });
+    }, []),
   );
+  return saldo;
 }
 
 export default function Perfil() {
   const { perfil, cerrarSesion } = useSesion();
+  const saldo = useSaldo();
   const [eliminando, setEliminando] = useState(false);
+  const p = textos.perfil;
 
   const confirmarEliminacion = () => {
-    Alert.alert(textos.perfil.eliminarConfirmacionTitulo, textos.perfil.eliminarConfirmacion, [
+    Alert.alert(p.eliminarConfirmacionTitulo, p.eliminarConfirmacion, [
       { text: textos.general.cancelar, style: 'cancel' },
       {
-        text: textos.perfil.eliminarConfirmar,
+        text: p.eliminarConfirmar,
         style: 'destructive',
         onPress: async () => {
           setEliminando(true);
@@ -46,86 +54,142 @@ export default function Perfil() {
     ]);
   };
 
+  const nombre = perfil?.nombre ?? p.tab;
+  const celular =
+    perfil?.celular && perfil.celular_verificado
+      ? celularLegible(perfil.celular)
+      : p.celularNoVerificado;
+
   return (
     <Pantalla>
-      <Texto variante="titulo">{perfil?.nombre ?? textos.perfil.tab}</Texto>
-
-      <Tarjeta titulo={textos.perfil.datos}>
-        <Fila etiqueta={textos.perfil.comuna} valor={perfil?.comuna ?? '—'} />
-        <Fila
-          etiqueta={textos.perfil.celular}
-          valor={
-            perfil?.celular && perfil.celular_verificado
-              ? `+${perfil.celular.replace(/^\+/, '')}`
-              : textos.perfil.celularNoVerificado
-          }
-        />
-      </Tarjeta>
-
-      <Tarjeta>
-        <Boton
-          variante="secundario"
-          titulo={textos.perfil.historialPatas}
-          onPress={() => router.push('/historial-patas')}
-        />
-        <Boton
-          variante="secundario"
-          titulo={textos.perfil.historialCanjes}
-          onPress={() => router.push('/historial-canjes')}
-        />
-      </Tarjeta>
-
-      <Tarjeta titulo={textos.perfil.permisos}>
-        <Boton
-          variante="secundario"
-          titulo={textos.perfil.accesoPasos}
-          onPress={() => proveedorSalud.abrirConfiguracion()}
-        />
-        <Boton variante="secundario" titulo={textos.perfil.avisos} onPress={abrirAjustes} />
-      </Tarjeta>
-
-      <Tarjeta titulo={textos.perfil.ayudaYLegal}>
-        <Boton
-          variante="secundario"
-          titulo={textos.perfil.ayuda}
-          onPress={() => abrirDocumento('soporte')}
-        />
-        <Boton
-          variante="secundario"
-          titulo={textos.perfil.privacidad}
-          onPress={() => abrirDocumento('privacidad')}
-        />
-        <Boton
-          variante="secundario"
-          titulo={textos.perfil.terminos}
-          onPress={() => abrirDocumento('terminos')}
-        />
-      </Tarjeta>
-
-      <View style={estilos.acciones}>
-        <Boton variante="secundario" titulo={textos.auth.cerrarSesion} onPress={cerrarSesion} />
-        <Boton
-          variante="peligro"
-          titulo={textos.perfil.eliminarCuenta}
-          cargando={eliminando}
-          onPress={confirmarEliminacion}
-        />
+      <View style={estilos.cabecera}>
+        <View style={estilos.avatar} accessibilityElementsHidden>
+          <Texto style={estilos.inicial}>{nombre.charAt(0).toUpperCase()}</Texto>
+        </View>
+        <View style={estilos.datos}>
+          <Texto variante="titulo" style={estilos.nombre} numberOfLines={1}>
+            {nombre}
+          </Texto>
+          <Texto style={estilos.datoClaro}>{perfil?.comuna ?? '—'}</Texto>
+          <Texto style={estilos.datoClaro} accessibilityLabel={`${p.celular}: ${celular}`}>
+            {celular}
+          </Texto>
+        </View>
+        {saldo != null ? (
+          <View style={estilos.saldo} accessible accessibilityLabel={textos.general.patas(saldo)}>
+            <Texto style={estilos.saldoCifra}>{saldo.toLocaleString('es-CL')}</Texto>
+            <Texto style={estilos.saldoEtiqueta}>{textos.perfil.patas}</Texto>
+          </View>
+        ) : null}
       </View>
 
+      <ListaOpciones
+        titulo={p.actividad}
+        opciones={[
+          {
+            etiqueta: p.historialPatas,
+            icono: 'paw-outline',
+            onPress: () => router.push('/historial-patas'),
+          },
+          {
+            etiqueta: p.historialCanjes,
+            icono: 'receipt-outline',
+            onPress: () => router.push('/historial-canjes'),
+          },
+          {
+            etiqueta: textos.notificaciones.titulo,
+            icono: 'notifications-outline',
+            onPress: () => router.push('/notificaciones'),
+          },
+        ]}
+      />
+
+      <ListaOpciones
+        titulo={p.permisos}
+        opciones={[
+          {
+            etiqueta: p.accesoPasos,
+            icono: 'fitness-outline',
+            externo: true,
+            onPress: () => proveedorSalud.abrirConfiguracion(),
+          },
+          {
+            etiqueta: p.avisos,
+            icono: 'notifications-circle-outline',
+            externo: true,
+            onPress: abrirAjustes,
+          },
+        ]}
+      />
+
+      <ListaOpciones
+        titulo={p.ayudaYLegal}
+        opciones={[
+          {
+            etiqueta: p.ayuda,
+            icono: 'help-circle-outline',
+            externo: true,
+            onPress: () => abrirDocumento('soporte'),
+          },
+          {
+            etiqueta: p.privacidad,
+            icono: 'shield-checkmark-outline',
+            externo: true,
+            onPress: () => abrirDocumento('privacidad'),
+          },
+          {
+            etiqueta: p.terminos,
+            icono: 'document-text-outline',
+            externo: true,
+            onPress: () => abrirDocumento('terminos'),
+          },
+        ]}
+      />
+
+      <ListaOpciones
+        titulo={p.cuenta}
+        opciones={[
+          { etiqueta: textos.auth.cerrarSesion, icono: 'log-out-outline', onPress: cerrarSesion },
+          {
+            etiqueta: p.eliminarCuenta,
+            icono: 'trash-outline',
+            peligro: true,
+            cargando: eliminando,
+            onPress: confirmarEliminacion,
+          },
+        ]}
+      />
+
       <Texto variante="pequeno" style={estilos.version}>
-        {textos.perfil.version(Application.nativeApplicationVersion ?? '—')}
+        {p.version(Application.nativeApplicationVersion ?? '—')}
       </Texto>
     </Pantalla>
   );
 }
 
 const estilos = StyleSheet.create({
-  fila: {
+  cabecera: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    minHeight: 32,
     alignItems: 'center',
+    gap: tokens.espacio.md,
+    backgroundColor: tokens.color.noche,
+    borderRadius: tokens.radio.xl,
+    padding: tokens.espacio.lg - 4,
   },
-  acciones: { gap: tokens.espacio.sm, marginTop: tokens.espacio.md },
-  version: { textAlign: 'center', marginTop: tokens.espacio.md },
+  avatar: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: tokens.color.primario,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  inicial: { fontFamily: fuente.display, fontSize: 26, color: tokens.color.textoSobrePrimario },
+  datos: { flex: 1, gap: 2 },
+  nombre: { color: tokens.color.textoSobreNoche, fontSize: 24 },
+  datoClaro: { color: 'rgba(250, 247, 240, 0.75)', fontSize: 14 },
+  saldo: { alignItems: 'center' },
+  saldoCifra: { fontFamily: fuente.display, fontSize: 24, color: tokens.color.primario },
+  saldoEtiqueta: { color: 'rgba(250, 247, 240, 0.75)', fontSize: 12 },
+  version: { textAlign: 'center' },
 });

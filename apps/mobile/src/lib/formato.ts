@@ -14,3 +14,10 @@ export const fechaHora = (iso: string) =>
     minute: '2-digit',
     timeZone: 'America/Santiago',
   });
+
+/** Celular chileno legible: 56912345678 → +56 9 1234 5678. Otros formatos quedan igual. */
+export const celularLegible = (celular: string) => {
+  const d = celular.replace(/\D/g, '');
+  const m = /^56(9)(\d{4})(\d{4})$/.exec(d);
+  return m ? `+56 ${m[1]} ${m[2]} ${m[3]}` : `+${d}`;
+};
