@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { textos, tokens } from '@apatapo/shared';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { fuente } from '../../src/ui/fuentes';
 
 type Icono = ComponentProps<typeof Ionicons>['name'];
 
@@ -19,7 +20,7 @@ export default function TabsLayout() {
         tabBarActiveTintColor: tokens.color.acento,
         tabBarStyle: { backgroundColor: tokens.color.tarjeta, borderTopColor: tokens.color.borde },
         tabBarInactiveTintColor: tokens.color.textoSecundario,
-        tabBarLabelStyle: { fontSize: tokens.tipografia.pequena, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: tokens.tipografia.pequena, fontFamily: fuente.semi },
       }}
     >
       <Tabs.Screen

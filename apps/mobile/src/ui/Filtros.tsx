@@ -1,7 +1,9 @@
 import { textos, tokens } from '@apatapo/shared';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import type { Categoria } from '../datos/tipos';
+import { haptica } from '../lib/haptica';
 import { Texto } from './Texto';
+import { fuente } from './fuentes';
 
 const OPCIONES: { valor: Categoria | null; etiqueta: string }[] = [
   { valor: null, etiqueta: textos.mapa.filtros.todo },
@@ -30,7 +32,10 @@ export function Filtros({
             key={o.etiqueta}
             accessibilityRole="button"
             accessibilityState={{ selected: activo }}
-            onPress={() => onCambio(o.valor)}
+            onPress={() => {
+              haptica.seleccion();
+              onCambio(o.valor);
+            }}
             style={[estilos.chip, activo && estilos.activo]}
           >
             <Texto style={activo ? estilos.textoActivo : undefined}>{o.etiqueta}</Texto>
@@ -53,5 +58,5 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   activo: { backgroundColor: tokens.color.noche, borderColor: tokens.color.noche },
-  textoActivo: { color: tokens.color.textoSobreNoche, fontWeight: '700' },
+  textoActivo: { color: tokens.color.textoSobreNoche, fontFamily: fuente.negrita },
 });

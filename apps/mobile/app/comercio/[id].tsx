@@ -5,10 +5,13 @@ import { ActivityIndicator, Alert, Image, RefreshControl, StyleSheet, View } fro
 import { fichaComercio, generarCodigo } from '../../src/datos/comercios';
 import type { DiaSemana, FichaComercio, PremioFicha } from '../../src/datos/tipos';
 import { textoDeError } from '../../src/lib/errores';
+import { haptica } from '../../src/lib/haptica';
 import { Boton } from '../../src/ui/Boton';
+import { estiloCategoria, IconoCategoria } from '../../src/ui/IconoCategoria';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { Tarjeta } from '../../src/ui/Tarjeta';
 import { Texto } from '../../src/ui/Texto';
+import { fuente } from '../../src/ui/fuentes';
 
 const DIAS: DiaSemana[] = ['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom'];
 
@@ -84,6 +87,7 @@ export default function Ficha() {
     setCanjeando(premio.id);
     try {
       const c = await generarCodigo(premio.id);
+      haptica.firme();
       router.push({
         pathname: '/canje/[id]',
         params: {
@@ -131,7 +135,15 @@ export default function Ficha() {
           accessibilityIgnoresInvertColors
         />
       ) : (
-        <View style={[estilos.foto, estilos.fotoVacia]} />
+        <View
+          style={[
+            estilos.foto,
+            estilos.fotoVacia,
+            { backgroundColor: estiloCategoria[ficha.categoria]?.fondo },
+          ]}
+        >
+          <IconoCategoria categoria={ficha.categoria} tamano={96} />
+        </View>
       )}
 
       <View style={{ gap: tokens.espacio.xs }}>
@@ -184,7 +196,7 @@ export default function Ficha() {
 
 const estilos = StyleSheet.create({
   foto: { width: '100%', aspectRatio: 16 / 9, borderRadius: tokens.radio.lg },
-  fotoVacia: { backgroundColor: tokens.color.superficie },
+  fotoVacia: { alignItems: 'center', justifyContent: 'center' },
   premio: {
     borderWidth: 1,
     borderColor: tokens.color.borde,
@@ -199,6 +211,6 @@ const estilos = StyleSheet.create({
     gap: tokens.espacio.sm,
   },
   premioTitulo: { flex: 1 },
-  precio: { color: tokens.color.acento, fontWeight: '800' },
+  precio: { color: tokens.color.acento, fontFamily: fuente.display },
   filaHorario: { flexDirection: 'row', justifyContent: 'space-between', minHeight: 28 },
 });

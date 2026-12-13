@@ -21,6 +21,7 @@ import { RachaSemana } from '../../src/ui/RachaSemana';
 import { Tarjeta } from '../../src/ui/Tarjeta';
 import { TarjetaComercio } from '../../src/ui/TarjetaComercio';
 import { Texto } from '../../src/ui/Texto';
+import { fuente } from '../../src/ui/fuentes';
 
 const hora = (d: Date) =>
   d.toLocaleTimeString('es-CL', {
@@ -156,6 +157,6 @@ const estilos = StyleSheet.create({
     paddingHorizontal: tokens.espacio.md,
     paddingVertical: tokens.espacio.sm,
   },
-  patasHoyTexto: { color: tokens.color.textoSobrePrimario, fontWeight: '800' },
+  patasHoyTexto: { color: tokens.color.textoSobrePrimario, fontFamily: fuente.display },
   sync: { color: tokens.color.textoSobreNoche, opacity: 0.75 },
 });

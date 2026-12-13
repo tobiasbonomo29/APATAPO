@@ -5,11 +5,13 @@ import { useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { cancelarCanje, estadoCanje, generarCodigo } from '../../src/datos/comercios';
 import { textoDeError } from '../../src/lib/errores';
+import { haptica } from '../../src/lib/haptica';
 import { supabase } from '../../src/lib/supabase';
 import { Boton } from '../../src/ui/Boton';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { Tarjeta } from '../../src/ui/Tarjeta';
 import { Texto } from '../../src/ui/Texto';
+import { fuente } from '../../src/ui/fuentes';
 
 type Params = {
   id: string;
@@ -60,7 +62,9 @@ export default function CodigoCanje() {
   useEstadoCanje(p.id, estado === 'pendiente', setEstado);
 
   useEffect(() => {
-    if (estado === 'validado') registrarEvento('canje_validado', { premio_id: p.premioId });
+    if (estado !== 'validado') return;
+    haptica.exito();
+    registrarEvento('canje_validado', { premio_id: p.premioId });
   }, [estado, p.premioId]);
 
   useEffect(() => {
@@ -211,7 +215,7 @@ export default function CodigoCanje() {
         </View>
         <View style={estilos.fila}>
           <Texto variante="secundario">{textos.canje.saldoDespues}</Texto>
-          <Texto style={{ fontWeight: '700' }}>
+          <Texto style={{ fontFamily: fuente.negrita }}>
             {textos.general.patas(Number(p.saldoDespues))}
           </Texto>
         </View>
@@ -240,7 +244,7 @@ const estilos = StyleSheet.create({
   },
   digitoTexto: {
     fontSize: 44,
-    fontWeight: '800',
+    fontFamily: fuente.display,
     color: tokens.color.texto,
     fontVariant: ['tabular-nums'],
   },

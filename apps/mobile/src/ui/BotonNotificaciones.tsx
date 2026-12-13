@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useSesion } from '../auth/SesionProvider';
 import { supabase } from '../lib/supabase';
 import { Texto } from './Texto';
+import { fuente } from './fuentes';
 
 /** Campana con el número de avisos sin leer; se actualiza en vivo por Realtime. */
 export function BotonNotificaciones() {
@@ -76,5 +77,5 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  numero: { color: tokens.color.tarjeta, fontSize: 11, lineHeight: 14, fontWeight: '700' },
+  numero: { color: tokens.color.tarjeta, fontSize: 11, lineHeight: 14, fontFamily: fuente.negrita },
 });

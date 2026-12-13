@@ -1,6 +1,8 @@
 import { tokens } from '@apatapo/shared';
+import { useFonts } from 'expo-font';
 import { router, Stack } from 'expo-router';
 import * as Notifications from 'expo-notifications';
+import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
@@ -8,10 +10,24 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SesionProvider, useSesion } from '../src/auth/SesionProvider';
 import { conObservabilidad } from '../src/lib/observabilidad';
 import { SaludProvider, useSalud } from '../src/salud/SaludProvider';
+import { archivosDeFuentes } from '../src/ui/fuentes';
+
+// La pantalla de carga queda visible hasta que estén las tipografías de marca.
+void SplashScreen.preventAutoHideAsync();
 
 export default conObservabilidad(RootLayout);
 
 function RootLayout() {
+  const [fuentesListas, errorFuentes] = useFonts(archivosDeFuentes);
+  const listo = fuentesListas || Boolean(errorFuentes);
+
+  useEffect(() => {
+    if (listo) void SplashScreen.hideAsync();
+  }, [listo]);
+
+  // Si las fuentes fallan, la app sigue con las del sistema.
+  if (!listo) return null;
+
   return (
     <SafeAreaProvider>
       <SesionProvider>

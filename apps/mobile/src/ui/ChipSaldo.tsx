@@ -1,6 +1,7 @@
 import { textos, tokens } from '@apatapo/shared';
 import { StyleSheet, View } from 'react-native';
 import { Texto } from './Texto';
+import { fuente } from './fuentes';
 
 export function ChipSaldo({ saldo }: { saldo: number }) {
   return (
@@ -22,5 +23,5 @@ const estilos = StyleSheet.create({
     minHeight: 36,
     justifyContent: 'center',
   },
-  texto: { color: tokens.color.textoSobrePrimario, fontWeight: '800' },
+  texto: { color: tokens.color.textoSobrePrimario, fontFamily: fuente.display },
 });

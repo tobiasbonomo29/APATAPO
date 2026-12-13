@@ -6,6 +6,7 @@ import { BarraProgreso } from '../../src/ui/BarraProgreso';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { Tarjeta } from '../../src/ui/Tarjeta';
 import { Texto } from '../../src/ui/Texto';
+import { fuente } from '../../src/ui/fuentes';
 
 export default function Desafios() {
   const { desafio, ultimo, cargando, cargar } = useDesafio();
@@ -98,5 +99,5 @@ export default function Desafios() {
 
 const estilos = StyleSheet.create({
   comuna: { flexDirection: 'row', alignItems: 'center', gap: tokens.espacio.sm, minHeight: 44 },
-  posicion: { width: 24, fontWeight: '800', color: tokens.color.acento },
+  posicion: { width: 24, fontFamily: fuente.display, color: tokens.color.acento },
 });

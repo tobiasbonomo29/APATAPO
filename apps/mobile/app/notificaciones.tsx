@@ -8,6 +8,7 @@ import { fechaHora } from '../src/lib/formato';
 import { supabase } from '../src/lib/supabase';
 import { Pantalla } from '../src/ui/Pantalla';
 import { Texto } from '../src/ui/Texto';
+import { fuente } from '../src/ui/fuentes';
 
 function contenido(n: Notificacion) {
   switch (n.tipo) {
@@ -72,5 +73,5 @@ const estilos = StyleSheet.create({
     borderColor: tokens.color.borde,
   },
   nueva: { borderColor: tokens.color.acento, borderWidth: 2 },
-  titulo: { fontWeight: '700' },
+  titulo: { fontFamily: fuente.negrita },
 });
