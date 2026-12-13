@@ -39,3 +39,5 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
 Cronograma y estado de cada entrega: [docs/cronograma.md](docs/cronograma.md) y [docs/entregas/](docs/entregas/).
 
 Cuentas y credenciales que faltan para producción: [docs/puesta-en-marcha.md](docs/puesta-en-marcha.md).
+
+Datos de demostración de staging (comercios, premios, desafío y el historial de la usuaria de prueba): [supabase/demo/datos-demo.sql](supabase/demo/datos-demo.sql). Se puede volver a correr sin duplicar nada. Nunca en producción.
