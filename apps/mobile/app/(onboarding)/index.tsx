@@ -70,7 +70,10 @@ export default function DatosPersonales() {
         </>
       }
     >
-      <Texto variante="titulo">{textos.onboarding.titulo}</Texto>
+      <View style={{ gap: tokens.espacio.xs }}>
+        <Texto variante="titulo">{textos.onboarding.titulo}</Texto>
+        <Texto variante="secundario">{textos.onboarding.ayuda}</Texto>
+      </View>
       <Campo
         etiqueta={textos.onboarding.nombre}
         value={nombre}

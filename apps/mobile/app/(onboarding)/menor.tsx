@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useSesion } from '../../src/auth/SesionProvider';
 import { eliminarCuenta } from '../../src/auth/proveedores';
 import { Boton } from '../../src/ui/Boton';
+import { IconoDestacado } from '../../src/ui/IconoDestacado';
 import { Pantalla } from '../../src/ui/Pantalla';
 import { Texto } from '../../src/ui/Texto';
 
@@ -25,6 +26,7 @@ export default function MenorDeEdad() {
       centrado
       pie={<Boton titulo={textos.general.volver} cargando={cargando} onPress={salir} />}
     >
+      <IconoDestacado icono="hand-left-outline" />
       <Texto variante="titulo">{textos.onboarding.menorDeEdad}</Texto>
       <Texto variante="secundario">{textos.onboarding.menorDeEdadDetalle}</Texto>
     </Pantalla>

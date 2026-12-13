@@ -50,7 +50,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   // Organización de Expo dueña del proyecto EAS (builds, updates y credenciales).
   owner: 'apatapos-team',
   scheme: 'apatapo',
-  version: '0.1.0',
+  // Versión visible en las tiendas. El número de build lo incrementa EAS (appVersionSource: remote).
+  version: '1.0.0',
   orientation: 'portrait',
   userInterfaceStyle: 'light',
   icon: './assets/icon.png',
@@ -64,6 +65,34 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     usesAppleSignIn: true,
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
+      // La app está solo en español: así los diálogos del sistema también salen en español.
+      CFBundleDevelopmentRegion: 'es',
+      CFBundleLocalizations: ['es'],
+    },
+    // Manifiesto de privacidad que exige Apple: motivos de uso de APIs sensibles que usan
+    // React Native y las librerías (almacenamiento local, fechas de archivos, tiempo de
+    // arranque y espacio en disco). No se rastrea a nadie ni se comparten datos con terceros
+    // para publicidad.
+    privacyManifests: {
+      NSPrivacyTracking: false,
+      NSPrivacyAccessedAPITypes: [
+        {
+          NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults',
+          NSPrivacyAccessedAPITypeReasons: ['CA92.1'],
+        },
+        {
+          NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+          NSPrivacyAccessedAPITypeReasons: ['C617.1'],
+        },
+        {
+          NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime',
+          NSPrivacyAccessedAPITypeReasons: ['35F9.1'],
+        },
+        {
+          NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryDiskSpace',
+          NSPrivacyAccessedAPITypeReasons: ['E174.1'],
+        },
+      ],
     },
   },
   android: {
@@ -77,7 +106,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     blockedPermissions: [
       'android.permission.ACCESS_BACKGROUND_LOCATION',
       'android.permission.RECORD_AUDIO',
+      // La app no lee ni escribe archivos del teléfono.
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
     ],
+    // Sin respaldo automático: la sesión guardada no debe restaurarse en otro teléfono.
+    allowBackup: false,
   },
   plugins: [
     'expo-router',
