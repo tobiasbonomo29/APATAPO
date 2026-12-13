@@ -97,13 +97,22 @@ Texto sugerido para App Review (Apple) y para el acceso a la app (Google):
 
 ## Material gráfico
 
-| Pieza             | App Store                                                    | Google Play                           |
-| ----------------- | ------------------------------------------------------------ | ------------------------------------- |
-| Ícono             | `apps/mobile/assets/icon.png` (1024×1024, sin transparencia) | 512×512, se exporta del mismo archivo |
-| Capturas          | iPhone 6,9" (1320×2868) como mínimo, de 3 a 10               | Teléfono, de 2 a 8 (relación 9:16)    |
-| Gráfico destacado | —                                                            | 1024×500                              |
+| Pieza             | App Store                                                                | Google Play                                                    |
+| ----------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| Ícono             | `apps/mobile/assets/icon.png` (1024×1024, sin transparencia)             | `docs/tiendas/google-play/play-icono-512.png`                  |
+| Capturas          | `docs/tiendas/app-store/` (6, 1290×2796: tamaño válido para iPhone 6,9") | `docs/tiendas/google-play/android-*.png` (6, 1080×1920, 9:16)  |
+| Gráfico destacado | —                                                                        | `docs/tiendas/google-play/play-grafico-destacado-1024x500.png` |
 
-Las capturas salen de la app en staging con datos ficticios realistas (rama `herramientas/capturas`). Antes de publicar, cargar comercios piloto reales con su autorización, o mantener nombres claramente ficticios.
+Las capturas están listas para subir, en este orden:
+
+1. Inicio ("Tus pasos valen").
+2. Ficha de un comercio ("Canjea en tu barrio").
+3. Código de canje ("Muestra tu código y listo").
+4. Desafío y ranking de comunas ("Camina junto a tu comuna").
+5. Historial de Patas ("Cada Pata, a la vista").
+6. Perfil ("Tus datos, bajo control").
+
+Salen de la app real en staging con los datos de demostración (`supabase/demo/datos-demo.sql`), enmarcadas con las plantillas de `herramientas/capturas/tienda` (rama `herramientas/capturas`). Los comercios y las personas son ficticios. Si al publicar ya hay comercios piloto reales, conviene rehacerlas con ellos, con su autorización.
 
 ## Envío con EAS
 
