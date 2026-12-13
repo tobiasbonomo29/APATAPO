@@ -38,19 +38,17 @@ export function TarjetaComercio({
     >
       <IconoCategoria categoria={comercio.categoria} />
       <View style={estilos.texto}>
-        <View style={estilos.fila}>
-          <Texto variante="subtitulo" numberOfLines={1} style={estilos.nombre}>
-            {comercio.nombre}
-          </Texto>
-          {alcanza ? (
-            <View style={estilos.alcanza}>
-              <Texto style={estilos.alcanzaTexto}>{textos.mapa.teAlcanza}</Texto>
-            </View>
-          ) : null}
-        </View>
+        <Texto variante="subtitulo" numberOfLines={1}>
+          {comercio.nombre}
+        </Texto>
         <Texto variante="secundario" numberOfLines={1}>
           {comercio.direccion}
         </Texto>
+        {alcanza ? (
+          <View style={estilos.alcanza}>
+            <Texto style={estilos.alcanzaTexto}>{textos.mapa.teAlcanza}</Texto>
+          </View>
+        ) : null}
         <Texto variante="pequeno">{detalle}</Texto>
       </View>
       <Texto style={estilos.ver}>›</Texto>
@@ -71,9 +69,9 @@ const estilos = StyleSheet.create({
     minHeight: 72,
   },
   texto: { flex: 1, gap: 2 },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: tokens.espacio.sm },
-  nombre: { flexShrink: 1 },
   alcanza: {
+    alignSelf: 'flex-start',
+    marginVertical: 2,
     backgroundColor: tokens.color.primario,
     borderRadius: tokens.radio.pill,
     paddingHorizontal: 8,
