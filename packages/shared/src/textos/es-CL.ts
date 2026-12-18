@@ -180,6 +180,7 @@ export const textos = {
     vencido: 'Código vencido',
     vencidoDetalle: 'No se descontó nada. Puedes generar un código nuevo.',
     generarOtro: 'Generar otro código',
+    verCodigoActivo: 'Ver mi código',
     exito: '¡Canje exitoso!',
     exitoDetalle: (premio: string, comercio: string) => `Disfruta tu ${premio} en ${comercio}.`,
     calificar: 'Pronto podrás calificar el local desde aquí.',
@@ -293,6 +294,7 @@ export const textos = {
     dispositivo_compartido: 'Este teléfono tiene otra cuenta asociada, por eso no puedes canjear.',
     no_autorizado: 'No tienes permiso para hacer esto.',
     desafio_activo_existente: 'Ya hay un desafío activo. Ciérralo antes de activar otro.',
+    foto_invalida: 'La foto debe ser JPG, PNG o WebP y pesar hasta 5 MB.',
   },
   web: {
     enConstruccion: 'Sección en construcción.',
@@ -673,6 +675,14 @@ export const textos = {
           dom: 'Domingo',
         },
         cambiarDatos: `Para cambiar nombre, RUT o dirección, escríbenos a ${empresa.correoSoporte}.`,
+        foto: 'Foto del local',
+        fotoAyuda:
+          'Aparece arriba de tu ficha en la app. Usa una foto horizontal del local o de tus productos. JPG, PNG o WebP, hasta 5 MB.',
+        fotoActual: 'Foto actual del local',
+        sinFoto: 'Todavía no tienes foto. Mientras tanto, la app muestra el ícono de tu categoría.',
+        elegirFoto: 'Elegir foto',
+        subirFoto: 'Subir foto',
+        quitarFoto: 'Quitar foto',
       },
       registro: {
         titulo: 'Registrar mi comercio',

@@ -21,6 +21,8 @@ export type PanelComercio = {
   categoria: string;
   estado: 'pendiente' | 'aprobado' | 'pausado' | 'rechazado';
   horario: Horario;
+  /** Rutas dentro del bucket "comercios" (ver urlFotoComercio). La primera es la portada. */
+  fotos: string[];
   abierto: boolean;
   rol: 'dueno' | 'cajero';
   premios: Premio[];

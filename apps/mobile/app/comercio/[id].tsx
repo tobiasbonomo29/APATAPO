@@ -1,9 +1,11 @@
-import { errorDeNegocio, fechaChile, textos, tokens } from '@apatapo/shared';
+import { errorDeNegocio, fechaChile, textos, tokens, urlFotoComercio } from '@apatapo/shared';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, Image, RefreshControl, StyleSheet, View } from 'react-native';
-import { fichaComercio, generarCodigo } from '../../src/datos/comercios';
+import { abrirCodigo } from '../../src/canje/abrirCodigo';
+import { codigoActivo, fichaComercio, generarCodigo } from '../../src/datos/comercios';
 import type { DiaSemana, FichaComercio, PremioFicha } from '../../src/datos/tipos';
+import { entorno } from '../../src/lib/entorno';
 import { textoDeError } from '../../src/lib/errores';
 import { haptica } from '../../src/lib/haptica';
 import { Boton } from '../../src/ui/Boton';
@@ -89,27 +91,34 @@ export default function Ficha() {
     }, [cargar]),
   );
 
+  const verCodigoActivo = async () => {
+    try {
+      const activo = await codigoActivo();
+      // Si venció entretanto, ya se puede canjear: se recarga la ficha.
+      if (activo) abrirCodigo(activo.codigo, activo.premioId);
+      else void cargar();
+    } catch (e) {
+      Alert.alert(textos.general.nombreApp, textoDeError(e));
+    }
+  };
+
   const canjear = async (premio: PremioFicha) => {
     setCanjeando(premio.id);
     try {
       const c = await generarCodigo(premio.id);
       haptica.firme();
-      router.push({
-        pathname: '/canje/[id]',
-        params: {
-          id: c.canje_id,
-          codigo: c.codigo,
-          expiraEn: c.expira_en,
-          premio: c.premio,
-          premioId: premio.id,
-          comercio: c.comercio,
-          saldoAntes: String(c.saldo_antes),
-          saldoDespues: String(c.saldo_despues),
-        },
-      });
+      abrirCodigo(c, premio.id);
     } catch (e) {
-      Alert.alert(textos.general.nombreApp, textoDeError(e));
-      if (errorDeNegocio((e as { code?: string }).code) !== 'canje_en_curso') void cargar();
+      if (errorDeNegocio((e as { code?: string }).code) === 'canje_en_curso') {
+        // La persona salió del código sin cancelarlo: se le ofrece volver a él.
+        Alert.alert(textos.general.nombreApp, textoDeError(e), [
+          { text: textos.general.volver, style: 'cancel' },
+          { text: textos.canje.verCodigoActivo, onPress: () => void verCodigoActivo() },
+        ]);
+      } else {
+        Alert.alert(textos.general.nombreApp, textoDeError(e));
+        void cargar();
+      }
     } finally {
       setCanjeando(null);
     }
@@ -136,7 +145,7 @@ export default function Ficha() {
       <Stack.Screen options={{ title: ficha.nombre }} />
       {ficha.fotos[0] ? (
         <Image
-          source={{ uri: ficha.fotos[0] }}
+          source={{ uri: urlFotoComercio(entorno.supabaseUrl, ficha.fotos[0]) }}
           style={estilos.foto}
           accessibilityIgnoresInvertColors
         />

@@ -114,6 +114,7 @@ Alcance por hito: en el Hito 1 se implementan `perfiles`, `parametros`, `pasos_d
 - Dueño: premios (`guardar_premio`), horario (`actualizar_horario_comercio`), equipo y métricas. Cajero: solo validar códigos (`validar_canje`), con la respuesta en la misma pantalla.
 - Invitar cajero: Edge Function `invitar-cajero` (service role) verifica con la sesión de quien llama que es dueño, crea el usuario de Auth si no existe y lo agrega como cajero (máximo 10 por comercio).
 - Los premios ya no se escriben directo en la tabla: todo pasa por funciones que verifican el rol.
+- Foto del local: el dueño la sube en "Mi local". Va al bucket público `comercios` de Storage, en la carpeta con el id del comercio (las políticas del bucket solo dejan subir y borrar al dueño, con `comercio_de_ruta`). Después, `actualizar_foto_comercio` guarda la ruta (no la URL) en `comercios.fotos` y devuelve la anterior para borrarla. La app y la web arman la URL con `urlFotoComercio` y la URL de Supabase del entorno. Límite de 5 MB, JPG, PNG o WebP; la server action acepta hasta 6 MB (`next.config.ts`). El bucket se crea en la migración `_storage_`, que los tests con PGlite saltean.
 - Producción: configurar SMTP propio en Supabase (el SMTP incluido tiene límites muy bajos y es solo para pruebas).
 
 ### Backoffice (apps/web, /admin)

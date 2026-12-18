@@ -128,6 +128,57 @@ describe('panel', () => {
     ).toBe('AP002');
   });
 
+  it('el dueño cambia y quita la foto; solo rutas de la carpeta de su comercio', async () => {
+    const ruta = `${comercio}/0b6f2c1e-8a4d-4c3b-9e21-5f7a6d8c9b10.jpg`;
+    const otra = `${comercio}/1c7e3d2f-9b5e-4d4c-8f32-6e8b7e9d0c21.webp`;
+
+    expect(
+      await como(DUENO, `select public.actualizar_foto_comercio($1, $2) r`, [comercio, ruta]),
+    ).toBeNull();
+    // Devuelve la anterior, para borrarla de Storage.
+    expect(
+      await como(DUENO, `select public.actualizar_foto_comercio($1, $2) r`, [comercio, otra]),
+    ).toBe(ruta);
+    const panel = await como<{ fotos: string[] }>(DUENO, `select public.panel_comercio($1) r`, [
+      comercio,
+    ]);
+    expect(panel.fotos).toEqual([otra]);
+
+    for (const mala of [
+      `55555555-5555-5555-5555-555555555555/0b6f2c1e-8a4d-4c3b-9e21-5f7a6d8c9b10.jpg`,
+      `${comercio}/../x.jpg`,
+      `${comercio}/0b6f2c1e-8a4d-4c3b-9e21-5f7a6d8c9b10.gif`,
+      'https://ejemplo.cl/foto.jpg',
+    ]) {
+      expect(
+        await codigoDeError(
+          como(DUENO, `select public.actualizar_foto_comercio($1, $2)`, [comercio, mala]),
+        ),
+      ).toBe('AP020');
+    }
+    expect(
+      await codigoDeError(
+        como(CAJERO, `select public.actualizar_foto_comercio($1, $2)`, [comercio, ruta]),
+      ),
+    ).toBe('AP018');
+
+    expect(
+      await como(DUENO, `select public.actualizar_foto_comercio($1, null) r`, [comercio]),
+    ).toBe(otra);
+    expect(
+      (await como<{ fotos: string[] }>(DUENO, `select public.panel_comercio($1) r`, [comercio]))
+        .fotos,
+    ).toEqual([]);
+  });
+
+  it('comercio_de_ruta solo acepta una carpeta con uuid', async () => {
+    expect(
+      await como(DUENO, `select public.comercio_de_ruta($1) r`, [`${comercio}/foto.jpg`]),
+    ).toBe(comercio);
+    expect(await como(DUENO, `select public.comercio_de_ruta('nada/foto.jpg') r`)).toBeNull();
+    expect(await como(DUENO, `select public.comercio_de_ruta('foto.jpg') r`)).toBeNull();
+  });
+
   it('el dueño ve el equipo y quita cajeros; no puede quitarse a sí mismo', async () => {
     const equipo = await como<{ correo: string; rol: string }[]>(
       DUENO,

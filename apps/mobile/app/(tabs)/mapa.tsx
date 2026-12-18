@@ -32,7 +32,7 @@ const abrirFicha = (id: string) => router.push({ pathname: '/comercio/[id]', par
 
 export default function Mapa() {
   const { perfil } = useSesion();
-  const { permiso, posicion, solicitar } = useUbicacion({ preguntar: true });
+  const { permiso, posicion, sinPosicion, solicitar } = useUbicacion({ preguntar: true });
   const [categoria, setCategoria] = useState<Categoria | null>(null);
   const [busqueda, setBusqueda] = useState('');
   const [comercios, setComercios] = useState<ComercioResumen[] | null>(null);
@@ -45,7 +45,7 @@ export default function Mapa() {
     let vigente = true;
     const cargar = async () => {
       if (conMapa) return comerciosCercanos(posicion.lat, posicion.lng, categoria);
-      if (permiso === 'denegado' && perfil?.comuna)
+      if ((permiso === 'denegado' || sinPosicion) && perfil?.comuna)
         return comerciosPorComuna(perfil.comuna, categoria);
       return null;
     };
@@ -56,7 +56,7 @@ export default function Mapa() {
       vigente = false;
     };
     // posicion cambia de objeto en cada lectura: se recarga solo si se movió ~100 m.
-  }, [conMapa, permiso, perfil?.comuna, categoria, zona]);
+  }, [conMapa, permiso, sinPosicion, perfil?.comuna, categoria, zona]);
 
   const visibles = useMemo(
     () => (comercios ?? []).filter((c) => sinTildes(c.nombre).includes(sinTildes(busqueda))),

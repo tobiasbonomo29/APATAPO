@@ -388,6 +388,17 @@ main:has(table) {
   max-width: 480px;
 }
 
+/* Foto del local en el panel: misma proporción que la portada de la ficha en la app. */
+.foto-local {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radio-lg);
+  margin-bottom: var(--espacio-sm);
+}
+
 .formulario label,
 .tarjeta-form label {
   display: grid;

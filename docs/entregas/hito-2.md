@@ -1,0 +1,45 @@
+# Hito 2 · Núcleo (15 de diciembre de 2026 al 11 de enero de 2027)
+
+Alcance pactado: Inicio, Mapa, Ficha, Canjes, modelo de datos y panel de comercios. USD 1.250.
+
+## Estado al 18-12-2026
+
+| Entregable            | Estado                                                                                                                                             |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modelo de datos       | Completo: comercios (PostGIS), premios, usuarios de comercio y canjes, con RLS y tests (`comercios_y_canjes`, `panel_comercios`, `foto_comercio`). |
+| Inicio                | Completo: pasos del día, Patas, racha, premios que ya te alcanzan y locales cercanos.                                                              |
+| Mapa                  | Completo: locales por distancia con filtros y búsqueda; sin ubicación, lista por comuna.                                                           |
+| Ficha del comercio    | Completo: foto, premios con precio, cupo del día, motivo si no se puede canjear, frecuencia y horario.                                             |
+| Canjes                | Completo: código de 4 dígitos con vencimiento, cancelación, aviso al validar (Realtime) e historial.                                               |
+| Panel de comercios    | Completo: registro, premios, horario, foto del local, cajeros, validación de códigos y métricas.                                                   |
+| Validación en staging | Pendiente: las migraciones nuevas se aplican solas al mergear a `main`. Falta recorrer la lista de abajo en staging y en un teléfono.              |
+
+## Cambios del 18-12-2026
+
+- **Foto del local.** La ficha ya mostraba una foto, pero los comercios no tenían cómo subirla. Ahora el dueño la sube en "Mi local" (bucket `comercios` de Storage, solo el dueño puede escribir en la carpeta de su comercio). Migraciones `20261218120000_foto_comercio` y `20261218120100_storage_fotos_comercios`; error nuevo `AP020 foto_invalida`.
+- **Volver al código activo.** Si la persona salía de la pantalla del código sin cancelarlo y pedía otro premio, la app decía "Ya tienes un código activo" sin forma de llegar a él. Ahora ofrece "Ver mi código".
+- **Mapa sin señal de ubicación.** Con permiso dado pero sin posición (ubicación apagada en el teléfono), el Mapa quedaba cargando para siempre. Ahora muestra los locales de la comuna. Si el permiso se negó antes, "Activar ubicación" abre los Ajustes, y al volver se revisa de nuevo.
+
+## Lista de validación en staging
+
+Con la usuaria de prueba (9 0000 0001, código 123456) y los datos de `supabase/demo/datos-demo.sql`:
+
+1. Inicio muestra saldo, racha, premios que alcanzan y locales cercanos.
+2. Mapa con ubicación: locales ordenados por distancia, filtros y búsqueda. Sin ubicación: locales de la comuna.
+3. Ficha: foto, premios, cupo, horario con el día de hoy destacado; un premio que no alcanza dice por qué.
+4. Canje: generar el código, salir con "atrás", pedir otro premio, tocar "Ver mi código" y volver al mismo código.
+5. Panel (dueño): subir una foto en "Mi local" y verla en la ficha de la app; cambiarla y quitarla.
+6. Panel (cajero): validar el código; la app pasa a "¡Canje exitoso!" y el saldo baja.
+7. Código vencido o mal escrito: el panel dice que no es válido y no se descuenta nada.
+
+## Pendiente para cerrar
+
+Depende del cliente (ver [puesta-en-marcha.md](../puesta-en-marcha.md)):
+
+1. Datos de los comercios piloto reales y sus premios, para cargarlos en staging.
+2. Servicio de correo y dominio, para enviar el código de acceso del panel con la marca.
+3. Correo de la persona administradora, para crear su acceso al backoffice.
+4. Ingreso con Apple y Google, que siguen pendientes del Hito 1 (cuentas de Apple Developer y Google Cloud).
+5. Clave de Google Maps para Android y de Geocoding para ubicar las direcciones al registrar un comercio.
+
+Al aprobarse, marcar el hito con el tag `hito-2`.

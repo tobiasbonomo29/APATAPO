@@ -1,5 +1,6 @@
 import * as Location from 'expo-location';
 import { useCallback, useEffect, useState } from 'react';
+import { AppState, Linking } from 'react-native';
 
 export type Posicion = { lat: number; lng: number };
 
@@ -8,37 +9,74 @@ export type Posicion = { lat: number; lng: number };
  * al servidor más que como parámetro de búsqueda ni se guarda (CLAUDE.md, privacidad).
  *
  * `preguntar`: si es false, no muestra el diálogo del sistema (p. ej. desde Inicio).
+ *
+ * `sinPosicion`: hay permiso, pero el teléfono no entregó la posición (ubicación apagada
+ * en Ajustes, sin señal). Quien usa el hook debe tratarlo como si no hubiera permiso.
  */
 export function useUbicacion({ preguntar }: { preguntar: boolean }) {
   const [permiso, setPermiso] = useState<'concedido' | 'denegado' | 'desconocido'>('desconocido');
   const [posicion, setPosicion] = useState<Posicion | null>(null);
+  const [fallo, setFallo] = useState(false);
 
   const obtener = useCallback(async () => {
-    const ultima = await Location.getLastKnownPositionAsync({ maxAge: 5 * 60_000 });
-    if (ultima) setPosicion({ lat: ultima.coords.latitude, lng: ultima.coords.longitude });
-    const actual = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-    setPosicion({ lat: actual.coords.latitude, lng: actual.coords.longitude });
+    try {
+      const ultima = await Location.getLastKnownPositionAsync({ maxAge: 5 * 60_000 });
+      if (ultima) setPosicion({ lat: ultima.coords.latitude, lng: ultima.coords.longitude });
+      const actual = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+      });
+      setPosicion({ lat: actual.coords.latitude, lng: actual.coords.longitude });
+      setFallo(false);
+    } catch {
+      setFallo(true);
+    }
   }, []);
 
-  const solicitar = useCallback(async () => {
+  const pedirPermiso = useCallback(async () => {
     const r = await Location.requestForegroundPermissionsAsync();
     setPermiso(r.granted ? 'concedido' : 'denegado');
-    if (r.granted) await obtener().catch(() => undefined);
+    if (r.granted) await obtener();
   }, [obtener]);
 
-  useEffect(() => {
-    void (async () => {
+  /** Revisa el permiso sin preguntar (al abrir y al volver de Ajustes). */
+  const revisar = useCallback(
+    async (puedePreguntar: boolean) => {
       const actual = await Location.getForegroundPermissionsAsync();
       if (actual.granted) {
         setPermiso('concedido');
-        await obtener().catch(() => undefined);
-      } else if (preguntar && actual.canAskAgain) {
-        await solicitar();
+        await obtener();
+      } else if (puedePreguntar && actual.canAskAgain) {
+        await pedirPermiso();
       } else {
         setPermiso('denegado');
       }
-    })();
-  }, [obtener, preguntar, solicitar]);
+    },
+    [obtener, pedirPermiso],
+  );
 
-  return { permiso, posicion, solicitar };
+  /**
+   * Botón "Activar ubicación". Si el sistema ya no muestra el diálogo (la persona lo negó
+   * antes), abre los Ajustes de la app.
+   */
+  const solicitar = useCallback(async () => {
+    const actual = await Location.getForegroundPermissionsAsync();
+    if (actual.granted) await obtener();
+    else if (actual.canAskAgain) await pedirPermiso();
+    else await Linking.openSettings();
+  }, [obtener, pedirPermiso]);
+
+  useEffect(() => {
+    void revisar(preguntar);
+  }, [preguntar, revisar]);
+
+  // Al volver a la app (por ejemplo, desde Ajustes), se revisa de nuevo si falta algo.
+  useEffect(() => {
+    if (permiso === 'concedido' && !fallo) return;
+    const sub = AppState.addEventListener('change', (estado) => {
+      if (estado === 'active') void revisar(false);
+    });
+    return () => sub.remove();
+  }, [permiso, fallo, revisar]);
+
+  return { permiso, posicion, sinPosicion: fallo && posicion === null, solicitar };
 }

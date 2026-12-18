@@ -1,4 +1,5 @@
 export * from './constantes/comunas';
+export * from './constantes/foto-comercio';
 export * from './constantes/parametros';
 export * from './constantes/zona-horaria';
 export * from './errores';

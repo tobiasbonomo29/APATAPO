@@ -3,6 +3,7 @@ import { textos, tokens } from '@apatapo/shared';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
+import { abrirCodigo } from '../../src/canje/abrirCodigo';
 import { cancelarCanje, estadoCanje, generarCodigo } from '../../src/datos/comercios';
 import { textoDeError } from '../../src/lib/errores';
 import { haptica } from '../../src/lib/haptica';
@@ -104,18 +105,7 @@ export default function CodigoCanje() {
   const generarOtro = async () => {
     setOcupado(true);
     try {
-      const c = await generarCodigo(p.premioId);
-      router.replace({
-        pathname: '/canje/[id]',
-        params: {
-          ...p,
-          id: c.canje_id,
-          codigo: c.codigo,
-          expiraEn: c.expira_en,
-          saldoAntes: String(c.saldo_antes),
-          saldoDespues: String(c.saldo_despues),
-        },
-      });
+      abrirCodigo(await generarCodigo(p.premioId), p.premioId, true);
     } catch (e) {
       Alert.alert(textos.general.nombreApp, textoDeError(e));
       router.back();

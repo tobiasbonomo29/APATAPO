@@ -58,8 +58,8 @@ const STUB_POSTGIS = `
   grant usage on schema extensions to anon, authenticated;
 `;
 
-/** Migraciones que dependen de extensiones que PGlite no tiene (pg_cron, pg_net, Vault). */
-const SOLO_SUPABASE = ['_programar_', '_webhook_'];
+/** Migraciones que dependen de extensiones o esquemas que PGlite no tiene (pg_cron, pg_net, Vault, Storage). */
+const SOLO_SUPABASE = ['_programar_', '_webhook_', '_storage_'];
 
 /** Ajustes de las migraciones que dependen de PostGIS real. */
 function adaptarParaPglite(sql: string): string {

@@ -20,6 +20,7 @@ export const CODIGOS_ERROR = {
   AP017: 'dispositivo_compartido',
   AP018: 'no_autorizado',
   AP019: 'desafio_activo_existente',
+  AP020: 'foto_invalida',
 } as const;
 
 export type ErrorNegocio = (typeof CODIGOS_ERROR)[keyof typeof CODIGOS_ERROR];

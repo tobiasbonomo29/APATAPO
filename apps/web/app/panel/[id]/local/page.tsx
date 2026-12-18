@@ -1,8 +1,9 @@
-import { textos } from '@apatapo/shared';
+import { FOTO_COMERCIO, textos, urlFotoComercio } from '@apatapo/shared';
 import type { Params } from '../../../../lib/datos';
+import { entorno } from '../../../../lib/entorno';
 import { Aviso } from '../../../admin/Aviso';
 import { CamposHorario } from '../../Horario';
-import { guardarHorario } from '../acciones';
+import { guardarHorario, quitarFoto, subirFoto } from '../acciones';
 import { panelComercio } from '../datos';
 
 const l = textos.web.panel.local;
@@ -47,6 +48,43 @@ export default async function Local({
         <input type="hidden" name="seccion" value="local" />
         <CamposHorario horario={c.horario} />
         <button type="submit">{l.guardarHorario}</button>
+      </form>
+
+      <h2>{l.foto}</h2>
+      <p>
+        <small>{l.fotoAyuda}</small>
+      </p>
+      {c.fotos[0] ? (
+        <>
+          <img
+            src={urlFotoComercio(entorno.supabaseUrl, c.fotos[0])}
+            alt={l.fotoActual}
+            className="foto-local"
+          />
+          <form action={quitarFoto}>
+            <input type="hidden" name="comercio_id" value={id} />
+            <input type="hidden" name="seccion" value="local" />
+            <button type="submit" className="secundario">
+              {l.quitarFoto}
+            </button>
+          </form>
+        </>
+      ) : (
+        <p>{l.sinFoto}</p>
+      )}
+      <form action={subirFoto} className="formulario">
+        <input type="hidden" name="comercio_id" value={id} />
+        <input type="hidden" name="seccion" value="local" />
+        <label>
+          {l.elegirFoto}
+          <input
+            name="foto"
+            type="file"
+            accept={Object.keys(FOTO_COMERCIO.extensiones).join(',')}
+            required
+          />
+        </label>
+        <button type="submit">{l.subirFoto}</button>
       </form>
     </>
   );

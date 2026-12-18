@@ -52,3 +52,27 @@ export async function estadoCanje(canjeId: string): Promise<CodigoCanje['estado'
   const { data } = await supabase.from('canjes').select('estado').eq('id', canjeId).maybeSingle();
   return (data?.estado as CodigoCanje['estado'] | undefined) ?? null;
 }
+
+/**
+ * Código pendiente y vigente de la persona, o null. Sirve para volver al código si la
+ * persona salió de la pantalla sin cancelarlo: generar_codigo_canje devuelve el código
+ * existente cuando se pide para el mismo premio, sin crear uno nuevo.
+ */
+export async function codigoActivo(): Promise<{ codigo: CodigoCanje; premioId: string } | null> {
+  const { data: sesion } = await supabase.auth.getSession();
+  const userId = sesion.session?.user.id;
+  if (!userId) return null;
+  const { data, error } = await supabase
+    .from('canjes')
+    .select('premio_id')
+    .eq('perfil_id', userId)
+    .eq('estado', 'pendiente')
+    .gt('expira_en', new Date().toISOString())
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const premioId = data.premio_id as string;
+  const r = await supabase.rpc('generar_codigo_canje', { p_premio_id: premioId });
+  if (r.error) throw r.error;
+  return { codigo: r.data as CodigoCanje, premioId };
+}
