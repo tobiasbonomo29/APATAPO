@@ -70,6 +70,6 @@ jobs:
       - if: steps.config.outputs.lista == 'true'
         run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
       - if: steps.config.outputs.lista == 'true'
-        run: pnpm exec supabase db push --include-all --yes
+        run: pnpm exec supabase db push --remote --include-all --yes
       - if: steps.config.outputs.lista == 'true'
         run: pnpm exec supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF" --yes

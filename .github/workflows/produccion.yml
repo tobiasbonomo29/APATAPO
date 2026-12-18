@@ -40,6 +40,6 @@ jobs:
       - run: pnpm test
       - run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
       # Muestra qué migraciones se van a aplicar antes de aplicarlas (queda en el log).
-      - run: pnpm exec supabase migration list
-      - run: pnpm exec supabase db push --yes
+      - run: pnpm exec supabase migration list --remote
+      - run: pnpm exec supabase db push --remote --yes
       - run: pnpm exec supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF" --yes
