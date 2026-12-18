@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>APATAPO · Informe de avance · Hito 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  @page :first { margin: 0; }
+  :root { --lima:#C6F432; --noche:#0F1B2D; --crema:#FAF7F0; --acento:#2E6B00; --gris:#5B6472; --borde:#E4E0D6; --ambar:#8A5A00; --ambarSuave:#FFF4D6; --verdeSuave:#EEF8D6; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--noche); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", Inter, sans-serif; line-height: 1.2; margin: 0; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-top: 2mm; }
+  h2 .num { color: var(--acento); margin-right: 2mm; }
+  h3 { font-size: 12pt; margin: 6mm 0 2mm; }
+  p { margin: 0 0 3mm; }
+  .seccion { break-before: page; }
+  .lead { font-size: 11.5pt; color: #2B3545; }
+  .nota { font-size: 9pt; color: var(--gris); }
+
+  /* Portada */
+  .portada { height: 297mm; background: var(--noche); color: #fff; padding: 26mm 22mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .portada .marca { display: flex; align-items: center; gap: 4mm; font-family: "Plus Jakarta Sans"; font-weight: 800; font-size: 20pt; }
+  .portada .logo { width: 13mm; height: 13mm; border-radius: 3.5mm; background: var(--lima); display: grid; place-items: center; }
+  .portada .circulo { position: absolute; right: -60mm; bottom: -40mm; width: 190mm; height: 190mm; border-radius: 50%; background: var(--lima); opacity: .95; }
+  .portada .telefono { position: absolute; right: 22mm; bottom: 34mm; width: 72mm; border-radius: 9mm; border: 2.6mm solid #0B1422; overflow: hidden; box-shadow: 0 10mm 25mm rgba(0,0,0,.35); background: #fff; }
+  .portada .telefono img { display: block; width: 100%; }
+  .portada .titulo { margin-top: 34mm; max-width: 110mm; }
+  .portada .chip { display: inline-block; background: var(--lima); color: var(--noche); font-weight: 700; font-size: 10pt; padding: 1.5mm 4mm; border-radius: 10mm; margin-bottom: 6mm; }
+  .portada h1 { font-size: 34pt; font-weight: 800; letter-spacing: -.5pt; }
+  .portada .sub { margin-top: 6mm; font-size: 13pt; color: #C9D1DD; }
+  .portada .datos { margin-top: 12mm; font-size: 10pt; color: #C9D1DD; position: relative; z-index: 2; max-width: 95mm; }
+  .portada .datos b { color: #fff; }
+
+  /* Tarjetas y tablas */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+  .kpi { background: var(--crema); border: 1px solid var(--borde); border-radius: 3mm; padding: 3mm 4mm; }
+  .kpi .v { font-family: "Plus Jakarta Sans"; font-weight: 800; font-size: 20pt; line-height: 1; }
+  .kpi .l { font-size: 8.5pt; color: var(--gris); margin-top: 1.5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.1pt; line-height: 1.4; }
+  th { text-align: left; background: var(--noche); color: #fff; font-weight: 600; padding: 2.4mm 3mm; }
+  th:first-child { border-top-left-radius: 2mm; } th:last-child { border-top-right-radius: 2mm; }
+  td { padding: 2mm 3mm; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  tr { break-inside: avoid; }
+  .estado { display: inline-block; font-weight: 700; font-size: 8.4pt; padding: .8mm 2.6mm; border-radius: 10mm; white-space: nowrap; }
+  .ok { background: var(--verdeSuave); color: var(--acento); }
+  .espera { background: var(--ambarSuave); color: var(--ambar); }
+  .caja { border: 1px solid var(--borde); border-left: 1.6mm solid var(--lima); background: var(--crema); border-radius: 2.5mm; padding: 3mm 5mm; margin: 3mm 0; break-inside: avoid; }
+  .caja.ambar { border-left-color: #E8B530; background: #FFFBEF; }
+  .caja h3 { margin-top: 0; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1.2mm; }
+
+  /* Galería */
+  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 5mm; margin-top: 4mm; }
+  .cap { break-inside: avoid; }
+  .marco { border-radius: 6mm; border: 2mm solid var(--noche); overflow: hidden; background: #fff; box-shadow: 0 2mm 5mm rgba(15,27,45,.12); }
+  .marco img { display: block; width: 100%; height: auto; }
+  .cap .t { font-weight: 700; font-size: 9.8pt; margin-top: 2.5mm; }
+  .cap .d { font-size: 8.6pt; color: var(--gris); line-height: 1.4; }
+  .web img { width: 100%; display: block; border-radius: 2.5mm; border: 1px solid var(--borde); box-shadow: 0 2mm 5mm rgba(15,27,45,.08); }
+  .web .t { font-weight: 700; margin-top: 2.5mm; font-size: 9.8pt; }
+  .web .d { font-size: 8.6pt; color: var(--gris); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .decisiones td:first-child { width: 32%; font-weight: 600; }
+  .tag { font-size: 8pt; color: var(--gris); }
+  .pie { margin-top: 8mm; font-size: 8.5pt; color: var(--gris); border-top: 1px solid var(--borde); padding-top: 3mm; }
+  /* Hito 2 */
+  .cap img.tienda { display: block; width: 100%; border-radius: 3mm; border: 1px solid var(--borde); }
+  .marco-mapa { aspect-ratio: 1290 / 2796; }
+  .marco-mapa img { height: 100%; object-fit: cover; object-position: top; }
+  ol.pasos { margin: 0 0 3mm; padding-left: 6mm; } ol.pasos li { margin-bottom: 1.6mm; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="marca"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0F1B2D"><ellipse cx="12" cy="15.5" rx="4.6" ry="4"/><circle cx="6" cy="9.5" r="2"/><circle cx="9.6" cy="5.8" r="2"/><circle cx="14.4" cy="5.8" r="2"/><circle cx="18" cy="9.5" r="2"/></svg></span>APATAPO</div>
+  <div class="titulo">
+    <span class="chip">Hito 2 · Núcleo</span>
+    <h1>Informe de avance del desarrollo</h1>
+    <p class="sub">Inicio, mapa, ficha del comercio,<br>canjes y panel de comercios.</p>
+  <div class="datos">
+    <b>Período:</b> 15-12-2026 al 11-01-2027<br>
+    <b>Fecha del informe:</b> 18 de diciembre de 2026<br>
+    <b>Entorno de revisión:</b> staging (datos ficticios)
+  </div>
+  </div>
+  <div class="circulo"></div>
+  <div class="telefono"><img src="../hito-1/capturas/m13-codigo-canje.png" alt=""></div>
+</section>
+
+<!-- 1. RESUMEN -->
+<section class="seccion">
+  <h2><span class="num">1</span>Resumen</h2>
+  <p class="lead">El núcleo de APATAPO está programado: una persona encuentra locales cerca en el mapa, ve sus premios y canjea sus Patas con un código que valida el cajero del local. Los comercios se registran y administran todo desde su panel web. Lo que falta para cerrar el hito es revisarlo en staging y en teléfonos, y algunos datos y cuentas que debe entregar APATAPO.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">186</div><div class="l">pruebas automáticas que pasan en cada cambio</div></div>
+    <div class="kpi"><div class="v">6</div><div class="l">entregables del hito programados</div></div>
+    <div class="kpi"><div class="v">3</div><div class="l">mejoras incorporadas esta semana</div></div>
+    <div class="kpi"><div class="v">7</div><div class="l">pasos de revisión en staging</div></div>
+  </div>
+
+  <h3>Estado del alcance del Hito 2</h3>
+  <table>
+    <tr><th style="width:24%">Entregable</th><th style="width:20%">Estado</th><th>Detalle</th></tr>
+    <tr><td><b>Modelo de datos</b></td><td><span class="estado ok">Programado</span></td><td>Comercios con ubicación, premios, cajeros y canjes. Reglas de seguridad en cada tabla: cada persona ve solo lo suyo y cada comercio solo lo propio.</td></tr>
+    <tr><td><b>Inicio</b></td><td><span class="estado ok">Programado</span></td><td>Pasos del día, Patas, racha semanal, premios que ya te alcanzan y locales cercanos.</td></tr>
+    <tr><td><b>Mapa</b></td><td><span class="estado ok">Programado</span></td><td>Locales ordenados por distancia, con búsqueda y filtros por categoría. Sin ubicación, muestra los locales de la comuna de la persona.</td></tr>
+    <tr><td><b>Ficha del comercio</b></td><td><span class="estado ok">Programado</span></td><td>Foto, dirección, horario, premios con su precio en Patas y cupo del día. Si un premio no se puede canjear, la ficha dice por qué.</td></tr>
+    <tr><td><b>Canjes</b></td><td><span class="estado ok">Programado</span></td><td>Código de 4 dígitos con vencimiento, cancelación, aviso inmediato al validarse e historial de canjes.</td></tr>
+    <tr><td><b>Panel de comercios</b></td><td><span class="estado ok">Programado</span></td><td>Registro, premios, horario, foto del local, cajeros, validación de códigos y métricas.</td></tr>
+    <tr><td><b>Revisión en staging</b></td><td><span class="estado espera">Pendiente</span></td><td>Recorrer la lista de la sección 5 en staging y en un teléfono. Es el paso que cierra el hito.</td></tr>
+  </table>
+</section>
+
+<!-- 2. LA APP -->
+<section class="seccion">
+  <h2><span class="num">2</span>La app: de los pasos al premio</h2>
+  <p>Capturas de la app real con los datos de demostración de staging. Los nombres de comercios y personas son ficticios.</p>
+  <div class="galeria">
+    <div class="cap"><img class="tienda" src="../../tiendas/app-store/ios-s1-inicio.png"><div class="t">Inicio</div><div class="d">Pasos, Patas y racha. Destaca los premios que ya te alcanzan y lleva al mapa.</div></div>
+    <div class="cap"><div class="marco marco-mapa"><img src="../hito-1/capturas/m11-mapa.png"></div><div class="t">Mapa</div><div class="d">Búsqueda y filtros por categoría. <i>En el navegador el mapa se ve ilustrado; en el teléfono es el mapa real.</i></div></div>
+    <div class="cap"><img class="tienda" src="../../tiendas/app-store/ios-s2-ficha.png"><div class="t">Ficha del comercio</div><div class="d">Premios con su precio, cupo del día, regla de frecuencia y horario con el día de hoy destacado.</div></div>
+    <div class="cap"><img class="tienda" src="../../tiendas/app-store/ios-s3-canje.png"><div class="t">Código de canje</div><div class="d">4 dígitos que la persona muestra en el local. Indica cuánto tiempo le queda y el saldo después del canje.</div></div>
+  </div>
+
+  <h3>Cómo funciona un canje</h3>
+  <ol class="pasos">
+    <li><b>La persona elige un premio</b> en la ficha del local. La app genera un código de 4 dígitos que dura 3 minutos y reserva el cupo.</li>
+    <li><b>El cajero escribe el código</b> en el panel, desde el computador o el teléfono del local.</li>
+    <li><b>Se descuentan las Patas</b> en ese momento, una sola vez. La app de la persona muestra "¡Canje exitoso!" al instante.</li>
+    <li>Si el código vence o se cancela, <b>no se descuenta nada</b> y el cupo vuelve a quedar libre.</li>
+  </ol>
+  <div class="caja">
+    <h3>Reglas que se cumplen en el servidor</h3>
+    <ul>
+      <li>Un canje por persona cada 15 días en el mismo local, y un solo código activo a la vez.</li>
+      <li>Solo con el local abierto, con cupo del día y con Patas suficientes.</li>
+      <li>Celular verificado y un teléfono por cuenta, como medidas antifraude.</li>
+    </ul>
+    <p class="nota" style="margin:0">La frecuencia y la duración del código son parámetros: se cambian desde el backoffice sin publicar una versión nueva de la app.</p>
+  </div>
+</section>
+
+<!-- 3. PANEL -->
+<section class="seccion">
+  <h2><span class="num">3</span>Panel de comercios</h2>
+  <p>En <b>apatapo-sitio.vercel.app/panel</b>. El comercio entra con un código que le llega por correo, sin contraseña. Todos los permisos se verifican en la base de datos, no solo en la pantalla.</p>
+  <table>
+    <tr><th style="width:22%">Sección</th><th style="width:16%">Quién la usa</th><th>Qué permite</th></tr>
+    <tr><td><b>Registro</b></td><td>Dueño</td><td>Datos del local, RUT, dirección (se ubica en el mapa automáticamente), categoría y horario. El local queda pendiente hasta que APATAPO lo aprueba en el backoffice.</td></tr>
+    <tr><td><b>Validar código</b></td><td>Dueño y cajeros</td><td>Escribir el código de la persona. La respuesta aparece en la misma pantalla y el campo queda listo para el siguiente.</td></tr>
+    <tr><td><b>Premios</b></td><td>Dueño</td><td>Crear, editar y pausar premios: precio en Patas, cupo diario y descripción. Muestra cuántos se canjearon hoy.</td></tr>
+    <tr><td><b>Mi local</b></td><td>Dueño</td><td>Horario por día (también los que cruzan la medianoche) y <b>foto del local</b>, que aparece arriba de la ficha en la app.</td></tr>
+    <tr><td><b>Equipo</b></td><td>Dueño</td><td>Invitar cajeros por correo (hasta 10) y quitarlos.</td></tr>
+    <tr><td><b>Métricas</b></td><td>Dueño</td><td>Canjes de hoy, Patas canjeadas en 30 días, canjes por día y por premio.</td></tr>
+  </table>
+</section>
+
+<!-- 4. MEJORAS -->
+<section>
+  <h2 style="margin-top:8mm"><span class="num">4</span>Mejoras de esta semana</h2>
+  <p>Al revisar el hito completo se encontraron tres puntos que se corrigieron el 18 de diciembre.</p>
+  <table>
+    <tr><th style="width:42%">Qué pasaba</th><th>Qué se hizo</th></tr>
+    <tr><td>La ficha de la app tenía espacio para la foto del local, pero los comercios no tenían cómo subirla.</td><td>El dueño sube, cambia o quita la foto desde "Mi local" en el panel (JPG, PNG o WebP, hasta 5 MB). Mientras no haya foto, la app muestra el ícono de la categoría.</td></tr>
+    <tr><td>Si alguien salía de la pantalla del código sin cancelarlo y pedía otro premio, la app decía que ya tenía un código activo, pero no había forma de volver a él durante 3 minutos.</td><td>El aviso ahora tiene un botón "Ver mi código" que lleva directo al código activo.</td></tr>
+    <tr><td>Con la ubicación apagada en el teléfono, el mapa quedaba cargando sin mostrar nada. Y si la persona había negado el permiso antes, "Activar ubicación" no hacía nada.</td><td>Sin ubicación, el mapa muestra los locales de la comuna. "Activar ubicación" abre los Ajustes del teléfono cuando hace falta, y al volver se revisa de nuevo.</td></tr>
+  </table>
+</section>
+
+<!-- 5. CIERRE -->
+<section class="seccion">
+  <h2><span class="num">5</span>Cómo se cierra el Hito 2</h2>
+  <h3>Revisión en staging</h3>
+  <p>Con la usuaria de prueba (celular 9 0000 0001, código 123456) y los comercios de demostración:</p>
+  <ol class="pasos">
+    <li>Inicio muestra saldo, racha, premios que alcanzan y locales cercanos.</li>
+    <li>El mapa ordena los locales por distancia, con filtros y búsqueda. Sin ubicación, muestra los de la comuna.</li>
+    <li>La ficha muestra foto, premios, cupo y horario. Un premio que no alcanza dice por qué.</li>
+    <li>Canje: generar el código, salir sin cancelar, pedir otro premio y volver con "Ver mi código".</li>
+    <li>Panel (dueño): subir una foto en "Mi local" y verla en la ficha de la app.</li>
+    <li>Panel (cajero): validar el código. La app pasa a "¡Canje exitoso!" y el saldo baja.</li>
+    <li>Un código vencido o mal escrito no es válido y no descuenta nada.</li>
+  </ol>
+
+  <h3>Lo que necesitamos de APATAPO</h3>
+  <table>
+    <tr><th style="width:34%">Qué</th><th>Para qué sirve</th></tr>
+    <tr><td><b>Datos de los comercios piloto</b> y sus premios</td><td>Cargarlos en staging y revisar el hito con locales reales.</td></tr>
+    <tr><td><b>Servicio de correo</b> (por ejemplo Brevo) y dominio</td><td>Enviar los códigos de acceso del panel con la marca de APATAPO.</td></tr>
+    <tr><td><b>Correo de la persona administradora</b></td><td>Crear el acceso al backoffice, donde se aprueban los comercios.</td></tr>
+    <tr><td><b>Proyecto de Google Cloud</b></td><td>Mapa en Android, ubicación automática de las direcciones al registrar un comercio e ingreso con Google.</td></tr>
+    <tr><td><b>Cuenta de Apple Developer</b></td><td>Ingreso con Apple y pruebas en iPhone. Sigue pendiente desde el Hito 1.</td></tr>
+  </table>
+
+  <div class="caja">
+    <h3>Próximo paso</h3>
+    <p style="margin:0">Con la revisión en staging aprobada, el Hito 2 queda cerrado. Las funciones que dependen de cuentas de APATAPO (correo con la marca, mapa en Android e ingreso con Apple y Google) se activan cuando lleguen esas cuentas, sin cambios de alcance.</p>
+  </div>
+
+  <p class="pie">APATAPO · Informe de avance del Hito 2 · 18 de diciembre de 2026. Los nombres de comercios y personas de las capturas son ficticios.</p>
+</section>
+
+</body>
+</html>

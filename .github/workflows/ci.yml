@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -30,11 +31,13 @@ jobs:
       - run: pnpm test
 
   # Aplica migraciones y despliega Edge Functions en staging, solo en main y después de
-  # que pasen las verificaciones. Se saltea mientras no esté configurado el proyecto.
+  # que pasen las verificaciones. La configuración vive en el environment `staging`, que
+  # no es visible en el `if` del job: se revisa en el primer paso, y si falta algo el
+  # despliegue se saltea con un aviso en vez de fallar.
   staging:
     name: Desplegar backend en staging
     needs: verificar
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SUPABASE_PROJECT_REF != ''
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     environment: staging
     concurrency:
@@ -45,13 +48,28 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - id: config
+        name: Revisar configuración de staging
+        run: |
+          if [ -n "$SUPABASE_PROJECT_REF" ] && [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$SUPABASE_DB_PASSWORD" ]; then
+            echo "lista=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Staging sin configurar: faltan SUPABASE_PROJECT_REF, SUPABASE_ACCESS_TOKEN o SUPABASE_DB_PASSWORD en el environment staging. No se despliega."
+          fi
+      - if: steps.config.outputs.lista == 'true'
+        uses: actions/checkout@v4
+      - if: steps.config.outputs.lista == 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.config.outputs.lista == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
-      - run: pnpm exec supabase db push --include-all --yes
-      - run: pnpm exec supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF" --yes
+      - if: steps.config.outputs.lista == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.config.outputs.lista == 'true'
+        run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - if: steps.config.outputs.lista == 'true'
+        run: pnpm exec supabase db push --include-all --yes
+      - if: steps.config.outputs.lista == 'true'
+        run: pnpm exec supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF" --yes

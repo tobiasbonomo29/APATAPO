@@ -32,7 +32,7 @@ Herramientas fijadas: Node 24, pnpm 10, TypeScript 6.0 (typescript-eslint todav�
 
 ### Despliegue del backend (GitHub Actions)
 
-- `ci.yml`, job `staging`: en cada push a `main`, después de formato, lint, tipos y tests, corre `supabase db push` y `supabase functions deploy` contra staging. Se saltea mientras la variable `SUPABASE_PROJECT_REF` no esté cargada.
+- `ci.yml`, job `staging`: en cada push a `main`, después de formato, lint, tipos y tests, corre `supabase db push` y `supabase functions deploy` contra staging. También se puede correr a mano (Actions > CI > Run workflow, rama `main`). Su primer paso revisa la configuración del environment `staging`: si falta la variable o algún secreto, el despliegue se saltea con un aviso en el resumen del run. La revisión va en un paso porque el `if` de un job no ve las variables de su environment.
 - `produccion.yml`: solo manual (`workflow_dispatch`), con el tag o commit a desplegar. Corre los tests, lista las migraciones pendientes y las aplica después de la aprobación del environment `production`.
 - Configuración en GitHub (Settings > Environments), una por environment (`staging` y `production`):
   - Variable `SUPABASE_PROJECT_REF`.

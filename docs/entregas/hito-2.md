@@ -2,6 +2,8 @@
 
 Alcance pactado: Inicio, Mapa, Ficha, Canjes, modelo de datos y panel de comercios. USD 1.250.
 
+Informe para el cliente: [hito-2/APATAPO-Informe-Hito-2.pdf](hito-2/APATAPO-Informe-Hito-2.pdf). La fuente está en `hito-2/informe.html` y usa las capturas de `docs/tiendas/` y `hito-1/capturas/`. Para regenerar el PDF, abrir el HTML en Chromium e imprimir en A4 con fondos.
+
 ## Estado al 18-12-2026
 
 | Entregable            | Estado                                                                                                                                             |
