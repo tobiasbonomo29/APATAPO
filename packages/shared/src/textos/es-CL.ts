@@ -1,4 +1,4 @@
-import { empresa } from '../legal';
+import { empresa } from '../legal.ts';
 /**
  * Textos de la interfaz en español de Chile. Toda copia visible para la persona vive acá,
  * no en los componentes.
