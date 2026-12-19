@@ -14,13 +14,20 @@ Informe para el cliente: [hito-2/APATAPO-Informe-Hito-2.pdf](hito-2/APATAPO-Info
 | Ficha del comercio    | Completo: foto, premios con precio, cupo del día, motivo si no se puede canjear, frecuencia y horario.                                             |
 | Canjes                | Completo: código de 4 dígitos con vencimiento, cancelación, aviso al validar (Realtime) e historial.                                               |
 | Panel de comercios    | Completo: registro, premios, horario, foto del local, cajeros, validación de códigos y métricas.                                                   |
-| Validación en staging | Pendiente: las migraciones nuevas se aplican solas al mergear a `main`. Falta recorrer la lista de abajo en staging y en un teléfono.              |
+| Despliegue en staging | Completo (19-12-2026): migraciones de la foto y bucket `comercios` aplicados; las 4 Edge Functions desplegadas desde el CI.                        |
+| Validación en staging | Pendiente: recorrer la lista de abajo en staging y en un teléfono.                                                                                 |
 
 ## Cambios del 18-12-2026
 
 - **Foto del local.** La ficha ya mostraba una foto, pero los comercios no tenían cómo subirla. Ahora el dueño la sube en "Mi local" (bucket `comercios` de Storage, solo el dueño puede escribir en la carpeta de su comercio). Migraciones `20261218120000_foto_comercio` y `20261218120100_storage_fotos_comercios`; error nuevo `AP020 foto_invalida`.
 - **Volver al código activo.** Si la persona salía de la pantalla del código sin cancelarlo y pedía otro premio, la app decía "Ya tienes un código activo" sin forma de llegar a él. Ahora ofrece "Ver mi código".
 - **Mapa sin señal de ubicación.** Con permiso dado pero sin posición (ubicación apagada en el teléfono), el Mapa quedaba cargando para siempre. Ahora muestra los locales de la comuna. Si el permiso se negó antes, "Activar ubicación" abre los Ajustes, y al volver se revisa de nuevo.
+
+## Despliegue del 19-12-2026
+
+- El job de staging del CI nunca había corrido: el `if` del job no ve las variables del environment. Ahora la revisión va en el primer paso, el environment `staging` tiene la variable y los dos secretos, y el job se puede correr a mano.
+- La CLI de Supabase 3 apunta a la base local por defecto: `db push` y `migration list` llevan `--remote` (también en `produccion.yml`).
+- `enviar-push` no se podía desplegar desde el commit 89bf505, porque `es-CL.ts` importaba `../legal` sin extensión. Ahora importa `../legal.ts`.
 
 ## Lista de validación en staging
 
