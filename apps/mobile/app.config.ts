@@ -186,5 +186,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // Necesario para EAS Build, EAS Update y los tokens de Expo Notifications.
     eas: { projectId: EAS_PROJECT_ID },
     googleMapsIos: Boolean(mapsIos),
+    googleMapsAndroid: Boolean(mapsAndroid),
   },
 });

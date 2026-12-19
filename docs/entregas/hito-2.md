@@ -29,6 +29,23 @@ Informe para el cliente: [hito-2/APATAPO-Informe-Hito-2.pdf](hito-2/APATAPO-Info
 - La CLI de Supabase 3 apunta a la base local por defecto: `db push` y `migration list` llevan `--remote` (también en `produccion.yml`).
 - `enviar-push` no se podía desplegar desde el commit 89bf505, porque `es-CL.ts` importaba `../legal` sin extensión. Ahora importa `../legal.ts`.
 
+## Validación en el emulador de Android (19-12-2026)
+
+Capturas en [hito-2/validacion/](hito-2/validacion/). App de desarrollo contra staging, usuaria de prueba 9 0000 0001.
+
+| Paso         | Resultado                                                                                                                                             |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Inicio    | Correcto: saldo, racha, premios que alcanzan, desafío activo.                                                                                         |
+| 2. Mapa      | Sin señal: lista de la comuna (tras corregir la espera infinita). Con ubicación: pendiente en teléfono real, el GPS del emulador no entrega posición. |
+| 3. Ficha     | Correcto: estado, frecuencia, saldo, premios con cupo, horario con el día de hoy destacado. Sin foto hasta el paso 5.                                 |
+| 4. Canje     | Correcto: código de 4 dígitos con vencimiento; "Ver mi código" vuelve al mismo código.                                                                |
+| 5 a 7. Panel | Pendiente: staging no tiene cuentas del panel para los comercios de la demo.                                                                          |
+
+Errores encontrados y corregidos:
+
+- **Mapa en Android sin clave de Google Maps:** la app se cerraba ("API key not found"). Sin clave, ahora muestra la lista de locales.
+- **Ubicación sin respuesta:** si el sistema nunca entregaba la posición, el Mapa quedaba cargando para siempre. Ahora espera 10 segundos y muestra los locales de la comuna.
+
 ## Lista de validación en staging
 
 Con la usuaria de prueba (9 0000 0001, código 123456) y los datos de `supabase/demo/datos-demo.sql`:

@@ -22,6 +22,11 @@ const proveedor =
     ? PROVIDER_GOOGLE
     : undefined;
 
+// Google Maps en Android se cae sin clave ("API key not found"). Sin clave, la pestaña
+// muestra la lista de locales (ordenada por distancia si hay ubicación) en vez del mapa.
+const hayMapa =
+  Platform.OS !== 'android' || Boolean(Constants.expoConfig?.extra?.googleMapsAndroid);
+
 const sinTildes = (s: string) =>
   s
     .normalize('NFD')
@@ -84,7 +89,7 @@ export default function Mapa() {
     );
   }
 
-  if (!conMapa) {
+  if (!conMapa || !hayMapa) {
     return (
       <SafeAreaView style={estilos.area} edges={['top']}>
         <FlatList
@@ -94,13 +99,17 @@ export default function Mapa() {
           ListHeaderComponent={
             <View style={{ gap: tokens.espacio.sm }}>
               {encabezado}
-              <Texto variante="secundario">{textos.mapa.sinUbicacion}</Texto>
-              <Boton
-                variante="secundario"
-                titulo={textos.mapa.activarUbicacion}
-                onPress={solicitar}
-              />
-              {perfil?.comuna ? (
+              {conMapa ? null : (
+                <>
+                  <Texto variante="secundario">{textos.mapa.sinUbicacion}</Texto>
+                  <Boton
+                    variante="secundario"
+                    titulo={textos.mapa.activarUbicacion}
+                    onPress={solicitar}
+                  />
+                </>
+              )}
+              {!conMapa && perfil?.comuna ? (
                 <Texto variante="subtitulo">{textos.mapa.enComuna(perfil.comuna)}</Texto>
               ) : null}
             </View>

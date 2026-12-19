@@ -4,6 +4,17 @@ import { AppState, Linking } from 'react-native';
 
 export type Posicion = { lat: number; lng: number };
 
+/** Sin señal, el sistema puede no responder nunca: pasado este tiempo se da por fallida. */
+const ESPERA_MAXIMA_MS = 10_000;
+
+function conLimite<T>(promesa: Promise<T>, ms: number): Promise<T> {
+  let reloj: ReturnType<typeof setTimeout> | undefined;
+  const limite = new Promise<never>((_, rechazar) => {
+    reloj = setTimeout(() => rechazar(new Error('ubicacion_sin_respuesta')), ms);
+  });
+  return Promise.race([promesa, limite]).finally(() => clearTimeout(reloj));
+}
+
 /**
  * Ubicación solo mientras se usa la app y solo para buscar locales cercanos. No se envía
  * al servidor más que como parámetro de búsqueda ni se guarda (CLAUDE.md, privacidad).
@@ -22,9 +33,10 @@ export function useUbicacion({ preguntar }: { preguntar: boolean }) {
     try {
       const ultima = await Location.getLastKnownPositionAsync({ maxAge: 5 * 60_000 });
       if (ultima) setPosicion({ lat: ultima.coords.latitude, lng: ultima.coords.longitude });
-      const actual = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-      });
+      const actual = await conLimite(
+        Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+        ESPERA_MAXIMA_MS,
+      );
       setPosicion({ lat: actual.coords.latitude, lng: actual.coords.longitude });
       setFallo(false);
     } catch {
