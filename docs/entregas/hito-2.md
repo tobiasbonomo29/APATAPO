@@ -46,6 +46,8 @@ Errores encontrados y corregidos:
 - **Mapa en Android sin clave de Google Maps:** la app se cerraba ("API key not found"). Sin clave, ahora muestra la lista de locales.
 - **Ubicación sin respuesta:** si el sistema nunca entregaba la posición, el Mapa quedaba cargando para siempre. Ahora espera 10 segundos y muestra los locales de la comuna.
 
+Video para el cliente: [`hito-2/APATAPO-recorrido-iOS.mp4`](hito-2/APATAPO-recorrido-iOS.mp4) (1 min 6 s, simulador de iPhone, 21-12-2026). Recorre Inicio, Mapa con ubicación, ficha de Heladería Nube, canje con código y su cancelación, Desafíos y Perfil. Los pasos son de demostración: el simulador no tiene sensor de movimiento y la app descarta los pasos ingresados a mano en Salud.
+
 ## Lista de validación en staging
 
 Con la usuaria de prueba (9 0000 0001, código 123456) y los datos de `supabase/demo/datos-demo.sql`:
