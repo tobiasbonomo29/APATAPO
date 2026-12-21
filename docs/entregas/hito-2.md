@@ -33,13 +33,13 @@ Informe para el cliente: [hito-2/APATAPO-Informe-Hito-2.pdf](hito-2/APATAPO-Info
 
 Capturas en [hito-2/validacion/](hito-2/validacion/). App de desarrollo contra staging, usuaria de prueba 9 0000 0001.
 
-| Paso         | Resultado                                                                                                                                             |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Inicio    | Correcto: saldo, racha, premios que alcanzan, desafío activo.                                                                                         |
-| 2. Mapa      | Sin señal: lista de la comuna (tras corregir la espera infinita). Con ubicación: pendiente en teléfono real, el GPS del emulador no entrega posición. |
-| 3. Ficha     | Correcto: estado, frecuencia, saldo, premios con cupo, horario con el día de hoy destacado. Sin foto hasta el paso 5.                                 |
-| 4. Canje     | Correcto: código de 4 dígitos con vencimiento; "Ver mi código" vuelve al mismo código.                                                                |
-| 5 a 7. Panel | Pendiente: staging no tiene cuentas del panel para los comercios de la demo.                                                                          |
+| Paso         | Resultado                                                                                                                                                                                                                              |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Inicio    | Correcto: saldo, racha, premios que alcanzan, desafío activo.                                                                                                                                                                          |
+| 2. Mapa      | Correcto. Sin señal: lista de la comuna (tras corregir la espera infinita). Con ubicación: validado en el simulador de iPhone (Apple Maps, pines con el precio desde, 21-12-2026); el GPS del emulador de Android no entrega posición. |
+| 3. Ficha     | Correcto: estado, frecuencia, saldo, premios con cupo, horario con el día de hoy destacado. Sin foto hasta el paso 5.                                                                                                                  |
+| 4. Canje     | Correcto: código de 4 dígitos con vencimiento; "Ver mi código" vuelve al mismo código.                                                                                                                                                 |
+| 5 a 7. Panel | Pendiente: staging no tiene cuentas del panel para los comercios de la demo.                                                                                                                                                           |
 
 Errores encontrados y corregidos:
 
